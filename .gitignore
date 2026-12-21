@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+.venv-gpu/
 venv/
 .cache/
 data/
@@ -15,3 +16,5 @@ private_state.json
 *.egg-info/
 build/
 dist/
+/runs/
+/proposals/

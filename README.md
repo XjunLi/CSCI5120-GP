@@ -1,201 +1,63 @@
-# Benchmarking LLM Agents for Neural Architecture Search
+# CSCI5120 · 用有限的训练预算检验 agent 的搜索策略
 
-CSCI5120 group project: evaluate whether an LLM can use search feedback to find good neural-network architectures more efficiently than random search and regularized evolution.
+**同一个 agent 有六次实验机会。让它根据结果改写接下来的搜索规则，能否比始终自由选题找到更好的小语言模型？**
 
-The first experiment uses **NATS-Bench TSS**, which shares the NAS-Bench-201 topology space. A candidate selects one of five operations on each of six edges in a four-node cell. All 15,625 candidate encodings already have real training evaluations in the official benchmark. Searching this table requires a CPU; no candidate CNN is trained during these experiments.
+我们以 [Karpathy 的 autoresearch](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117) 为训练起点，沿用 Parameter Golf 的时间和体积约束思路。每位同学负责一组变量，在自己的方向上独立跑固定策略与自适应策略。四个方向是同一个问题的四次检验。
 
-## Implemented
+## 四个人各做什么
 
-- Official NATS-Bench evaluator and a provenance-aware JSON/CSV table evaluator.
-- Random search and regularized evolution (population 10, tournament 3, single-edge mutation, oldest-member removal).
-- Single-LLM iterative search and a matched condition with evaluation feedback hidden.
-- An interactive, one-proposal-at-a-time interface for ChatGPT and a generic JSON model-adapter interface.
-- Paired initial candidates, strict attempt budgets, duplicate/invalid accounting, complete trajectories, and delayed held-out test evaluation.
-- Protocol tests, summary tables, and publication-friendly PNG/PDF search curves.
+| 方向 | 本人和 agent 可以改的设置 | 第一条可检验的猜想 |
+| --- | --- | --- |
+| [`depth`](examples/depth.json) | 独立层数、共享层的循环次数 | 同一组层重复两遍，节省的参数能否抵消吞吐下降？ |
+| [`optimizer`](examples/optimizer.json) | Muon+AdamW 或 AdamW、矩阵学习率倍率、权重衰减、退火区间 | 矩阵学习率降至基线的 0.75 倍，能否改善短训练的收敛？ |
+| [`blocks`](examples/blocks.json) | KV 头数、注意力窗口、MLP、值嵌入门控 | 用 GELU 保留负激活，能否降低压缩后的 BPB？ |
+| [`text`](examples/text.json) | BPE 词表大小、训练上下文长度 | 词表从 8192 缩到 4096，输出层节省的成本能否抵消序列变长？ |
 
-This is the initial **frozen-LLM search pilot**. Harness self-evolution, multi-agent search, and online weight adaptation are follow-up experiments. Evolving a candidate architecture is not itself evidence that the search harness has improved.
+示例供人工联调用。正式比较让 agent 独立提出第一条假设。每轮只改当前最优配置的一个白名单字段，从头训练并压缩回读。开发集 BPB 严格下降且满足约束才保留，否则从原配置继续。无效、重复和超限的提案都占一次机会。[字段和可选值](lab/protocol.py)由运行器校验，agent 只提交 JSON。
 
-## Completed pilot results
+## 我们的 harness 改变了什么
 
-**46 real benchmark runs are committed:** 20 random-search runs, 20 regularized-evolution runs, and three paired runs each for ChatGPT with and without feedback. This totals 2,300 budgeted attempts, including 240 individual ChatGPT proposals after initialization. No candidate CNN was trained for this pilot.
+| 轮次 | 固定版 `fixed` | 自适应版 `adaptive` |
+| --- | --- | --- |
+| 1–2 | 读取本组历史，自由选未试过的相邻配置。第 2 轮预写成功和失败两条分支 | 同左 |
+| 3–4 | 记录规则，继续自由选择 | 按第 2 轮结果执行对应分支，聚焦某字段或优先尝试探索最少的字段 |
+| 5–6 | 继续自由选择 | 第 3–4 轮至少改善一次则沿用新规则，否则回退 |
 
-The primary comparison below uses the **same three initialization seeds (0, 1, 2)** for all four methods. Values are mean ± sample standard deviation across search runs; accuracy is in percent.
+例如第 2 轮尝试增大学习率，同时约定“若改善就继续细调，若失败就换到探索更少的变量”。失败后，固定版仍可试其他学习率，自适应版可能转向权重衰减。两边都能读到自己完整的实验结果。**允许演化的是选题规则，训练器、计分器、数据和预算始终固定。** 这是一次受限的策略更新。采用规则后表现好坏要通过两组配对实验判断。
 
-| Method | Runs | Best validation | CIFAR-10 test | CIFAR-100 test | ImageNet16-120 test |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Random search | 3 | 90.987 ± 0.562 | 93.758 ± 0.635 | 71.580 ± 1.604 | 44.839 ± 0.875 |
-| Regularized evolution | 3 | 91.386 ± 0.128 | 94.123 ± 0.190 | 72.479 ± 0.750 | 45.700 ± 0.807 |
-| ChatGPT + feedback | 3 | **91.607 ± 0.000** | **94.373 ± 0.000** | 73.220 ± 0.000 | 46.711 ± 0.000 |
-| ChatGPT, no feedback | 3 | 91.589 ± 0.031 | 94.370 ± 0.006 | 73.318 ± 0.169 | 46.589 ± 0.212 |
+## 第一次运行
 
-![Paired search trajectories](results/figures/paired_search_curves.png)
-
-A post-search full-space audit confirms that all three feedback runs found the unique **validation** maximum among 15,625 encodings for this fixed recipe. The no-feedback runs found ranks 2, 1, and 1. Feedback's final average gain over no feedback is only **0.0178 percentage points on validation and 0.0033 points on CIFAR-10 test**. These runs show a strong architecture prior; they do not establish a substantial feedback or self-evolution benefit. Zero SD occurs when repetitions choose the same architecture in the deterministic table.
-
-The larger 20-seed baseline cohort gives validation **90.750 ± 0.439** for random search and **91.020 ± 0.500** for evolution; CIFAR-10 test is **93.568 ± 0.356** and **93.870 ± 0.394**, respectively. This separate cohort characterizes baseline variation without presenting 20-versus-3 runs as the paired comparison.
-
-- [中文进度报告与结论](results/REPORT.md)
-- [Full machine-readable aggregates](results/aggregate_summary.json) and [CSV](results/aggregate_summary.csv)
-- [Post-search validation rank audit](results/global_rank_audit.json)
-- [All measured trajectories and run settings](results/)
-- [Interactive proposer protocol and reproducibility details](docs/CHATGPT_PROPOSER_PROTOCOL.md)
-
-All ChatGPT conditions used fresh contexts and one proposal per tool call. No-feedback models received no scores, including during warm start; the trusted evaluator still selected the best validation candidate after completion. The model service's exact API revision and sampling settings were unavailable, so the saved trajectories document this interactive pilot. The optional [Qwen2.5-0.5B CPU adapter](adapters/qwen/) passed a model-loading and output-format smoke check but was not used for the reported NAS results.
-
-## Experiment settings
-
-| Setting | Value |
-| --- | --- |
-| Search space | NATS-Bench TSS, 15,625 encodings |
-| Search metric | CIFAR-10 `x-valid`, accessed through `cifar10-valid` |
-| Training recipe queried | 200 epochs, final epoch |
-| Training trials | Mean of available official runs (`is_random=False`) |
-| Per-run budget | 50 total proposal attempts |
-| Shared initialization | 10 random candidates, included in the budget |
-| Baseline repetitions | 20 seeds, 0 through 19 |
-| LLM pilot repetitions | 3 paired initializations, seeds 0, 1, 2 |
-| Final winner | Highest validation accuracy; first visited wins ties |
-| Held-out evaluation | Separate command after winners are locked |
-
-See [the full protocol](docs/EXPERIMENT_PROTOCOL.md) for the information boundary, cost reporting, and interpretation of the feedback ablation.
-
-## Install
-
-Use Python 3.12 or later for archive preparation; the search package itself supports Python 3.10+.
+从仓库根目录执行。已有克隆在更新 `main` 后运行 `git submodule update --init --recursive`。有未提交工作时另建目录。
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[nats,plots]'
-python -m unittest discover -s tests -v
+git clone --branch main --recurse-submodules https://github.com/XjunLi/CSCI5120-GP.git CSCI5120-GP-main
+cd CSCI5120-GP-main
+uv venv --python 3.12 .venv
+uv pip install --torch-backend cpu -r requirements-research.txt
 ```
 
-The interactive session implementation uses Linux/macOS file locking. On Windows, use WSL2.
-
-## Prepare official data
-
-Download **`NATS-tss-v1_0-3ffb9-simple.tar`** from the [author's download table](https://github.com/D-X-Y/NATS-Bench#preparation-and-download) or its [official Google Drive link](https://drive.google.com/file/d/17_saCsj_krKjlCBLOJEpNtzPXArMCqxU/view). This metrics-only archive is about 1.15 GB. Raw images and the much larger trained-weight archives are unnecessary.
+激活虚拟环境。Linux 用 `source .venv/bin/activate`，PowerShell 用 `.\.venv\Scripts\Activate.ps1`。以下示例在 CPU 上训练基线，读取当前状态，提交一条假设并检查结果。
 
 ```bash
-python scripts/prepare_data.py \
-  --archive /path/to/NATS-tss-v1_0-3ffb9-simple.tar \
-  --destination data
+python research.py init runs/demo --track optimizer --profile smoke --agent manual --model manual
+python research.py brief runs/demo fixed
+python research.py step runs/demo fixed examples/optimizer.json
+python research.py summary runs/demo
 ```
 
-The preparation command verifies the archive SHA256, extracts it, and records provenance. Keep the data and model weights outside Git; `.gitignore` excludes them.
+`smoke` 使用上游说明文本和 8 步 CPU 训练，只验证流程。[团队运行手册](docs/TEAM_RUNBOOK.md)给出了单卡数据准备、自动连续提案、外部 CLI 接入、恢复和汇总命令。人工示例与自动运行要用不同的目录。
 
-## Run the two baselines
+本地模型服务就绪后，用下面一条命令完成两组搜索。每人替换目录和 `--track`，全组统一 `--agent` 版本和 `--model` 别名。命令默认跑 CPU，停在查看确认集之前。
 
 ```bash
-python scripts/run_benchmarks.py \
-  --backend nats \
-  --data data/NATS-tss-v1_0-3ffb9-simple \
-  --output results/my_baselines \
-  --methods random evolution \
-  --seeds 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 \
-  --budget 50 --warm-start 10
+python run_pair.py runs/optimizer-42 --track optimizer --seed 42 --agent llama.cpp-b12359 --model team-model
 ```
 
-Every submitted candidate consumes one attempt. Invalid outputs and duplicates count; duplicate scores are cached. Random search avoids duplicates in its proposer by sampling without replacement. An LLM is equally allowed to use the supplied candidate history to avoid repeating itself.
+## 怎样判断实验成功
 
-`summary.json` initially contains validation results only. `locked_winners.json` fixes the chosen encodings before any final test lookup.
+- `team` 使用固定 ClimbMix 子集、单张 BF16 CUDA GPU，每次训练约 600 秒。模型、配置、分词器和计入的代码合计最多 16,000,000 字节。压缩回读后在同一段原始文本上计算每字节比特数（BPB），越低越好。
+- 同方向、同 agent、同模型版本、同种子的一对实验共享基线。每组各 6 次机会。两组结束后，按开发集锁定获胜模型，再在独立的确认文本上复评。主指标为 **固定版确认 BPB − 自适应版确认 BPB**，正值支持自适应版。保留所有种子和失败记录。
+- 先在一个方向跑完一对，再铺开四个方向。每个方向每个种子最多训练 13 次，约 130 分钟。四个方向各用 3 个种子约需 26 GPU 小时，另计推理、数据准备、压缩与评估。
+- 比较 Codex、Pi、OpenCode、DeepSeek Harness 和 Claude Code 时，先让它们在同一方向、同一模型和同一预算下做题。不同方向的最高分不能用来给 agent 排名。
 
-## Run an LLM through an adapter
-
-The adapter reads one JSON observation from stdin and writes one JSON response to stdout. Only the allowlisted observation is sent to it. The minimum response is:
-
-```json
-{"ops":["nor_conv_3x3","nor_conv_1x1","skip_connect","nor_conv_3x3","avg_pool_3x3","skip_connect"]}
-```
-
-Optional fields are `model`, `usage`, and a short `rationale`. The outer runner saves the complete raw response. Logs belong on stderr, not stdout.
-
-```bash
-python scripts/run_benchmarks.py \
-  --backend nats --data data/NATS-tss-v1_0-3ffb9-simple \
-  --output results/my_llm \
-  --methods llm llm-no-feedback --seeds 0 1 2 \
-  --budget 50 --warm-start 10 \
-  --model-label your-model-and-version \
-  --adapter-command 'python your_adapter.py'
-```
-
-In the no-feedback condition, the model still sees candidate encodings, validity, duplicates, and remaining budget, but no accuracy or cost metrics. In both conditions the evaluator selects the final winner by validation after the search ends.
-
-## Interactive ChatGPT proposer
-
-Create a separate session for each condition/seed. The evaluator initializes ten shared candidates:
-
-```bash
-python scripts/session.py init \
-  --session private_sessions/feedback_seed0 \
-  --backend nats --data data/NATS-tss-v1_0-3ffb9-simple \
-  --condition feedback --seed 0 --budget 50 --warm-start 10
-```
-
-Use `--condition no-feedback` in a separate session for the ablation. A fresh model context may use **only** `status` and `propose`:
-
-```bash
-python scripts/session.py status --session private_sessions/feedback_seed0
-
-python scripts/session.py propose \
-  --session private_sessions/feedback_seed0 --expected-step 11 \
-  --ops '["nor_conv_3x3","nor_conv_1x1","skip_connect","nor_conv_3x3","avg_pool_3x3","skip_connect"]' \
-  --rationale 'A brief explanation of this candidate.'
-```
-
-Make one proposal at a time until `complete=true`. The model must not inspect private state, the benchmark table, evaluator code, other runs, or external resources. The interface masks scores and enforces the budget, but it is not an OS sandbox. For a hardened coding-agent benchmark, run the proposer without access to evaluator files.
-
-After completion, the evaluator exports the measured trajectory:
-
-```bash
-python scripts/session.py export \
-  --session private_sessions/feedback_seed0 \
-  --output results/my_chatgpt_feedback_seed0
-```
-
-Interactive ChatGPT runs do not expose an API revision, temperature, token count, or controllable model sampling seed. These are recorded as unavailable. Search seeds refer to paired initialization, not hidden service randomness.
-
-## Final held-out scoring and plots
-
-Only after all search conditions have finished:
-
-```bash
-python scripts/finalize_results.py \
-  results/my_baselines results/my_chatgpt_feedback_seed0 \
-  --backend nats --data data/NATS-tss-v1_0-3ffb9-simple
-
-python scripts/plot_results.py \
-  results/my_baselines results/my_chatgpt_feedback_seed0 \
-  --output results/my_comparison.png
-```
-
-Pass all completed experiment directories to these commands. The figure reports mean and sample standard deviation, with the actual number of runs shown in the legend. The standard-deviation bands are not confidence intervals.
-
-CIFAR-100 and ImageNet16-120 scores describe the selected architecture trained separately on those target datasets. They do not measure zero-shot transfer of CIFAR-trained weights.
-
-## Rebuild the committed analysis
-
-These commands use the committed trajectories; neither the benchmark archive nor model access is needed to recompute aggregates and figures.
-
-```bash
-python scripts/summarize_results.py results/baselines results/chatgpt_*
-
-python scripts/plot_results.py results/baselines results/chatgpt_* \
-  --seeds 0 1 2 --from-step 10 \
-  --output results/figures/paired_search_curves.png
-```
-
-The optional full-space validation audit requires the benchmark data and must run only after searches are complete. It computes retrospective ranks, not information available to the proposer:
-
-```bash
-python scripts/audit_global_rank.py results/baselines results/chatgpt_* \
-  --backend nats --data data/NATS-tss-v1_0-3ffb9-simple
-```
-
-## Research references
-
-- [NATS-Bench paper](https://arxiv.org/abs/2009.00437) and [official API](https://github.com/D-X-Y/NATS-Bench).
-- [NAS-Bench-201](https://arxiv.org/abs/2001.00326).
-- [Regularized Evolution for Image Classifier Architecture Search](https://arxiv.org/abs/1802.01548).
-- [CoLLM-NAS](https://arxiv.org/abs/2509.26037).
+当前 `main` 采用课程实验协议。ClimbMix 子集、单卡预算及评分实现与官方 Parameter Golf 榜单不同。先前的 [Parameter Golf 查表和搜索实验](https://github.com/XjunLi/CSCI5120-GP/tree/feat/parameter-golf) 和 [早期 NAS 实验](NAS.md)保留在各自入口，分数分开报告。

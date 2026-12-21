@@ -1,0 +1,6 @@
+{
+  "round": 1,
+  "hypothesis": "mlp with GELU preserves small negative activations that squared ReLU removes.",
+  "prediction": "lower_bpb",
+  "change": {"mlp": "gelu"}
+}

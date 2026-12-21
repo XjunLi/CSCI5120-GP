@@ -1,0 +1,6 @@
+{
+  "round": 1,
+  "hypothesis": "repeats at 2 lets each block refine features a second time without storing another full set of matrices.",
+  "prediction": "lower_bpb",
+  "change": {"repeats": 2}
+}

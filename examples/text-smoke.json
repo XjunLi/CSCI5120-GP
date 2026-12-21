@@ -1,0 +1,6 @@
+{
+  "round": 1,
+  "hypothesis": "vocab_size at 320 may improve coverage of rare tokens during a short run.",
+  "prediction": "lower_bpb",
+  "change": {"vocab_size": 320}
+}

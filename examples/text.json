@@ -1,0 +1,6 @@
+{
+  "round": 1,
+  "hypothesis": "vocab_size at 4096 should reduce output cost enough to compensate for more tokens per document.",
+  "prediction": "lower_bpb",
+  "change": {"vocab_size": 4096}
+}

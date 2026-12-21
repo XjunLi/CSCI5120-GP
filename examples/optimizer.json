@@ -1,0 +1,6 @@
+{
+  "round": 1,
+  "hypothesis": "matrix_lr_scale at 0.75 may reduce unstable early Muon updates and improve convergence.",
+  "prediction": "lower_bpb",
+  "change": {"matrix_lr_scale": 0.75}
+}
