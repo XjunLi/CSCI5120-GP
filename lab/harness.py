@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-from .protocol import ROUNDS, allowed, identity
+from .protocol import PROFILES, ROUNDS, allowed, identity
 
 
 def initial_policy():
@@ -70,8 +70,11 @@ def brief(spec, base, records):
     if len(records) >= ROUNDS:
         raise ValueError("Search budget exhausted")
     parent, policy, choices, memory = options(spec, base, records)
+    budget = PROFILES[spec["profile"]]
     state = {
         "track": spec["track"], "profile": spec["profile"], "round": len(records) + 1,
+        "training_budget": {"steps": budget["steps"], "batch_tokens": budget["batch_tokens"],
+                            "tokens": budget["steps"] * budget["batch_tokens"]},
         "agent": spec["agent"], "model": spec["model"], "seed": spec["seed"],
         "rounds_left": ROUNDS - len(records), "baseline_bpb": base["val_bpb"],
         "parent_round": parent["round"], "incumbent": parent["config"],

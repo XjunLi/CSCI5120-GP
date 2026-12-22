@@ -12,9 +12,11 @@ PINNED = {
     "prepare.py": "4f2ba9cbb8ba8c4a3d35be405a913e2f3be3af9aea103ed52ef7b2a662058150",
 }
 PROFILES = {
-    "smoke": dict(seconds=None, steps=8, width=64, eval_context=64, batch_tokens=256,
+    "smoke": dict(steps=8, width=64, eval_context=64, batch_tokens=256,
                   micro_tokens=128, contexts=[16, 32, 64, 128], vocabularies=[288, 320, 352, 384, 416]),
-    "team": dict(seconds=600, steps=None, width=256, eval_context=1024, batch_tokens=32768,
+    # ceil(3 * 7_966_391 / 32_768) on the reference 8192-vocabulary corpus.
+    # Lock once for all arms and tracks, including alternative vocabularies.
+    "team": dict(steps=730, width=256, eval_context=1024, batch_tokens=32768,
                  micro_tokens=4096, contexts=[256, 512, 1024, 2048], vocabularies=[2048, 3072, 4096, 6144, 8192]),
 }
 SEEDS = (42, 43, 44)

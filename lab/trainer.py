@@ -110,25 +110,26 @@ def optimizer_for(model, config):
 
 def fit(model, config, profile, train_ids, device, seed):
     spec = PROFILES[profile]
-    opt = optimizer_for(model, config)
     context = config["context"]
+    steps = spec["steps"]
+    if steps <= 0 or spec["batch_tokens"] % spec["micro_tokens"] or spec["micro_tokens"] % context:
+        raise ValueError("Training requires positive steps and whole microbatches and sequences")
     accumulation = spec["batch_tokens"] // spec["micro_tokens"]
     batch = spec["micro_tokens"] // context
+    opt = optimizer_for(model, config)
     generator = torch.Generator().manual_seed(seed + 1)
     offsets = torch.arange(context + 1)
     gpu = device.type == "cuda"
     if gpu:
         torch.cuda.synchronize()
     start = time.perf_counter()
-    elapsed = 0
-    steps = 0
-    while (elapsed < spec["seconds"] if gpu else steps < spec["steps"]):
-        progress = elapsed / spec["seconds"] if gpu else steps / spec["steps"]
+    for step in range(steps):
+        progress = step / steps
         factor = min(1.0, (1 - progress) / config["warmdown"])
         for group in opt.param_groups:
             group["lr"] = group["initial_lr"] * factor
             if group["kind"] == "muon":
-                group["momentum"] = 0.85 + 0.1 * min(steps / 300, 1)
+                group["momentum"] = 0.85 + 0.1 * min(step / 300, 1)
             if group["weight_decay"] > 0:
                 group["weight_decay"] = config["weight_decay"] * (1 - progress)
         for _ in range(accumulation):
@@ -141,10 +142,9 @@ def fit(model, config, profile, train_ids, device, seed):
             raise FloatingPointError("Non-finite training loss")
         opt.step()
         model.zero_grad(set_to_none=True)
-        steps += 1
-        if gpu:
-            torch.cuda.synchronize()
-        elapsed = time.perf_counter() - start
+    if gpu:
+        torch.cuda.synchronize()
+    elapsed = time.perf_counter() - start
     return {"steps": steps, "training_seconds": elapsed, "tokens": steps * spec["batch_tokens"]}
 
 
@@ -223,8 +223,6 @@ def train(config, profile, data, seed, path):
     del model
     if metrics["artifact_bytes"] > BYTE_LIMIT:
         return dict(metrics, status="oversize")
-    if profile == "team" and metrics["training_seconds"] > PROFILES[profile]["seconds"] + 5:
-        return dict(metrics, status="overtime")
     metrics["val_bpb"] = evaluate(path, metrics["model_sha256"], data, "dev", device)
     if device.type == "cuda":
         metrics["peak_vram_mib"] = torch.cuda.max_memory_allocated() / 2**20

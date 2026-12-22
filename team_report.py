@@ -45,6 +45,10 @@ def report(roots):
             raise ValueError(f"Duplicate track and seed {key}")
         pairs[key] = row
     print(f"# {protocol['profile']} / {protocol['agent']} / {protocol['model']}\n")
+    fixed = protocol["fixed"]
+    if fixed.get("steps"):
+        print(f"Per completed training run: {fixed['steps']:,} optimizer steps × "
+              f"{fixed['batch_tokens']:,} tokens = {fixed['steps'] * fixed['batch_tokens']:,} tokens.\n")
     if protocol["profile"] == "smoke":
         print("CPU software check only.\n")
     print("BPB differences are fixed minus adaptive. Positive values favor adaptive.\n")
