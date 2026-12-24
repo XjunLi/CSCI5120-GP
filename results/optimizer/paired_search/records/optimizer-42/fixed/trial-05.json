@@ -1,0 +1,57 @@
+{
+  "round": 5,
+  "arm": "fixed",
+  "previous": "63dd4f8a38b964fdfb8a47c039cf9589958c7f73ae3347bd3a7d4f7daad82c6b",
+  "parent_round": 3,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "b253c47ea510b72996c04f6494a2fd036eec644949f431e88eef743388002ba2",
+  "reply_sha256": "65ece370fd99da65f0e4a8c44ec4d900d6b573af8ef4e974f9300a6634ca7ba1",
+  "agent_seconds": 19.643578151939437,
+  "proposal": {
+    "round": 5,
+    "change": {
+      "weight_decay": 0.1
+    },
+    "hypothesis": "weight_decay The change to 0.1 should work because reducing the weight decay may allow the model to retain more information from the training data, potentially leading to lower BPB compared to the incumbent's 0.2. This could help in better generalizing,",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.1,
+    "warmdown": 0.75,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 64.80206226510927,
+  "tokens": 23920640,
+  "model_sha256": "1e0a598c577e50d96764cbf4010d0cff9b49f4fd1afd6b8e7df7a35b0d489686",
+  "model_bytes": 9640056,
+  "code_bytes": 78469,
+  "artifact_bytes": 9718525,
+  "parameters": 11665612,
+  "val_bpb": 1.4715918808849437,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 65.25820901291445,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "cff9e962bfec69486e0eddece3763b4e3b97faeac7515bced67e7e164a215ef0"
+}

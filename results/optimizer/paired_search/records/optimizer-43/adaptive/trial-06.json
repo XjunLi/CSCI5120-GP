@@ -1,0 +1,67 @@
+{
+  "round": 6,
+  "arm": "adaptive",
+  "previous": "11984e145b2642cc27b9a4f5d4a8e79b7b45e78f35363b5a0bf1083a96f025f8",
+  "parent_round": 4,
+  "policy": {
+    "version": 2,
+    "route": "focus:matrix_lr_scale",
+    "stage": "active",
+    "since": 4,
+    "decision": "promote",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "kept": false,
+  "prompt_sha256": "e7138fd2cc04fcd0f6ee89cc7913176d1f6e0d31b6a2b5800fcf6868280909d7",
+  "reply_sha256": "11fc663a49ee80d75234251f298c47bfc4515aae5011598a5aa7d990ef429814",
+  "agent_seconds": 24.582138820085675,
+  "proposal": {
+    "round": 6,
+    "change": {
+      "weight_decay": 0.1
+    },
+    "hypothesis": "weight_decay 0.1 should work because increasing the weight decay may help regularize the model more effectively, reducing overfitting and potentially leading to lower BPB compared to the incumbent's 0.2.",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.5,
+    "weight_decay": 0.1,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 67.73358296509832,
+  "tokens": 23920640,
+  "model_sha256": "121d6d0034a35ffa574593470db2bc5b991b62abe48bb42d2449b657b028eb1a",
+  "model_bytes": 9623926,
+  "code_bytes": 78469,
+  "artifact_bytes": 9702395,
+  "parameters": 11665612,
+  "val_bpb": 1.476417577477023,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 68.13741655787453,
+  "next_policy": {
+    "version": 2,
+    "route": "focus:matrix_lr_scale",
+    "stage": "active",
+    "since": 4,
+    "decision": "promote",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "checksum": "e54f5f5eb212c2cf727084a8e01ea5c0118d4bf04e05dc115fac00b3120eba03"
+}

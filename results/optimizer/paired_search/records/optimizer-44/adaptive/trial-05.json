@@ -1,0 +1,67 @@
+{
+  "round": 5,
+  "arm": "adaptive",
+  "previous": "8c1acb4f57e7268f0d02e5449ec3f6065f022fd1552a0f58b05631be23222c4f",
+  "parent_round": 4,
+  "policy": {
+    "version": 2,
+    "route": "broaden",
+    "stage": "active",
+    "since": 4,
+    "decision": "promote",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "kept": false,
+  "prompt_sha256": "fb5a66aa491548cab82e710c05b75013ecab28538cada54d837de5031fd2cd3d",
+  "reply_sha256": "35417e3641b5910c6f394b4d959571308aad029cd8720a35ce6aa46d70620808",
+  "agent_seconds": 20.869411351159215,
+  "proposal": {
+    "round": 5,
+    "change": {
+      "optimizer": "adamw"
+    },
+    "hypothesis": "optimizer The change to 'adamw' should work because it is a well-established optimizer with strong performance in various tasks, potentially leading to better convergence and lower BPB compared to the incumbent 'muon_adamw'.",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.75,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 68.53625294705853,
+  "tokens": 23920640,
+  "model_sha256": "3e59742d47445edc7e968312475ba933a4c87b861568d26a8ce168513e9ddd23",
+  "model_bytes": 9610198,
+  "code_bytes": 78469,
+  "artifact_bytes": 9688667,
+  "parameters": 11665612,
+  "val_bpb": 1.687395253429518,
+  "peak_vram_mib": 1285.5458984375,
+  "status": "ok",
+  "elapsed_seconds": 68.99354285001755,
+  "next_policy": {
+    "version": 2,
+    "route": "broaden",
+    "stage": "active",
+    "since": 4,
+    "decision": "promote",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "checksum": "bcd4c4f8041253003ccb2331a22ddd9ef57281175df26ff5e9c7326c4f2f5b60"
+}

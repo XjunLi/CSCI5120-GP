@@ -1,0 +1,57 @@
+{
+  "round": 1,
+  "arm": "fixed",
+  "previous": "3fdc65078cccea152410e92cf38b0f69cd82a577aefe991626f0ed615728a5cc",
+  "parent_round": 0,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "c708905648f98035639bc900f0f06c5aadb0fa8d4ca441dfca07d89ba2993487",
+  "reply_sha256": "213ce5939f839ad23c9c7c48f097bd544df7aaad995566559c704990bcf0691c",
+  "agent_seconds": 11.816157011082396,
+  "proposal": {
+    "round": 1,
+    "change": {
+      "optimizer": "adamw"
+    },
+    "hypothesis": "optimizer adamw should work because it is a well-established optimizer with strong performance in various tasks, potentially leading to better convergence and lower BPB compared to the incumbent muon_adamw.",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 66.96994702005759,
+  "tokens": 23920640,
+  "model_sha256": "8b6c29e4165440d88c2fda34696cdab07456f5074e426f0ad2a26205888d078f",
+  "model_bytes": 9576502,
+  "code_bytes": 78469,
+  "artifact_bytes": 9654971,
+  "parameters": 11665612,
+  "val_bpb": 1.628357001679826,
+  "peak_vram_mib": 1285.5458984375,
+  "status": "ok",
+  "elapsed_seconds": 68.98770721210167,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "3874abfbb86b1ac3488ba1cbff810c79052394c427cd52188babff954570c0b7"
+}

@@ -1,0 +1,71 @@
+{
+  "round": 3,
+  "arm": "adaptive",
+  "previous": "1843e783f366cfd2d2d2106858dd0742f3459b5cb2f76fd6eccbaba5903dd6bc",
+  "parent_round": 0,
+  "policy": {
+    "version": 1,
+    "route": "broaden",
+    "parent": "open",
+    "stage": "trial",
+    "decision": "try",
+    "branch": "if_rejected",
+    "since": 2,
+    "evidence": [
+      1,
+      2
+    ]
+  },
+  "kept": false,
+  "prompt_sha256": "fd0646a556aebac6a488fe3e8ef3260196acb4d0cf3e4160e59b8eea2e1ef8f7",
+  "reply_sha256": "801e8429eeeeb6443dc990b7d4f029a01f4247b18d9849c08c620b5c43fdbc3c",
+  "agent_seconds": 14.116603709990159,
+  "proposal": {
+    "round": 3,
+    "change": {
+      "weight_decay": 0.1
+    },
+    "hypothesis": "weight_decay The change to 0.1 should work because increasing the weight decay may help in reducing overfitting and improving generalization, which could lead to lower bits per byte (BPB) by promoting more efficient parameter updates and better model sp",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.1,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 64.85372658702545,
+  "tokens": 23920640,
+  "model_sha256": "cf49adb885c5a6311c5ccfedc3a5da123f7dcd878af554d88137c14d80129c57",
+  "model_bytes": 9637420,
+  "code_bytes": 78469,
+  "artifact_bytes": 9715889,
+  "parameters": 11665612,
+  "val_bpb": 1.4743625460582315,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 65.25079071009532,
+  "next_policy": {
+    "version": 1,
+    "route": "broaden",
+    "parent": "open",
+    "stage": "trial",
+    "decision": "try",
+    "branch": "if_rejected",
+    "since": 2,
+    "evidence": [
+      1,
+      2
+    ]
+  },
+  "checksum": "f5e25bd4d88834760239528755993bfd8677f979bb1a745c7cb9b19ed1dc7151"
+}

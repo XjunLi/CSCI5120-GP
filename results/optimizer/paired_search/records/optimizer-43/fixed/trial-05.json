@@ -1,0 +1,57 @@
+{
+  "round": 5,
+  "arm": "fixed",
+  "previous": "99944132c19442fe7d8d5d1601ed68637554829e82e64721f29428d3a312b9a7",
+  "parent_round": 3,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "47f34f27b7f11280904e89d24a30f37557b2b58d11da071868ed199c8d6344a2",
+  "reply_sha256": "6c346565858cd539f8a119295781c2b4d2eddff01335d3683b57e8bbfef9a378",
+  "agent_seconds": 22.96510251611471,
+  "proposal": {
+    "round": 5,
+    "change": {
+      "weight_decay": 0.1
+    },
+    "hypothesis": "weight_decay 0.1 should work because reducing the weight decay may allow the model to retain more information from the training data, potentially leading to lower BPB compared to the incumbent's 0.2 value.",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.1,
+    "warmdown": 0.75,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 71.76484398101456,
+  "tokens": 23920640,
+  "model_sha256": "4e2ce276f765045f3a475d50418efc2dbc1594bf4dcd5e7d8bb1a3bfc2946fbf",
+  "model_bytes": 9748961,
+  "code_bytes": 78469,
+  "artifact_bytes": 9827430,
+  "parameters": 11665612,
+  "val_bpb": 1.4793663691737045,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 72.27302317111753,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "b9b715cbb04ea44a82995c317cf2a4d91ed751f387dc9a7cca9c8c4763239184"
+}

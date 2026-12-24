@@ -1,0 +1,68 @@
+{
+  "round": 2,
+  "arm": "adaptive",
+  "previous": "1cda33ada90af6fd6c825e021d17f5c5a66d4dbeb4fa95754542d999b6ecbeb9",
+  "parent_round": 0,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "1a54290dfc918cc10fdeb0592fbf6516a72d8cf553224e7008310aa09398acfd",
+  "reply_sha256": "c0b455bd5067504af827ad94c69d5f5afa03c0de2fbddcd99533429de5c340fb",
+  "agent_seconds": 12.674900130135939,
+  "proposal": {
+    "round": 2,
+    "change": {
+      "matrix_lr_scale": 1.25
+    },
+    "hypothesis": "matrix_lr_scale The change to 1.25 should work because increasing the matrix learning rate scale may allow the model to better capture complex patterns in the data, potentially leading to lower bits per byte (BPB) by improving convergence and reducing the ",
+    "prediction": "lower_bpb",
+    "rule": {
+      "if_kept": "focus:matrix_lr_scale",
+      "if_rejected": "broaden"
+    }
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.25,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 64.85393852298148,
+  "tokens": 23920640,
+  "model_sha256": "44d9a0a666f9ae8e74fc3e8412c64325482ea727e5d53ddcf6753e69a4f7486f",
+  "model_bytes": 9554652,
+  "code_bytes": 78469,
+  "artifact_bytes": 9633121,
+  "parameters": 11665612,
+  "val_bpb": 1.469315298997224,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 65.25531313498504,
+  "next_policy": {
+    "version": 1,
+    "route": "broaden",
+    "parent": "open",
+    "stage": "trial",
+    "decision": "try",
+    "branch": "if_rejected",
+    "since": 2,
+    "evidence": [
+      1,
+      2
+    ]
+  },
+  "checksum": "1843e783f366cfd2d2d2106858dd0742f3459b5cb2f76fd6eccbaba5903dd6bc"
+}

@@ -1,0 +1,67 @@
+{
+  "profile": "team",
+  "track": "optimizer",
+  "agent": "llama.cpp-b12359",
+  "model": "Qwen3-8B-Q4_K_M-d98cdcbd",
+  "seed": 43,
+  "baseline_bpb": 1.478306588149587,
+  "spec_id": "7b88109007ff4c8955ee0e5f19bb826c6efa2105e7acae5e636272d6cee65b97",
+  "fixed": {
+    "attempts": 6,
+    "winner": 3,
+    "val_bpb": 1.4729690263197437,
+    "dev_gain": 0.00533756182984324,
+    "training_seconds": 408.7889642389491,
+    "agent_seconds": 113.65137374238111,
+    "kept_rounds": [
+      3
+    ],
+    "config": {
+      "unique_layers": 6,
+      "repeats": 1,
+      "optimizer": "muon_adamw",
+      "matrix_lr_scale": 1.0,
+      "weight_decay": 0.2,
+      "warmdown": 0.75,
+      "kv_heads": 2,
+      "window_pattern": "SSSL",
+      "mlp": "relu2",
+      "value_gate": "learned",
+      "vocab_size": 8192,
+      "context": 1024
+    },
+    "invalid_or_failed": 0,
+    "model_sha256": "18f43f410c48dc18cd1b7c9c88c4118ce5d5fc54fcb7e598e98c07f50db945f0",
+    "last_record": "6a89d53ea1683af4674432dca504244fed3fc13c8b53d451f3584ab7e4fcb11c"
+  },
+  "adaptive": {
+    "attempts": 6,
+    "winner": 4,
+    "val_bpb": 1.473549261715833,
+    "dev_gain": 0.004757326433753928,
+    "training_seconds": 414.0087333852425,
+    "agent_seconds": 138.7584040099755,
+    "kept_rounds": [
+      2,
+      4
+    ],
+    "config": {
+      "unique_layers": 6,
+      "repeats": 1,
+      "optimizer": "muon_adamw",
+      "matrix_lr_scale": 1.5,
+      "weight_decay": 0.2,
+      "warmdown": 0.5,
+      "kv_heads": 2,
+      "window_pattern": "SSSL",
+      "mlp": "relu2",
+      "value_gate": "learned",
+      "vocab_size": 8192,
+      "context": 1024
+    },
+    "invalid_or_failed": 0,
+    "model_sha256": "1c1f224b3e56cd50e8db39e54d8915aed195e05912934eda4d415f1825167a50",
+    "last_record": "e54f5f5eb212c2cf727084a8e01ea5c0118d4bf04e05dc115fac00b3120eba03"
+  },
+  "dev_fixed_minus_adaptive": -0.0005802353960893125
+}

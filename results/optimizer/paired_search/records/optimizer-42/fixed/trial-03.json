@@ -1,0 +1,57 @@
+{
+  "round": 3,
+  "arm": "fixed",
+  "previous": "d7bc82742f29c0f0ed74b08346f09290d8a234dfd18a8023df4809acf2145b4e",
+  "parent_round": 0,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": true,
+  "prompt_sha256": "f835376ed9e2067e29e42b96411a74adf212f108f61cbd66b7fdc5084b887ff0",
+  "reply_sha256": "7a659ac970b3a67cae85da63dc429d67888c42cf078aa289348108935f794718",
+  "agent_seconds": 15.807057787897065,
+  "proposal": {
+    "round": 3,
+    "change": {
+      "warmdown": 0.75
+    },
+    "hypothesis": "warmdown The change to 0.75 should work because a higher warmdown value may allow the optimizer to maintain a more stable learning rate during training, potentially leading to better convergence and lower BPB compared to the incumbent's 0.5.",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.75,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 64.87521994183771,
+  "tokens": 23920640,
+  "model_sha256": "affdaf22af3eea2e7a60339cece1cdcfd8a6767102dbe2ed29f4c9299b8267d0",
+  "model_bytes": 9611643,
+  "code_bytes": 78469,
+  "artifact_bytes": 9690112,
+  "parameters": 11665612,
+  "val_bpb": 1.465028112418232,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 65.33572468697093,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "1d4e97d734b8da5437232d1845a3a0ee7853a4b33c2304d3e581881ad1f04fba"
+}

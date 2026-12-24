@@ -1,0 +1,57 @@
+{
+  "round": 4,
+  "arm": "fixed",
+  "previous": "46b718d8e4e2bafec3b59e045a72af73ffaec541c2dd7b7fb43be5a7c0c8e2c8",
+  "parent_round": 2,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": true,
+  "prompt_sha256": "679b1818e39d70ab4cb5aa6a940fee146ae69ef4b8159778892780b236a9e681",
+  "reply_sha256": "532680c7798f40dec20f92112e2551e74dd7d7b964ebfe9926a18eb02307f092",
+  "agent_seconds": 19.96101588010788,
+  "proposal": {
+    "round": 4,
+    "change": {
+      "warmdown": 0.75
+    },
+    "hypothesis": "warmdown The change to 0.75 should work because increasing the warmdown factor may allow for more stable training in the later stages, potentially leading to lower BPB compared to the incumbent's 0.5.",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.25,
+    "weight_decay": 0.2,
+    "warmdown": 0.75,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 71.4581216708757,
+  "tokens": 23920640,
+  "model_sha256": "a82fbf271fbe2eb87d33ea9e0cd44c51b5507c37fa9c74bd02d1351b11e72a00",
+  "model_bytes": 9779381,
+  "code_bytes": 78469,
+  "artifact_bytes": 9857850,
+  "parameters": 11665612,
+  "val_bpb": 1.4725069355332103,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 71.86991576221772,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "ccbfb92e5ef25b7a8e8f8fd79852f3cfa99366075d5f2ceb18b9ed3bdf974ecb"
+}

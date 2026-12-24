@@ -1,0 +1,57 @@
+{
+  "round": 5,
+  "arm": "fixed",
+  "previous": "ccbfb92e5ef25b7a8e8f8fd79852f3cfa99366075d5f2ceb18b9ed3bdf974ecb",
+  "parent_round": 4,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "287505ce750006c7d7b1fdc396684b7c8d5cf7b62289add696ab0f8e3fe2661f",
+  "reply_sha256": "066a286d1cccf3c93c4962960c482d595f8da6a2a657b9a12b01970b59e4aefb",
+  "agent_seconds": 21.6410337719135,
+  "proposal": {
+    "round": 5,
+    "change": {
+      "matrix_lr_scale": 0.75
+    },
+    "hypothesis": "matrix_lr_scale The change to 0.75 should work because reducing the matrix learning rate scale may help stabilize training and prevent overfitting, potentially leading to lower BPB compared to the incumbent's 1.25.",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 0.75,
+    "weight_decay": 0.2,
+    "warmdown": 0.75,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 69.38131030485965,
+  "tokens": 23920640,
+  "model_sha256": "69ddd7e9fde33bc55ebbfdc9b91b2cb5cfb955814a37a551da451d7bdc2de9e1",
+  "model_bytes": 9760031,
+  "code_bytes": 78469,
+  "artifact_bytes": 9838500,
+  "parameters": 11665612,
+  "val_bpb": 1.472565194753398,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 69.82652419689111,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "617b800684a6d7c302851db10175827d314e34bcb84915ebf3d36ade49e7e7a2"
+}

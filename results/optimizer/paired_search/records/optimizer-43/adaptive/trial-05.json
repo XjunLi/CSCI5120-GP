@@ -1,0 +1,67 @@
+{
+  "round": 5,
+  "arm": "adaptive",
+  "previous": "da053e7ea4ccb2ccf07e4c83abaa30bfc6bf136f25ed26ae76fddf17740104bf",
+  "parent_round": 4,
+  "policy": {
+    "version": 2,
+    "route": "focus:matrix_lr_scale",
+    "stage": "active",
+    "since": 4,
+    "decision": "promote",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "kept": false,
+  "prompt_sha256": "9d737995b0355f5f77f65d992cb0b3effd281af99110c49fd43067293604ef8b",
+  "reply_sha256": "6b820b763169a4b08fc765181f0a0ae660b0de368f5da8ca81f3b4a069f8918b",
+  "agent_seconds": 26.970236943103373,
+  "proposal": {
+    "round": 5,
+    "change": {
+      "matrix_lr_scale": 0.5
+    },
+    "hypothesis": "matrix_lr_scale 0.5 should work because reducing the learning rate scale further may help stabilize training and prevent overfitting, potentially leading to lower BPB compared to the incumbent's 1.25.",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 0.5,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 71.87146363896318,
+  "tokens": 23920640,
+  "model_sha256": "2bfd2937b3538bd23d656dec2a90dd96c91544ee215dfed7224197d2e5a8ace4",
+  "model_bytes": 9660925,
+  "code_bytes": 78469,
+  "artifact_bytes": 9739394,
+  "parameters": 11665612,
+  "val_bpb": 1.487217507275251,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 72.49788138107397,
+  "next_policy": {
+    "version": 2,
+    "route": "focus:matrix_lr_scale",
+    "stage": "active",
+    "since": 4,
+    "decision": "promote",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "checksum": "11984e145b2642cc27b9a4f5d4a8e79b7b45e78f35363b5a0bf1083a96f025f8"
+}

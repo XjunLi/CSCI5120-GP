@@ -1,0 +1,61 @@
+{
+  "round": 2,
+  "arm": "fixed",
+  "previous": "3874abfbb86b1ac3488ba1cbff810c79052394c427cd52188babff954570c0b7",
+  "parent_round": 0,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "a3cfb8f1d961e06b659a4df1efac1cd3ab18a0cda242d6008706a46d6644b653",
+  "reply_sha256": "a4964d124fa56af5082cdcd18fe31fd83affba88faa73637a1de24beb8d98749",
+  "agent_seconds": 13.657536552054808,
+  "proposal": {
+    "round": 2,
+    "change": {
+      "matrix_lr_scale": 1.25
+    },
+    "hypothesis": "matrix_lr_scale 1.25 should work because increasing the learning rate scale may allow the model to better capture complex patterns in the data, potentially leading to lower BPB compared to the incumbent's 1.0 scale.",
+    "prediction": "lower_bpb",
+    "rule": {
+      "if_kept": "focus:matrix_lr_scale",
+      "if_rejected": "broaden"
+    }
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.25,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 70.21101491805166,
+  "tokens": 23920640,
+  "model_sha256": "34a31436e2839d3ebe7f259e28e8ba54ab5ee97fa270844b32a12ebfe9c204ed",
+  "model_bytes": 9571172,
+  "code_bytes": 78469,
+  "artifact_bytes": 9649641,
+  "parameters": 11665612,
+  "val_bpb": 1.4787690757589376,
+  "peak_vram_mib": 1270.48974609375,
+  "status": "ok",
+  "elapsed_seconds": 70.67061711382121,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "29103f40c7553057c49dedc475586666b21a392b4d9b17ab091d66880cfc6630"
+}
