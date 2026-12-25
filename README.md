@@ -61,3 +61,9 @@ python run_pair.py runs/optimizer-42 --track optimizer --seed 42 --agent llama.c
 - 比较 Codex、Pi、OpenCode、DeepSeek Harness 和 Claude Code 时，先让它们在同一方向、同一模型和同一预算下做题。不同方向的最高分不能用来给 agent 排名。
 
 当前 `main` 采用课程实验协议。ClimbMix 子集、单卡预算及评分实现与官方 Parameter Golf 榜单不同。先前的 [Parameter Golf 查表和搜索实验](https://github.com/XjunLi/CSCI5120-GP/tree/feat/parameter-golf) 和 [早期 NAS 实验](NAS.md)保留在各自入口，分数分开报告。
+
+## 深度循环与参数共享的实验结果
+
+[完整课程报告](docs/depth/README.md) · [117 次训练的表格与复核方法](results/depth/README.md) · [扩展实验代码](https://github.com/XjunLi/CSCI5120-GP/tree/17bd23f0ec57379decce0160f5c2c86d4f4c139b)
+
+原版 51 次训练比较基础层数和循环次数，扩展版 66 次训练进一步比较注意力、MLP、值嵌入共享及复用顺序。固定执行八层时，4×2 整组循环比 8×1 少用 35.19% 参数。在相同参数量且注意力共享的条件下，优先让 MLP 独立的模型在三个种子上都获得更低的开发 BPB。两阶段各自报告六轮搜索轨迹、假设与成本。确认结果待全组冻结选型后补充。
