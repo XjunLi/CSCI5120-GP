@@ -1,0 +1,71 @@
+{
+  "round": 3,
+  "arm": "adaptive",
+  "previous": "944fedc430943deb3cc329b190819d2b1172069eab6014f30de53af206034d8a",
+  "parent_round": 1,
+  "policy": {
+    "version": 1,
+    "route": "broaden",
+    "parent": "open",
+    "stage": "trial",
+    "decision": "try",
+    "branch": "if_rejected",
+    "since": 2,
+    "evidence": [
+      1,
+      2
+    ]
+  },
+  "kept": false,
+  "prompt_sha256": "8c0854d3ec00e7aa91db2a2c4fa4d6c856a4d347cc2db831dd76102284ce88f8",
+  "reply_sha256": "f7e0610d0e62a174b16c665ffb893d84aa736dce0acdee3626537ed0c096af0c",
+  "agent_seconds": 10.907311157992808,
+  "proposal": {
+    "round": 3,
+    "change": {
+      "context": 256
+    },
+    "hypothesis": "context should be reduced to 256 tokens to minimize the amount of information the model needs to process per update, potentially leading to more efficient training and a reduction in bits per byte. With a smaller context, the model can focus more精细",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 6144,
+    "context": 256
+  },
+  "steps": 730,
+  "training_seconds": 127.90362910900149,
+  "tokens": 23920640,
+  "model_sha256": "54872cf728302c47bfde0d3ee751ae8beeae4d29bab225d2e82bf8076fc3038b",
+  "model_bytes": 8125620,
+  "code_bytes": 78469,
+  "artifact_bytes": 8204089,
+  "parameters": 9830604,
+  "val_bpb": 1.4923312288612602,
+  "peak_vram_mib": 983.5224609375,
+  "status": "ok",
+  "elapsed_seconds": 128.4464436119888,
+  "next_policy": {
+    "version": 1,
+    "route": "broaden",
+    "parent": "open",
+    "stage": "trial",
+    "decision": "try",
+    "branch": "if_rejected",
+    "since": 2,
+    "evidence": [
+      1,
+      2
+    ]
+  },
+  "checksum": "63d582d09a7256d7c7daad4edac53cce68cceb31075a1dd28cfd9f2357516698"
+}

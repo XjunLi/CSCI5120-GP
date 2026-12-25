@@ -1,0 +1,57 @@
+{
+  "round": 6,
+  "arm": "fixed",
+  "previous": "424d716817295a64a16f72e64e27ce7daffb093767144984d0a4e35d5c4b2072",
+  "parent_round": 0,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "6f68acd4abf9dc7051212e44da8f8b130eb7c7232b88d612167bc6b6db5e8d48",
+  "reply_sha256": "7fe77e15edda78391fce7155e7d9a53157c21afe5e70f800d0f909a4cb129bec",
+  "agent_seconds": 19.97697595198406,
+  "proposal": {
+    "round": 6,
+    "change": {
+      "context": 256
+    },
+    "hypothesis": "context length reduction to 256 should help in reducing the development bits per UTF-8 byte (BPB) as a shorter context may lead to more efficient encoding by reducing the overhead associated with maintaining a longer context, potentially leading to",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 256
+  },
+  "steps": 730,
+  "training_seconds": 124.77551482801209,
+  "tokens": 23920640,
+  "model_sha256": "cc9da2322a82ae19d593f8aec3512985d9afcc85995cbee6d27bdd968f52f2cd",
+  "model_bytes": 9577863,
+  "code_bytes": 78469,
+  "artifact_bytes": 9656332,
+  "parameters": 11665612,
+  "val_bpb": 1.5035578678656272,
+  "peak_vram_mib": 1132.6103515625,
+  "status": "ok",
+  "elapsed_seconds": 125.38334964500973,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "cf20a6fbc65fd5ec574495fbcc18ae07a7d418fdd488cc3d3853a0a28c0b82bc"
+}

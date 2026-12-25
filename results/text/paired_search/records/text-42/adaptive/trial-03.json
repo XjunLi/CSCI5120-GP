@@ -1,0 +1,71 @@
+{
+  "round": 3,
+  "arm": "adaptive",
+  "previous": "7a9fef4adc8d0c249d7e0f034a25a09deec5a4d61bfabc2108480dce9649ec22",
+  "parent_round": 1,
+  "policy": {
+    "version": 1,
+    "route": "broaden",
+    "parent": "open",
+    "stage": "trial",
+    "decision": "try",
+    "branch": "if_rejected",
+    "since": 2,
+    "evidence": [
+      1,
+      2
+    ]
+  },
+  "kept": false,
+  "prompt_sha256": "70f4bf01e9ab1b4f89e332b9ceab898825b8d914b78375a2ca1506db543d1cc5",
+  "reply_sha256": "b98510b30296f29d2b18054b90ee8b41e35c8fe599b0a6415ff93da939018311",
+  "agent_seconds": 13.145602762000635,
+  "proposal": {
+    "round": 3,
+    "change": {
+      "context": 256
+    },
+    "hypothesis": "context reduction to 256 tokens should help in reducing the development bits per UTF-8 byte (BPB) as a smaller context can lead to more efficient memory usage and potentially better compression of the model parameters, which could result in lowerBP",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 6144,
+    "context": 256
+  },
+  "steps": 730,
+  "training_seconds": 130.30036513699451,
+  "tokens": 23920640,
+  "model_sha256": "3ed035025e59f4419c1ac8773f1c95b3d247cddd5a2cad7817eba35711809d5b",
+  "model_bytes": 8093777,
+  "code_bytes": 78469,
+  "artifact_bytes": 8172246,
+  "parameters": 9830604,
+  "val_bpb": 1.5007100568510319,
+  "peak_vram_mib": 983.5224609375,
+  "status": "ok",
+  "elapsed_seconds": 130.8820680140052,
+  "next_policy": {
+    "version": 1,
+    "route": "broaden",
+    "parent": "open",
+    "stage": "trial",
+    "decision": "try",
+    "branch": "if_rejected",
+    "since": 2,
+    "evidence": [
+      1,
+      2
+    ]
+  },
+  "checksum": "ef599c56b33fc825de316fc347fa4dc70e154eb13c060bc52ed4191d89e46077"
+}

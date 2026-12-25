@@ -1,0 +1,67 @@
+{
+  "round": 6,
+  "arm": "adaptive",
+  "previous": "c22d33eaf3f4d2eef800b1de5149dbc6d7d8ae67be9b756ac54a9142fab67382",
+  "parent_round": 5,
+  "policy": {
+    "version": 2,
+    "route": "open",
+    "stage": "active",
+    "since": 4,
+    "decision": "rollback",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "kept": false,
+  "prompt_sha256": "d5ce14c5a78e76f1008483daf6401f753d07edc362b4d514a772ab5efd8fb800",
+  "reply_sha256": "1de5fa2bc865e7d620d46d51ecb94a0f77967b62351b78708483990123225aa0",
+  "agent_seconds": 18.18410463599139,
+  "proposal": {
+    "round": 6,
+    "change": {
+      "vocab_size": 8192
+    },
+    "hypothesis": "vocab_size should be increased to 8192 to significantly expand the model's vocabulary, allowing it to capture a wider range of linguistic nuances and patterns, which might lead to a reduction in bits per byte. With a larger vocabulary, the model can更好",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 2048
+  },
+  "steps": 730,
+  "training_seconds": 125.48087345197564,
+  "tokens": 23920640,
+  "model_sha256": "cdfaa2695b740784539127d9d950fd7397117af2251d500dac17b4951b2a810e",
+  "model_bytes": 9486615,
+  "code_bytes": 78469,
+  "artifact_bytes": 9565084,
+  "parameters": 11665612,
+  "val_bpb": 1.4850922744144563,
+  "peak_vram_mib": 1587.59375,
+  "status": "ok",
+  "elapsed_seconds": 126.0715668569901,
+  "next_policy": {
+    "version": 2,
+    "route": "open",
+    "stage": "active",
+    "since": 4,
+    "decision": "rollback",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "checksum": "148b905345e7ef3933e7152d735c8b8c00abc1b84bae9d473f037b3fc2d50459"
+}

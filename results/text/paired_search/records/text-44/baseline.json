@@ -1,0 +1,30 @@
+{
+  "steps": 730,
+  "training_seconds": 129.4161624639819,
+  "tokens": 23920640,
+  "model_sha256": "908b928dd3813478b6380cc5abf71c078555303dc2f72b785d236a3f87cccafb",
+  "model_bytes": 9798780,
+  "code_bytes": 78469,
+  "artifact_bytes": 9877249,
+  "parameters": 11665612,
+  "val_bpb": 1.4833427737745595,
+  "peak_vram_mib": 1316.86474609375,
+  "status": "ok",
+  "elapsed_seconds": 132.44639424601337,
+  "round": 0,
+  "spec_id": "0213afe33e5aa7d2bffada5cd1cbe2c3bf311c41ea25246938385083f409d005",
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "round": 2,
+  "arm": "fixed",
+  "previous": "803e885e49ace737ded629767a36824eaece79be24c9fa2e3339900356f4b2bf",
+  "parent_round": 0,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "fc81b9a5a6ed8797ddb76d6d465cdf3865f0998197221c58a2f49e0149cb1498",
+  "reply_sha256": "b6b23953fde13773320842cb59b91285a84f6c9a81bf25b12d0e16d09d6c6279",
+  "agent_seconds": 13.344850875990232,
+  "proposal": {
+    "round": 2,
+    "change": {
+      "vocab_size": 3072
+    },
+    "hypothesis": "vocab_size increase to 3072 should help in reducing the development bits per UTF-8 byte (BPB) as a larger vocabulary can better represent the text, potentially leading to more efficient encoding and thus lower BPB. Previous measurements suggest that a",
+    "prediction": "lower_bpb",
+    "rule": {
+      "if_kept": "focus:vocab_size",
+      "if_rejected": "broaden"
+    }
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 3072,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 126.2944273549947,
+  "tokens": 23920640,
+  "model_sha256": "cc4ef1e4db099921c958624b1f08134e5cf09ebf27503f7e83fdd040329c7a16",
+  "model_bytes": 5804878,
+  "code_bytes": 78469,
+  "artifact_bytes": 5883347,
+  "parameters": 7078092,
+  "val_bpb": 1.480433238378367,
+  "peak_vram_mib": 952.275390625,
+  "status": "ok",
+  "elapsed_seconds": 126.72734167799354,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "031cc77f2014b79b89ef3fb72106bad8b4cee5065387e10d61519f8f1cae20b6"
+}

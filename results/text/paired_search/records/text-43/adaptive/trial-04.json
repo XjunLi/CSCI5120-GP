@@ -1,0 +1,69 @@
+{
+  "round": 4,
+  "arm": "adaptive",
+  "previous": "a1de56a54b255e97040152703de9b2b76be0ae1a5bb3d39f4d80eaf5fd1ed1a9",
+  "parent_round": 1,
+  "policy": {
+    "version": 1,
+    "route": "broaden",
+    "parent": "open",
+    "stage": "trial",
+    "decision": "try",
+    "branch": "if_rejected",
+    "since": 2,
+    "evidence": [
+      1,
+      2
+    ]
+  },
+  "kept": false,
+  "prompt_sha256": "b9e83c46326cbe9994fd159a5f2f60db80453cb5593bf97d6d79076a54bf97d2",
+  "reply_sha256": "e4ffd5396c8b0cf1cd383c84b826102655ae5408b89060a1f0e0e63114a318c8",
+  "agent_seconds": 19.33601050102152,
+  "proposal": {
+    "round": 4,
+    "change": {
+      "context": 512
+    },
+    "hypothesis": "context should be increased to 512 tokens to provide the model with a more comprehensive view of the input sequence, which might help in capturing long-range dependencies and improving the model's understanding of the text, leading to a reductionin",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 6144,
+    "context": 512
+  },
+  "steps": 730,
+  "training_seconds": 125.16916366998339,
+  "tokens": 23920640,
+  "model_sha256": "1bca92e8116ef191b21387c31d1cf409300380f727bd53a3d0ae20b1e71d4005",
+  "model_bytes": 8060522,
+  "code_bytes": 78469,
+  "artifact_bytes": 8138991,
+  "parameters": 9830604,
+  "val_bpb": 1.4829442859100723,
+  "peak_vram_mib": 1052.09375,
+  "status": "ok",
+  "elapsed_seconds": 125.69765558899962,
+  "next_policy": {
+    "version": 2,
+    "route": "open",
+    "stage": "active",
+    "since": 4,
+    "decision": "rollback",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "checksum": "f815f9efea901682a0ef99b6b5f2e0e91ddb3df1b61bd1c0d1dca6e2fdc236eb"
+}

@@ -1,0 +1,57 @@
+{
+  "round": 6,
+  "arm": "fixed",
+  "previous": "bbaf1d26b5a3cc80ae2c538e5941ff67159c21b45698e188b6b91eac7ad4744f",
+  "parent_round": 1,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "8ce6979ddc7a0360ddca2f28f7574d3682a08881b53d36786631b5d48c0a08f2",
+  "reply_sha256": "912eba6a9fd93d3a9990a62fc76f5d4c3b39df4bf75776c72edc8814fc736d16",
+  "agent_seconds": 21.83966289300588,
+  "proposal": {
+    "round": 6,
+    "change": {
+      "context": 256
+    },
+    "hypothesis": "context should be decreased to 256 to reduce the model's reliance on long-term dependencies, which might lead to a more focused representation of the immediate context. With a smaller context, the model may capture more immediate and relevant信息被截断了",
+    "prediction": "higher_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 6144,
+    "context": 256
+  },
+  "steps": 730,
+  "training_seconds": 125.58905320000486,
+  "tokens": 23920640,
+  "model_sha256": "4a286102345058868c04f2c891c2b4aa09fdb1964f4907f1287f2280ea5aba66",
+  "model_bytes": 8064591,
+  "code_bytes": 78469,
+  "artifact_bytes": 8143060,
+  "parameters": 9830604,
+  "val_bpb": 1.5007096037222742,
+  "peak_vram_mib": 988.68310546875,
+  "status": "ok",
+  "elapsed_seconds": 126.11574086398468,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "eb63597742f9a874b749179d4248dd778cb512d3edd5aabaad951f3a901eb08d"
+}
