@@ -46,45 +46,52 @@
 
 其余结果用于观察三类组件的共享代价和交互。在同种子内固定另外两个开关，对目标组件计算共享减独立的四个差值，再按种子分别汇总。三个种子只适合描述方向与波动。两类模型参数不同的比较需同时报告字节数、训练时间、峰值显存。CPU smoke 数据只验证代码，不参与比较。
 
-## 执行与预算
+## 复现入口
 
-每个正式模型沿用 730 步 × 32,768 = 23,920,640 个目标 token，microbatch 为 4,096 token，固定词表 8192、上下文 1024、宽度 256。种子 42、43、44 分别轮换九组的执行顺序。共 27 次训练，19,710 次更新，645,857,280 个训练目标 token。以上一次 4×2 和 8×1 每次约 103–106 秒为参考，粗估纯训练约 0.8 H200 卡时。启动、评估、抢占和空闲另计，真实耗时以新实验为准。
-
-### 独立副本与本地检查
-
-在已有 `666d2d7` 提交的仓库旁新建干净副本。压缩包中的补丁应用于新副本。若已使用包含改动的独立分支，跳过应用补丁的步骤。
+两个阶段都用 seed 42、43、44，每个模型固定 730 步，每步 32,768 个目标 token。运行前按[团队手册](TEAM_RUNBOOK.md)准备 Python 3.12 和研究依赖。先从本分支根目录执行以下命令。
 
 ```bash
-git worktree add --detach ../CSCI5120-depth-plus 666d2d7d6d70aa3ea9ab83502498ba583a74ab33
-cd ../CSCI5120-depth-plus
 git submodule update --init --recursive
-git apply --check /path/to/depth-plus.patch
-git apply /path/to/depth-plus.patch
 python -m unittest discover -s tests -p 'test_research*.py' -v
 python sharing_study.py inventory
 python sharing_study.py plan
-python sharing_study.py run runs/sharing-smoke-42 --profile smoke --seed 42
+python sharing_study.py run runs/share-smoke-42 --profile smoke --seed 42
+python scripts/depth/pair.py runs/plus-smoke-42 --seed 42
 ```
 
-### 阿里云正式消融
+前两条清单命令分别列出 160 种结构和 9 个预定对照。最后一条命令使用确定性的 CPU 测试提案器，按白名单依次取值，只检查两组六轮的流程。测试的文本来自上游说明文件，分数无研究意义。使用真实模型须提供独立提案服务。
 
-在已配置原研究依赖及单卡 PyTorch 的新副本中运行。三张 H200 可以分别分配三个种子。每个 DLC 作业只看见一张卡，三个作业共同使用已验证的同一份 team 数据。可在新副本中将原有只读数据目录链接为 `data/research-team`。若没有数据缓存，先单独执行 `python research.py prepare --profile team` 并核对 manifest。
+### 第一阶段 · 固定原版源码
+
+原版在 [666d2d7](https://github.com/XjunLi/CSCI5120-GP/tree/666d2d7d6d70aa3ea9ab83502498ba583a74ab33) 训练。为保持源码摘要一致，从本分支建立独立工作树并在原版目录内调用本分支的外部脚本。以下 Bash 示例默认使用 CPU。每个种子首先做 4×1、4×2、8×1，4×3 是追加对照。
 
 ```bash
-# 在三个单卡作业中分别设置 SEED 为 42、43、44
-python sharing_study.py run "runs/sharing-team-$SEED" --profile team --seed "$SEED"
+scripts="$PWD/scripts/depth"
+git worktree add --detach ../depth-original 666d2d7d6d70aa3ea9ab83502498ba583a74ab33
+(
+  cd ../depth-original || exit 1
+  git submodule update --init --recursive
+  python "$scripts/depth_tools.py" check
+  python "$scripts/depth_tools.py" ablate --profile smoke --seed 42
+  python "$scripts/depth_tools.py" ablate --profile smoke --seed 42 --third-only
+  python "$scripts/pair.py" runs/depth-smoke-42 --track depth --seed 42
+)
 ```
 
-重复同一命令会核对并复用完整记录，未完成的候选从头训练。此脚本只评估开发集。它既不向提案模型提供消融结果，也不读取确认集分数。
+### 第二阶段 · 单卡训练与提案
 
-### 可选的六轮 RSI 扩展
-
-沿用原有每轮只改一项、两臂共享基线、第二轮写规则、第三至四轮试用、第五至六轮保留或回退的协议。每个种子最多 13 次训练，三个种子合计另需 39 次。六轮只覆盖空间中的一小部分。若目的是比较共享组件，优先做九组对照。
+每个独立工作树只需准备一次团队数据。已有团队缓存时核对 manifest 并复用，缺少时用 `python research.py prepare --profile team`。不要在已封存的目录重做预处理。每个正式任务仅可见一张支持 BF16 的 GPU。下例把 42 替换成 43 和 44，可分别提交到三张卡。
 
 ```bash
-python research.py init runs/plus-smoke-42 --track depth_plus --profile smoke --seed 42 --agent manual --model manual
-python research.py brief runs/plus-smoke-42 fixed
-python research.py step runs/plus-smoke-42 fixed examples/depth_plus.json
+seed=42
+python sharing_study.py run "runs/share-$seed" --profile team --seed "$seed"
+python scripts/depth/pair.py "runs/plus-$seed" --profile team --seed "$seed" \
+  --agent codex-subagent-medium-v1 --model gpt-6.3-astra \
+  --mailbox "private_sessions/plus-$seed"
 ```
 
-上例是手工接口联调。正式 RSI 应使用独立目录和真实提案器。原版云端适配器只接受 depth，需为 depth_plus 使用独立通道并放行新增的 `sharing` 状态。不要把原来的提示或胜者复制到新版本，当前扩展包不包含 Astra 服务。全组冻结前继续封存确认集。
+- 第一条训练命令轮换九种配置的顺序，独立于搜索。第二条需要外部提案服务。模型和 agent 标签只作记录，须与实际使用的服务一致。要在原版工作树复现第一阶段，使用上节的脚本路径、`--track depth` 和独立目录，把各命令的 profile 改为 team，给配对脚本传入同样的服务参数。
+- [pair.py](../scripts/depth/pair.py) 对每个种子只初始化一次，共享基线后轮流运行两组并输出开发集汇总。偶数种子先 fixed，奇数种子先 adaptive。这便于单卡复现。第二阶段云端实测时两组在不同 GPU 上各自加锁，共用同一基线文件，启动顺序由资源池调度。各组内部保持顺序。
+- [bridge.py](../scripts/depth/bridge.py) 将标准输入原样写成 `{seed}-{arm}-{round:02d}.prompt`。外部调度器只把该文件内容交给一轮独立的模型上下文，再把原样 JSON 原子写入同名 `.reply`。只允许提案器看到本轮内容，不能让它直接浏览收件目录、消融或其他组历史。仓库不包含外部模型服务、认证或原始提示。采样和 GPU 非逐位确定，复跑可能得到不同轨迹。
+- 每对实验独占一个权限受限的收件目录。等待超过 165 秒时桥接进程退出，可让调度器完成原请求后重跑同一命令。配对脚本在中断的候选存在时先恢复，已写入的轮次不会重新提案。消融也可用原参数重跑并核对已有文件。不要更换受控源码、解释器、命令路径或提案服务后沿用旧目录。
+- 运行止于开发集。团队冻结前不锁定胜者或做确认评估。原版与扩展版的模型、代码体积和基线不同，须分开汇总。
