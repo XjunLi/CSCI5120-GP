@@ -1,0 +1,6 @@
+{
+  "round": 1,
+  "hypothesis": "share_mlp set to false lets each pass learn its own feed-forward transform while reusing attention and value tables. I expect lower BPB at eight executed layers.",
+  "prediction": "lower_bpb",
+  "change": {"share_mlp": false}
+}
