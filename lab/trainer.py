@@ -11,6 +11,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .corpus import encoder
+from . import sharing
 from .protocol import BYTE_LIMIT, PROFILES, ROOT, digest, read, source
 
 
@@ -82,16 +83,12 @@ def build_model(config, profile, device):
     with torch.device(device):
         model = gpt(spec)
     model.init_weights()
-    for i, block in enumerate(model.transformer.h):
-        if i >= unique:
-            model.transformer.h[i] = model.transformer.h[i % unique]
-            if str(i) in model.value_embeds:
-                model.value_embeds[str(i)] = model.value_embeds[str(i % unique)]
-            continue
+    for block in model.transformer.h:
         if config["mlp"] != "relu2":
             block.mlp = AlternateMLP(block.mlp, config["mlp"]).to(device)
         if config["value_gate"] == "constant" and block.attn.ve_gate is not None:
             block.attn.ve_gate = ConstantGate(config["kv_heads"])
+    sharing.tie_modules(model, sharing.DEFAULTS | config)
     if device.type == "cpu":
         model.float()
     return model

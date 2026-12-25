@@ -4,6 +4,8 @@ import os
 import tempfile
 from pathlib import Path
 
+from . import sharing
+
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / "autoresearch"
 REVISION = "228791fb499afffb54b46200aca536f79142f117"
@@ -23,10 +25,8 @@ SEEDS = (42, 43, 44)
 ROUNDS = 6
 BYTE_LIMIT = 16_000_000
 TRACKS = {
-    "depth": {
-        "unique_layers": [2, 4, 6, 8, 10, 12],
-        "repeats": [1, 2, 3],
-    },
+    "depth": sharing.DEPTH,
+    "depth_plus": sharing.SPACE,
     "optimizer": {
         "optimizer": ["muon_adamw", "adamw"],
         "matrix_lr_scale": [0.5, 0.75, 1.0, 1.25, 1.5],
@@ -50,12 +50,16 @@ def allowed(track, profile):
     return TRACKS[track]
 
 
-def baseline(profile):
+def baseline(profile, track=None):
     spec = PROFILES[profile]
-    return dict(unique_layers=6, repeats=1, optimizer="muon_adamw", matrix_lr_scale=1.0,
+    config = dict(unique_layers=6, repeats=1, optimizer="muon_adamw", matrix_lr_scale=1.0,
                 weight_decay=0.2, warmdown=0.5, kv_heads=2, window_pattern="SSSL",
                 mlp="relu2", value_gate="learned", vocab_size=spec["vocabularies"][-1],
                 context=spec["eval_context"])
+    if track == "depth_plus":
+        # Start with real recurrence so all six axes have a first-round intervention.
+        config.update(unique_layers=4, repeats=2, **sharing.DEFAULTS)
+    return config
 
 
 def digest(data):

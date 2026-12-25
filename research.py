@@ -34,7 +34,7 @@ def environment(profile):
 def experiment(profile, track, seed, agent, model):
     data, manifest = corpus(profile)
     spec = dict(profile=profile, track=track, seed=seed, agent=agent, model=model,
-                fixed=PROFILES[profile], allowed=allowed(track, profile), baseline=baseline(profile),
+                fixed=PROFILES[profile], allowed=allowed(track, profile), baseline=baseline(profile, track),
                 byte_limit=BYTE_LIMIT, rounds=ROUNDS, upstream=REVISION, sources=source_hashes(),
                 environment=environment(profile), data=manifest)
     return spec, data
