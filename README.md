@@ -1,5 +1,7 @@
 # CSCI5120 · 用有限的训练预算检验 agent 的搜索策略
 
+[Junzhe 的优化器搜索报告](report/optimizer-harness.pdf) · [实验摘要](report/README.md) · [结果和逐轮记录](results/optimizer_harness/) · [复核方法](scripts/optimizer_harness/)
+
 **同一个 agent 有六次实验机会。让它根据结果改写接下来的搜索规则，能否比始终自由选题找到更好的小语言模型？**
 
 我们以 [Karpathy 的 autoresearch](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117) 为训练起点，固定优化器更新次数和模型体积上限。每位同学负责一组变量，在自己的方向上独立跑固定策略与自适应策略。四个方向是同一个问题的四次检验。

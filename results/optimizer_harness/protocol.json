@@ -1,0 +1,100 @@
+{
+  "protocol": 1,
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "model_sha": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "server_sha": "38c5affb81c9a8f88f5538c7d11bc445e13bc46a2c6eda05694b8b31a8d45995",
+  "server_build": "b12359-b1b770d90",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "max_tokens": 52
+  },
+  "versions": {
+    "codex": "0.177.1",
+    "pi": "1.6.0",
+    "opencode": "2.4.1",
+    "dsh": "0.2.1-rc.3",
+    "claude": "2.1.331",
+    "claw": "0.1.13"
+  },
+  "arms": [
+    "codex",
+    "pi",
+    "opencode",
+    "dsh",
+    "claude",
+    "claw",
+    "plain",
+    "fixed",
+    "evolve",
+    "route_only",
+    "no_rollback",
+    "random_rules",
+    "blind",
+    "uniform",
+    "evolution",
+    "gp_ei",
+    "gp_lcb"
+  ],
+  "seeds": [
+    5120,
+    5121,
+    5122,
+    5123,
+    5124,
+    5125,
+    5126,
+    5127,
+    5128,
+    5129
+  ],
+  "training_seed": 42,
+  "budget": 20,
+  "fixed_anchors": 0,
+  "shortlist": 16,
+  "inputs": {
+    "study.py": "a65a8e595fce789851f20b7cd7ac8826ab2239222bda193ed1f6239a2a4997cf",
+    "bridge.py": "cbb9a896104697878f4f357fa1b0c4fede6cc500d249f1564e0d5d32f2107ebc",
+    "runtime.py": "42a94ec6fe0ecea6ea5a5023a3db13f8b7bfd82184fc874b129736cccedd8b21",
+    "search.py": "19bea73bf06b504f7e58109d9eed686a6af83d0f2cb0929c8fc11bb5141f7dd3",
+    "oracle.py": "e9b8bb69ef4585e86661444948bd526d232c89bc85b863bdbd68892d76dd0ab5",
+    "design.csv": "0c7c801ccbf6ee5ccd7932beb299e16b2df1044d8f022db7a9544ec860ca3e04",
+    "lookup_1000.csv": "b9dc035ec6dfd5cd29c29aede6bebdeaccdfb5cedb93366ebaeaa4764ef4bb2f",
+    "harness_worker.py": "1bc7e75b0918cdd0315cdb21560d1952e1afdb565b46968f4d2ea96a49876332"
+  },
+  "cli_sha": {
+    "codex": "ab1015a9ca50a0cb7cbc97a80b7d4f8f91472a5f9d66c44db25eb357b9d56f50",
+    "pi": "40239bb916b2b81d1d40cb48daa716d16352fe27931c326915becf1d343dfc5c",
+    "opencode": "f3da11bf51ace25b86f52e20368d415451d200d6b48101d9f4e5d721b1d2020e",
+    "claude": "db6a1c2506ce797e842028fb75f38f023a712ccbf9322497652510f0a179c806",
+    "claw": "77b96453fd74a80592634449ae14887b30edf8731520150dc0f2a272b7d20f50",
+    "dsh": "c6c38be7f9f66a7bfb96d5ac9490618f9713df5ffb552cb7e66b831affb20ab9"
+  },
+  "numpy": "2.5.5",
+  "primary": [
+    "evolve",
+    "fixed"
+  ],
+  "secondary": [
+    "route_only",
+    "plain",
+    "no_rollback",
+    "random_rules",
+    "blind"
+  ],
+  "metrics": [
+    "best_bpb_20",
+    "best_bpb_6",
+    "mean_simple_regret_1_to_20",
+    "top10_hit",
+    "elapsed",
+    "tokens"
+  ],
+  "validation": "Lock dev winners per run at 20 before evaluation. Compare only fixed nominees on independent text. Never return held-out scores to policies.",
+  "exclusions": "No score-dependent stopping. Retry only transport errors with identical prompt and seed. No replacement by other agents.",
+  "design_note": "Optimizer table and earlier aggregate findings were known to the designer. Benchmark agents receive only public axes and own trajectory. Retrospective on this grid.",
+  "frozen_at": "2026-12-24T21:16:59+00:00"
+}
