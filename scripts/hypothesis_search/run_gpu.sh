@@ -38,11 +38,11 @@ port=$("$PY" -c 'import socket; s=socket.socket();s.bind(("127.0.0.1",0));print(
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
 for n in {1..120}; do
-    if curl -fs "http://127.0.0.1:$port/health" >/dev/null; then break; fi
+    if curl --noproxy 127.0.0.1 -fs "http://127.0.0.1:$port/health" >/dev/null; then break; fi
     if ! kill -0 "$pid"; then tail -20 "$WORK/server-$job.log"; exit 1; fi
     sleep 1
 done
-curl -fsS "http://127.0.0.1:$port/health"
+curl --noproxy 127.0.0.1 -fsS "http://127.0.0.1:$port/health"
 nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits | awk -v p="$pid" '$1+0==p && $2>1500 {ok=1} END {exit !ok}'
 echo "GPU ready $job $domains"
 rc=0
