@@ -30,6 +30,7 @@ class Program:
         self.n = len(points)
         self.best = min(history, key=lambda h: h['bpb'])
         self.env = dict(zip(axes, map(numeric, zip(*points))))
+        self.labels = {str(v) for c in self.env.values() if c.dtype==object for v in c}
         self.env.update(turn=float(len(history)+1), best=self.best['bpb'],
                         previous=history[-1]['bpb'])
         self.cache = {}
@@ -89,6 +90,8 @@ class Program:
                 return float(a.value)
         if isinstance(a, ast.Name) and a.id in self.env:
             return self.env[a.id]
+        if isinstance(a, ast.Name) and a.id in self.labels:
+            return a.id
         if isinstance(a, ast.Name):
             raise ValueError(f'Unknown name {a.id}. Quote categorical labels as strings.')
         if isinstance(a, ast.IfExp):
@@ -105,6 +108,19 @@ class Program:
             return np.logical_not(x) if isinstance(a.op,ast.Not) else (-x if isinstance(a.op,ast.USub) else x)
         if isinstance(a,ast.Compare) and len(a.ops)==1 and type(a.ops[0]) in BINARY:
             return BINARY[type(a.ops[0])](self.visit(a.left), self.visit(a.comparators[0]))
+        if isinstance(a,ast.Compare) and len(a.ops)==1 and isinstance(a.ops[0],(ast.In,ast.NotIn)):
+            x,b=self.visit(a.left),a.comparators[0]
+            if isinstance(b,(ast.Tuple,ast.List,ast.Set)):
+                choices=[self.visit(k) for k in b.elts]
+                if not all(isinstance(v,(str,float)) for v in choices):
+                    raise ValueError('membership list must contain literal values')
+                is_in=np.isin(x,choices)
+            else:
+                target=self.visit(b)
+                if not isinstance(x,str) or getattr(target,'dtype',None)!=object:
+                    raise ValueError("Use field == 'label' for category comparisons")
+                is_in=np.array([x in z for z in target])
+            return np.logical_not(is_in) if isinstance(a.ops[0],ast.NotIn) else is_in
         if isinstance(a, ast.BinOp) and type(a.op) in BINARY:
             return BINARY[type(a.op)](self.number(a.left),self.number(a.right))
         if isinstance(a,ast.Call) and isinstance(a.func,ast.Name) and not a.keywords:

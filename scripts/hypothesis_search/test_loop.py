@@ -15,6 +15,9 @@ class Study(unittest.TestCase):
         p=Program(['a','b'],[('m','1'),('m','2'),('w','1')],[dict(index=0,bpb=2.),dict(index=2,bpb=1.)])
         np.testing.assert_allclose(p.evaluate("same(a) + 2*(a=='w') - mean(b) + b"),[-.5,.5,2.5])
         np.testing.assert_allclose(p.evaluate("count(a,b) + low(a,b)"),[3.,1.5,2.])
+        np.testing.assert_allclose(p.evaluate("m in a"),[1.,1.,0.])
+        np.testing.assert_allclose(p.evaluate("a in ['m','w']"),[1.,1.,1.])
+        np.testing.assert_allclose(p.evaluate("max(0,b,0.3,1.5)"),[1.5,2.,1.5])
         for code in ('open(1)', 'a.__dict__','(lambda:1)()', '1/0', 'exp(1000000)', 'unknown', 'a*10000000', 'mean(garbage)'):
             with self.assertRaises((ValueError,FloatingPointError)):
                 p.evaluate(code)

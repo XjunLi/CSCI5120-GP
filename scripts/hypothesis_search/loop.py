@@ -11,7 +11,7 @@ import numpy as np
 from policy import Program, gp_scores
 
 
-VERSION = 'self-edit-1'
+VERSION = 'self-edit-2'
 MODEL = 'Qwen3-4B-Instruct-2507-Q4_K_M'
 ROOT = Path(__file__).resolve().parents[2]
 SYSTEM = """You are an experimental scientist searching a finite grid of small Transformer training runs.
@@ -25,7 +25,7 @@ count(field), mean(field), low(field) give the visits, mean BPB and lowest BPB a
 These take bare axis names, optionally several for joint matches. With zero matches count is 0, mean and low return global observed mean.
 same(field) and last(field) are 1 for a match to the best or latest design on these fields, 0 otherwise.
 best and previous are BPB values. turn is the next query number.
-Allowed: numeric constants, comparisons, + - * / **, and or not, abs, sqrt, log, exp, min(...), max(...), where(condition,a,b), and Python conditional expressions. Strings use single quotes. Avoid division by zero. No assignments, imports or indexing.
+Allowed: numeric constants, comparisons, + - * / **, and or not, abs, sqrt, log, exp, min(...), max(...), where(condition,a,b), and Python conditional expressions. For categories use field == 'label'. For a conditional write (a if condition else b). Never use 'then'. Avoid division by zero. No assignments, imports or indexing.
 Keep the program compact, at most 550 characters. You decide how to rank points. You may copy your previous expression."""
 SETTINGS = dict(temperature=.6,top_p=.9,top_k=20,min_p=0,repeat_penalty=1.0)
 
@@ -130,7 +130,7 @@ def plan(port,desc,axes,points,h,seed):
     prompt=plan_prompt(desc,h,points)
     traces=[]
     pc=Program(axes,points,h)
-    for retry in range(5):
+    for retry in range(3):
         val,trace=ask(port,prompt,dict(reflection=None,hypothesis=None,program=None,width=[str(k) for k in range(1,17)],instruction=None),
                       seed_for(seed,len(h),'plan',retry),460)
         traces.append(trace)
@@ -140,8 +140,24 @@ def plan(port,desc,axes,points,h,seed):
                 return val,traces
             except (TypeError,SyntaxError,ValueError,ArithmeticError,OverflowError) as e:
                 trace['error']=str(e)[:150]
-        prompt+='\nYour previous response failed validation: '+trace['error']+'. Provide all four fields with a valid shorter program. '+(val['program'][:350] if val else '')
-    raise ValueError('No executable program after 5 attempts: '+json.dumps(traces))
+                problem=trace['error']
+                expr=val['program']
+                for j in range(3):
+                    fix=(desc+API+'\nYour hypothesis: '+val['hypothesis']+'\nYour expression: '+expr[:550]+
+                         '\nExecution failed: '+problem+'\nRepair only the executable expression. Preserve the intended comparison. '
+                         'Use short valid Python, single quoted labels, no pseudocode. Replace unsupported functions with arithmetic on available inputs.')
+                    edit,record=ask(port,fix,dict(program=None),seed_for(seed,len(h),'repair',retry,j),230)
+                    record['purpose']='syntax repair'
+                    traces.append(record)
+                    if edit:
+                        expr=edit['program']
+                        try:
+                            pc.evaluate(expr)
+                            return dict(val,program=expr),traces
+                        except (TypeError,SyntaxError,ValueError,ArithmeticError) as err:
+                            problem=record['error']=str(err)[:150]
+        prompt+='\nThe previous version failed validation. Write a different compact scoring expression and include all fields.'
+    raise ValueError('No executable program after model repairs: '+json.dumps(traces))
 
 
 def ranked(program,axes,points,h,order):
