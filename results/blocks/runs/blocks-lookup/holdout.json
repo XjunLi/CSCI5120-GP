@@ -1,0 +1,53 @@
+{
+  "created": "2026-12-24 21:25:33 UTC",
+  "source": "ClimbMix shard 06542; lab.corpus.documents + prefix at 9c7ced3; consecutive independent document groups, 131072 prefix characters per group, joined by newline",
+  "files": {
+    "confirm.txt": {
+      "sha256": "2e1328bb5426733939abc1e7d0ebc5a34b5179409df8ff9c194d512785b58870",
+      "bytes": 131317
+    },
+    "dev.txt": {
+      "sha256": "1f9ae9295debdea9f23a2ffb23b78a70c48b7f4342d117c9ebe975121753fdcf",
+      "bytes": 131365
+    },
+    "new1.txt": {
+      "sha256": "2411882af692807e31d183230cd18098ef7fff01f0179588387e82a8301eb5da",
+      "bytes": 131311
+    },
+    "new2.txt": {
+      "sha256": "59e1d5c72526e79f89b38e882c2b969f6ea0bdadbe049018aceaafba1827d13f",
+      "bytes": 131220
+    },
+    "new3.txt": {
+      "sha256": "b3f2d55bada3ca1d8891824c15da3c66139b54be49167136b7e8a4c65f540191",
+      "bytes": 131250
+    },
+    "new4.txt": {
+      "sha256": "5303266d24793876998cd014234f92533ef17d3bf3638e7c7b9d29c568cf2868",
+      "bytes": 131316
+    },
+    "new5.txt": {
+      "sha256": "e59e1ba30125dd4f98c3ec8407b79fe66e93ab8e9b95510f6c4ae41f4b3ffcc8",
+      "bytes": 131397
+    },
+    "new6.txt": {
+      "sha256": "a598d917b85cd2cc915a768969d8310af25b0ccc9e2a2da648a9caa348681374",
+      "bytes": 131267
+    },
+    "new7.txt": {
+      "sha256": "2d39fcd6413997d30d51de6683def383edf619d37a9cd6ccd0626332d62caa4f",
+      "bytes": 131331
+    },
+    "new8.txt": {
+      "sha256": "f046d9018a0914c3b79ec67919c0c7b61bf550cf2ee019300378e471001d726e",
+      "bytes": 131274
+    },
+    "shard_06542.parquet": {
+      "sha256": "769fe59d108dfd2cfa186c63173b83fbfb90a7adb3519519ba6eaa6ca9889f94"
+    }
+  },
+  "chooser": "per policy and run, minimum development BPB after 20. Also retain primary run minimum through 6 for budget sensitivity. Add default NorMuon and full-grid development winner as references. Deduplicate by configuration ID.",
+  "evaluation": "First reproduce dev scores on the same GPU model and code. Report existing confirm separately. Primary held-out score is the byte-weighted average of eight new consecutive blocks. Do not feed back any confirm or new score, select on these scores, or retune the policies.",
+  "primary": "evolve minus fixed, paired on all ten search replicates; lower is better. Report descriptive paired bootstrap 95% intervals and exact two-sided swap tests. All other comparisons exploratory.",
+  "native": "Separate three matched seeds 5120 to 5122 for six native CLI sessions with forced score tool. Each session has twenty unique configurations."
+}

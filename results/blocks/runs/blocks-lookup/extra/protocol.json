@@ -1,0 +1,32 @@
+{
+  "main": "dba9588ed26fb87c4c17aa2a02113302c0e2a8409fbec034f396cbc0e5ab1af5",
+  "variants": {
+    "named": [
+      "plain",
+      "fixed",
+      "evolve",
+      "route_only",
+      "no_rollback",
+      "random_rules",
+      "blind",
+      "codex",
+      "pi",
+      "opencode",
+      "dsh",
+      "claude",
+      "claw"
+    ],
+    "named_gp": [
+      "codex",
+      "pi",
+      "opencode",
+      "dsh",
+      "claude",
+      "claw"
+    ]
+  },
+  "source": "476ff5cbe04e89a4900e233f534a1ec544f0356a28d17ccd85ca02601dbeb5fd",
+  "named": "Map all four axes explicitly; unchanged codes.",
+  "gp": "Same 16-candidate fixed GP shortlist for all six CLIs.",
+  "status": "exploratory after original evaluation"
+}
