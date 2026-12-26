@@ -32,7 +32,7 @@ build_server() {
     if ! test -e src/.git; then git clone --quiet --depth 1 --branch b12359 https://github.com/ggml-org/llama.cpp.git src; fi
     git -C src rev-parse HEAD
     test "$(git -C src rev-parse --short=9 HEAD)" = b1b770d90
-    cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89 -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_UI=OFF -DGGML_NATIVE=OFF -DLLAMA_BUILD_TOOLS=ON -DGGML_CCACHE=OFF
+    cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=89 -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_CURL=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DGGML_NATIVE=OFF -DLLAMA_BUILD_TOOLS=ON -DGGML_CCACHE=OFF
     cmake --build build --target llama-server -j "${SLURM_CPUS_PER_TASK:-4}"
 }
 fetch_model & modelpid=$!
