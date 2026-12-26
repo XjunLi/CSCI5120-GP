@@ -52,7 +52,8 @@ class Study(unittest.TestCase):
                 self.assertNotIn('provenance',prompt)
                 self.assertNotIn(str(y[rows[0][3]['index']]),prompt)
             report=analyze(out,tables,[102])
-            self.assertEqual(len(report['pairs']),4)
+            self.assertEqual({r['domain'] for r in report['pairs']}, {p.stem for p in tables.glob('*.json')})
+            self.assertEqual(len(report['pairs']), len(list(tables.glob('*.json'))))
             self.assertEqual(report['invalid_runs'],[])
 
 

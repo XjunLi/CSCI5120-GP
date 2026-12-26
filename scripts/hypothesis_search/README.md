@@ -23,11 +23,15 @@ The two algorithmic controls use uniform sampling without replacement and a Gaus
 | Table | Candidate count | Queries | Training seeds per candidate |
 |---|---:|---:|---:|
 | optimizer | 1,000 | 20 | 1 |
+| blocks | 1,080 | 20 | 1 |
+| blocks72 | 72 | 20 | 1 |
 | schedule | 90 | 20 | 3 |
 | text | 20 | 10 | 3 |
 | depth | 9 | 4 | 3 |
 
-The smaller tables are pilot checks. Independent RTX 4090 sweeps target 46 depth designs, 72 attention/MLP/gate designs and 52 vocabulary/context designs. Filter models exceeding 16,000,000 bytes, require at least 40 valid candidates and use 20 queries per run. Each new model receives 730 updates of 32,768 targets with training seed 42. Keep these sweeps separate from the team measurements.
+The smaller text and depth tables are pilot checks. Independent RTX 4090 sweeps target 46 depth designs and 52 vocabulary/context designs. Filter models exceeding 16,000,000 bytes, require at least 40 valid candidates and use 20 queries per run. Each new model receives 730 updates of 32,768 targets with training seed 42. Keep these sweeps separate from the team measurements.
+
+The architecture tables use [YU Zhouliang's archived measurements](https://github.com/XjunLi/CSCI5120-GP/tree/33da9725f75c32bd3cad4928dbfb322141ada4be/results/blocks). The wider grid reuses all 72 original seed-42 configurations. We restore design order before constructing either table and do not expose the score ranking. The 72-cell comparison is a sensitivity analysis with overlapping measurements. Run `python scripts/hypothesis_search/build_blocks.py --check` and launch `bash scripts/hypothesis_search/run_gpu.sh blocks,blocks72 results/hypothesis_domains architecture` to run both.
 
 The model is Qwen3-4B-Instruct-2507 Q4_K_M, temperature 0.6, top-p 0.9, top-k 20. Use search seeds 5120 through 5129. Mean paired gain is best fixed BPB minus best rsi BPB. Report wins, ties, losses and the two-sided sign-flip test across complete pairs. Separately report formula changes, ties in ranking, predictions and how often selected trials would be missing under the original program with the same observed history. This last check measures opportunity, not the outcome of a different search.
 
@@ -37,6 +41,6 @@ These runs select on development BPB. The designers have seen the original table
 
 Use Python 3.12 and NumPy 2.5.5. The four archived JSON tables include their source revisions. With team git history available, run `python scripts/hypothesis_search/build_domains.py --check`. Run `python -m unittest discover -s scripts/hypothesis_search` to check the interpreter, tables and matched trajectories. Tests use mock decisions and a temporary output directory.
 
-On the allocated node, set WORK to a private scratch directory and PY to the Python executable. Run `bash scripts/hypothesis_search/prepare.sh` for the pinned model and CUDA build. Run `bash scripts/hypothesis_search/run_gpu.sh optimizer,schedule,text,depth` under Slurm. Training a new table uses `EXPAND_ROOT=... bash scripts/hypothesis_search/expand.sh "$PWD" blocks "$WORK/tables"` with the prepared training environment. Pass the domain, table directory and study name to run_gpu.sh for each new table.
+On the allocated node, set WORK to a private scratch directory and PY to the Python executable. Run `bash scripts/hypothesis_search/prepare.sh` for the pinned model and CUDA build. Run `bash scripts/hypothesis_search/run_gpu.sh optimizer,schedule,text,depth` under Slurm. Training a new table uses `EXPAND_ROOT=... bash scripts/hypothesis_search/expand.sh "$PWD" depth4090 "$WORK/tables"` with the prepared training environment. Use `text4090` for the vocabulary grid. Pass the domain, table directory and study name to run_gpu.sh for each new table.
 
 The output folder contains tables, per-seed runs, environment logs and summary files. To recompute results run `python scripts/hypothesis_search/analysis.py STUDY/runs --tables STUDY/tables --seeds 5120:5130 --out STUDY/summary`. Only the score table and recorded trajectories are required for this analysis.
