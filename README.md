@@ -1,36 +1,41 @@
 GitHub: <https://github.com/XjunLi/CSCI5120-GP>
 
-# Harness-Level Self-Improvement in Language Model Agents
+# When Does Adaptive Search Help?
 
-CSCI5120 · Group 15 · *When Does Adaptive Search Help?*
+CSCI5120 · Group 15
 
-A language model proposes Transformer experiments, observes validation loss and revises the software that selects its next candidates. We study two forms of harness improvement with the proposer weights fixed. In **rule selection**, the agent tries a rule for two queries, then keeps or reverses it. In **program editing**, the agent can rewrite the ranking function itself.
+We study recursive self-improvement in the software that guides a language model’s experiments. The model observes validation loss and can revise either the rule that selects candidates or the program that ranks them. Its weights stay fixed.
 
-We completed 2,454 training runs across depth and sharing, tokenization, block design and optimization. With coded optimizer choices, adaptive rules won eight of ten paired searches. The prompt included a key to the codes. On the 72-design block grid, eight pairs tied. [Results by study](results/README.md) · [Interactive demo](demo/index.html) (open locally)
+We trained 2,454 Transformers across four studies. On the 1,000-configuration optimizer grid, adaptive selection won eight of ten paired searches. On the 72-design block grid, eight pairs tied. Each pair shared the same scores and 20-query budget. [Results](results/README.md) · [Interactive demo](demo/index.html) (open locally)
 
-## Train models and run the harness
+## Run the CPU demo
 
-Use Python 3.12, [uv](https://docs.astral.sh/uv/), Linux and one BF16 CUDA GPU. The optimizer study uses an RTX 4090. Clone the repository and run the commands from its root.
+Install Git, Python 3 and [uv](https://docs.astral.sh/uv/). The launcher prepares an isolated Python 3.12 environment if necessary.
 
 ```bash
 git clone --recursive https://github.com/XjunLi/CSCI5120-GP.git
 cd CSCI5120-GP
-uv venv --python 3.12 .venv
-source .venv/bin/activate
-uv pip install --torch-backend cu128 -r requirements-research.txt
-python research.py prepare --profile team
-python experiment.py train optimizer --profile team --run runs/opt
+python run.py
 ```
 
-Training produces 1,000 checkpoints and a new score table. Start [the local Qwen server](docs/EXPERIMENTS.md#start-the-proposer) in another terminal, then run the two experiments against **your new table**.
+This trains nine small Transformers for eight updates each on local text. Random search and Gaussian process search each query four designs. The launcher reloads their winners and scores them on separate text. See `runs/demo-depth/program/summary.json` and `held_out.csv`. The demo uses no language model or API and produces development scores.
+
+## Run the agent experiments
+
+Install [llama-server and the Qwen3-4B weights](docs/EXPERIMENTS.md#start-the-proposer). The launcher starts and stops its own local server. To train the optimizer grid on one RTX 4090, run both search protocols and evaluate their winners, use
 
 ```bash
-python experiment.py rules optimizer --run runs/opt --seeds 5120:5130
-python experiment.py program optimizer --run runs/opt --seeds 5120
+python run.py team --model /path/to/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
 ```
 
-Read `runs/opt/rules/summary.json` and `runs/opt/program/summary.json`. Each run also saves the proposals and scores. [Score the winners on held-out text](docs/EXPERIMENTS.md#score-the-selected-models) after selection.
+To run new agent decisions on the published optimizer scores, use
 
-- [CPU example, full grids and harness options](docs/EXPERIMENTS.md)
-- [Individual training studies, paired runs and six coding clients](docs/RETRAIN.md)
+```bash
+python run.py search --model /path/to/Qwen3-4B-Instruct-2507-Q4_K_M.gguf --seeds 5120
+```
+
+Add `--study blocks72` for the architecture comparison. Each run saves its choices and scores under `runs/`. Repeat a command to resume it or pass a fresh `--run` directory.
+
+- [Data, individual training commands, search protocols and evaluation](docs/EXPERIMENTS.md)
+- [Original training studies and six coding clients](docs/RETRAIN.md)
 - [Training configs](configs/training/) · [Search settings](configs/studies.json) · [Earlier NAS pilot](NAS.md)

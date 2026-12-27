@@ -2,6 +2,21 @@
 
 A **training seed** determines the weights used to measure a candidate. A **search seed** determines how the agent explores these candidates. The fixed and adaptive policies in one pair use the same score table. One query reveals one validation loss. Lower bits per byte (BPB) is better.
 
+## Single-command runs
+
+From the repository root, use Python 3 and Git. If the active interpreter lacks the pinned packages, the launcher uses uv to prepare a Python 3.12 environment in `.cache/`. The first run needs network access for missing packages or submodules.
+
+| Command | Training and search |
+|---|---|
+| `python run.py` | Train nine depth and sharing models on CPU with seed 42. Compare random and Gaussian process search, then score both winners. |
+| `python run.py --model MODEL.gguf` | Add frozen, instructions-only and self-editing Qwen searches to the CPU demo. |
+| `python run.py team --model MODEL.gguf` | Prepare ClimbMix, train the full optimizer grid on one RTX 4090, run the rule and program experiments, then score locked winners on eight additional text blocks. |
+| `python run.py search --model MODEL.gguf --seeds 5120` | Generate fresh searches using published scores. No training or checkpoint rescoring. |
+
+For agent runs, install [llama.cpp and the model](#start-the-proposer). Leave port 18931 free or set `--port`. The launcher manages its own server. Use `--server /path/to/llama-server` if needed. For local training data pass `--source-dir /path/to/shards` to `team`.
+
+Both `team` and `search` accept `--study optimizer` (default), `blocks72`, `blocks`, `text` or `depth`. The first two run rule selection on seeds 5120–5129 and program editing on seed 5120. The others run program editing only. Use `--seeds` to override both protocols. Each protocol saves `summary.json`, `winners.json` and `traces/` in `runs/<mode>-<study>/<protocol>/`. Fresh training adds `held_out.csv`. Use a new `--run` directory when changing settings.
+
 ## Set up
 
 ```bash
