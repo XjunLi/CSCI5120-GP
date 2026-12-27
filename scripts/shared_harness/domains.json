@@ -1,0 +1,14 @@
+{
+  "optimizer": {
+    "fields": ["optimizer", "matrix_lr_scale", "recipe"],
+    "symbols": ["ABCDE", "12345678", "ABCDEFGHIJKLMNOPQRSTUVWXY"],
+    "single_axis_rules": ["OPT", "RATE", "SET"],
+    "coverage_count": 100
+  },
+  "blocks": {
+    "fields": ["kv_heads", "window_pattern", "mlp", "value_gate"],
+    "symbols": ["ABC", "1234", "XYZ", "PQ"],
+    "single_axis_rules": ["KV", "WIN", "MLP", "GATE"],
+    "coverage_count": 8
+  }
+}

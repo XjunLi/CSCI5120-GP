@@ -1,0 +1,1758 @@
+{
+ "version": "self-edit-2",
+ "model": "deepseek-flash / API / non-thinking",
+ "table_sha256": "97769d215b2ca6c306f8ed73e8621dfd5f37ef5ce87b09b7e048173f70a34010",
+ "seed": 5120,
+ "domain": "optimizer",
+ "arm": "rsi",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 804,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "adamw",
+    "0.625",
+    "warmup"
+   ],
+   "bpb": 1.683006960150383,
+   "best": 1.683006960150383,
+   "improved": true
+  },
+  {
+   "index": 166,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "adamw",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.5705735693690013,
+   "best": 1.5705735693690013,
+   "improved": true
+  },
+  {
+   "index": 283,
+   "choice": "1",
+   "test": "Test adamw at lr_scale 1.25 with long_decay to separate lr_scale from short_decay; expect near 1.57 BPB, confirming lr_scale as the main driver.",
+   "prediction": "better",
+   "program": "10*(optimizer=='adamw') + 6*(lr_scale==1.25) + 3*(lr_scale==1.0) + 2*(recipe=='long_decay') + 2*(recipe=='short_decay') - 4*abs(log(lr_scale/1.25)) - 3*(optimizer!='adamw') + 1*same('optimizer')",
+   "instruction": "Next version: check whether lr_scale 1.25 or short_decay drove trial 2's gain by testing lr_scale 1.25 with a new recipe; keep adamw priority, reward lr_scale near 1.25, and penalize untested optimizer families until AdamW lr is pinned down.",
+   "reflection": "Trial 2 (adamw, 1.25, short_decay) improved to 1.5706 BPB, beating trial 1's 1.6830; both changes were confounded, so the gain cannot be attributed to lr_scale or recipe individually.",
+   "hypothesis": "Repeating adamw at lr_scale 1.25 with a different recipe (e.g. long_decay) will stay near 1.57 BPB, confirming lr_scale 1.25 as the main driver rather than short_decay.",
+   "width": 8,
+   "score_levels": 32,
+   "proposed_width": 8,
+   "proposed_program": "10*(optimizer=='adamw') + 6*(lr_scale==1.25) + 3*(lr_scale==1.0) + 2*(recipe=='long_decay') + 2*(recipe=='short_decay') - 4*abs(log(lr_scale/1.25)) - 3*(optimizer!='adamw') + 1*same('optimizer')",
+   "proposed_instruction": "Next version: check whether lr_scale 1.25 or short_decay drove trial 2's gain by testing lr_scale 1.25 with a new recipe; keep adamw priority, reward lr_scale near 1.25, and penalize untested optimizer families until AdamW lr is pinned down.",
+   "shortlist": [
+    283,
+    316,
+    962,
+    583,
+    662,
+    270,
+    387,
+    891
+   ],
+   "initial_policy_shortlist": [
+    283,
+    316,
+    962,
+    583,
+    662,
+    270,
+    387,
+    891
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "prompt_sha": "850fe9602af2a6e3937b8cde407f5c7a3f0efa6ea35afd720ed55b00ced8ca64",
+     "decode_seed_applied": false,
+     "seconds": 1.86,
+     "usage": {
+      "prompt_tokens": 1174,
+      "completion_tokens": 296,
+      "total_tokens": 1470,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1174
+     },
+     "raw": "{\"reflection\": \"Trial 2 (adamw, 1.25, short_decay) improved to 1.5706 BPB, beating trial 1's 1.6830; both changes were confounded, so the gain cannot be attributed to lr_scale or recipe individually.\", \"hypothesis\": \"Repeating adamw at lr_scale 1.25 with a different recipe (e.g. long_decay) will stay near 1.57 BPB, confirming lr_scale 1.25 as the main driver rather than short_decay.\", \"program\": \"10*(optimizer=='adamw') + 6*(lr_scale==1.25) + 3*(lr_scale==1.0) + 2*(recipe=='long_decay') + 2*(recipe=='short_decay') - 4*abs(log(lr_scale/1.25)) - 3*(optimizer!='adamw') + 1*same('optimizer')\", \"width\": \"8\", \"instruction\": \"Next version: check whether lr_scale 1.25 or short_decay drove trial 2's gain by testing lr_scale 1.25 with a new recipe; keep adamw priority, reward lr_scale near 1.25, and penalize untested optimizer families until AdamW lr is pinned down.\"}"
+    },
+    {
+     "prompt_sha": "6149a7194cf3a637b7483820b3e1039bb477d5bc739c3011463798cf6b7793f2",
+     "decode_seed_applied": false,
+     "seconds": 0.94,
+     "usage": {
+      "prompt_tokens": 1167,
+      "completion_tokens": 59,
+      "total_tokens": 1226,
+      "prompt_tokens_details": {
+       "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 783
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"Test adamw at lr_scale 1.25 with long_decay to separate lr_scale from short_decay; expect near 1.57 BPB, confirming lr_scale as the main driver.\",\"prediction\":\"better\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "adamw",
+    "1.25",
+    "long_decay"
+   ],
+   "bpb": 1.6007501160294642,
+   "best": 1.5705735693690013,
+   "improved": false
+  },
+  {
+   "index": 891,
+   "choice": "7",
+   "test": "AdamW at lr_scale 1.25 with wd095 tests whether a fresh weight-decay recipe matches short_decay's gain, predicting a score between 1.57 and 1.60 BPB.",
+   "prediction": "worse",
+   "program": "10*(optimizer=='adamw') + 6*(lr_scale==1.25) + 3*(lr_scale==1.0) + 3*(recipe=='short_decay') + 1*(recipe=='long_decay') - 4*abs(log(lr_scale/1.25)) - 3*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25)",
+   "instruction": "Confirm whether short_decay drives trial 2's gain by testing adamw at lr_scale 1.25 with a fresh recipe; preserve adamw priority, reward lr_scale near 1.25, keep short_decay bonus only at 1.25, and penalize untested optimizer families.",
+   "reflection": "Trial 3 (adamw, lr_scale 1.25, long_decay) scored 1.6008 BPB, worse than trial 2's 1.5706 (adamw, 1.25, short_decay), so lr_scale 1.25 alone does not explain the gain; short_decay appears to contribute. AdamW with lr_scale 1.25 remains the best family observed.",
+   "hypothesis": "AdamW at lr_scale 1.25 with a third recipe (e.g. wd095 or cosine) will score between 1.57 and 1.60 BPB, indicating short_decay is a real but modest contributor rather than noise.",
+   "width": 8,
+   "score_levels": 32,
+   "proposed_width": 8,
+   "proposed_program": "10*(optimizer=='adamw') + 6*(lr_scale==1.25) + 3*(lr_scale==1.0) + 3*(recipe=='short_decay') + 1*(recipe=='long_decay') - 4*abs(log(lr_scale/1.25)) - 3*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25)",
+   "proposed_instruction": "Confirm whether short_decay drives trial 2's gain by testing adamw at lr_scale 1.25 with a fresh recipe; preserve adamw priority, reward lr_scale near 1.25, keep short_decay bonus only at 1.25, and penalize untested optimizer families.",
+   "shortlist": [
+    316,
+    962,
+    583,
+    662,
+    270,
+    387,
+    891,
+    504
+   ],
+   "initial_policy_shortlist": [
+    316,
+    962,
+    583,
+    662,
+    270,
+    387,
+    891,
+    504
+   ],
+   "rank": 7,
+   "outside_initial": false,
+   "calls": [
+    {
+     "prompt_sha": "71aabf0838332f454e14a4a53bd44f5b5347aa7dea23ef8603f3bd7b25b20245",
+     "decode_seed_applied": false,
+     "seconds": 1.47,
+     "usage": {
+      "prompt_tokens": 1466,
+      "completion_tokens": 344,
+      "total_tokens": 1810,
+      "prompt_tokens_details": {
+       "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 826
+     },
+     "raw": "{\"reflection\": \"Trial 3 (adamw, lr_scale 1.25, long_decay) scored 1.6008 BPB, worse than trial 2's 1.5706 (adamw, 1.25, short_decay), so lr_scale 1.25 alone does not explain the gain; short_decay appears to contribute. AdamW with lr_scale 1.25 remains the best family observed.\", \"hypothesis\": \"AdamW at lr_scale 1.25 with a third recipe (e.g. wd095 or cosine) will score between 1.57 and 1.60 BPB, indicating short_decay is a real but modest contributor rather than noise.\", \"program\": \"10*(optimizer=='adamw') + 6*(lr_scale==1.25) + 3*(lr_scale==1.0) + 3*(recipe=='short_decay') + 1*(recipe=='long_decay') - 4*abs(log(lr_scale/1.25)) - 3*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25)\", \"width\": \"8\", \"instruction\": \"Confirm whether short_decay drives trial 2's gain by testing adamw at lr_scale 1.25 with a fresh recipe; preserve adamw priority, reward lr_scale near 1.25, keep short_decay bonus only at 1.25, and penalize untested optimizer families.\"}"
+    },
+    {
+     "prompt_sha": "63ee1a8970db472d5b170fcecc8dff2ef023b247ecdabd02f75475efea2bd852",
+     "decode_seed_applied": false,
+     "seconds": 0.76,
+     "usage": {
+      "prompt_tokens": 1364,
+      "completion_tokens": 60,
+      "total_tokens": 1424,
+      "prompt_tokens_details": {
+       "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 980
+     },
+     "raw": "{\"choice\":\"7\",\"test\":\"AdamW at lr_scale 1.25 with wd095 tests whether a fresh weight-decay recipe matches short_decay's gain, predicting a score between 1.57 and 1.60 BPB.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "adamw",
+    "1.25",
+    "wd095"
+   ],
+   "bpb": 1.5793030358989408,
+   "best": 1.5705735693690013,
+   "improved": false
+  },
+  {
+   "index": 812,
+   "choice": "1",
+   "test": "AdamW at lr_scale 1.25 with cosine tests whether the 1.25 gain generalizes beyond short_decay, expecting BPB between 1.565 and 1.585 and likely better than 1.5706.",
+   "prediction": "better",
+   "program": "10*(optimizer=='adamw') + 7*(lr_scale==1.25) + 4*(lr_scale==1.0) + 4*(recipe=='short_decay') + 2*(recipe=='cosine') + 1*(recipe=='momentum99') - 5*abs(log(lr_scale/1.25)) - 4*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25) - 3*count('optimizer')",
+   "instruction": "Use trial 4 to temper short_decay claims; prioritize fresh recipes at lr_scale 1.25, keep adamw dominant, penalize over-visited optimizer-recipe pairs, and require each new test to isolate one variable.",
+   "reflection": "Trial 4 (adamw, 1.25, wd095) scored 1.5793, worse than trial 2's 1.5706 but better than trial 3's 1.6008, so short_decay may still contribute modestly; lr_scale 1.25 remains the strongest observed driver.",
+   "hypothesis": "AdamW at lr_scale 1.25 with cosine or momentum99 will score between 1.565 and 1.585 BPB, testing whether the gain generalizes beyond short_decay.",
+   "width": 8,
+   "score_levels": 48,
+   "proposed_width": 8,
+   "proposed_program": "10*(optimizer=='adamw') + 7*(lr_scale==1.25) + 4*(lr_scale==1.0) + 4*(recipe=='short_decay') + 2*(recipe=='cosine') + 1*(recipe=='momentum99') - 5*abs(log(lr_scale/1.25)) - 4*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25) - 3*count('optimizer')",
+   "proposed_instruction": "Use trial 4 to temper short_decay claims; prioritize fresh recipes at lr_scale 1.25, keep adamw dominant, penalize over-visited optimizer-recipe pairs, and require each new test to isolate one variable.",
+   "shortlist": [
+    812,
+    316,
+    165,
+    169,
+    168,
+    167,
+    962,
+    583
+   ],
+   "initial_policy_shortlist": [
+    316,
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "939ef483fefa8a1127511fe21735f15278644d088b649769480cf06d2d66dea4",
+     "decode_seed_applied": false,
+     "seconds": 1.74,
+     "usage": {
+      "prompt_tokens": 1628,
+      "completion_tokens": 319,
+      "total_tokens": 1947,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 860
+     },
+     "raw": "{\"reflection\": \"Trial 4 (adamw, 1.25, wd095) scored 1.5793, worse than trial 2's 1.5706 but better than trial 3's 1.6008, so short_decay may still contribute modestly; lr_scale 1.25 remains the strongest observed driver.\", \"hypothesis\": \"AdamW at lr_scale 1.25 with cosine or momentum99 will score between 1.565 and 1.585 BPB, testing whether the gain generalizes beyond short_decay.\", \"program\": \"10*(optimizer=='adamw') + 7*(lr_scale==1.25) + 4*(lr_scale==1.0) + 4*(recipe=='short_decay') + 2*(recipe=='cosine') + 1*(recipe=='momentum99') - 5*abs(log(lr_scale/1.25)) - 4*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25) - 3*count('optimizer',optimizer,recipe,recipe)\", \"width\": \"8\", \"instruction\": \"Use trial 4 to temper short_decay claims; prioritize fresh recipes at lr_scale 1.25, keep adamw dominant, penalize over-visited optimizer-recipe pairs, and require each new test to isolate one variable.\"}",
+     "error": "give one or more axis names"
+    },
+    {
+     "prompt_sha": "f40085ab3cf1c8848a260f1c308620ac997501c56966bc50f35fa36f4d03fba7",
+     "decode_seed_applied": false,
+     "seconds": 0.58,
+     "usage": {
+      "prompt_tokens": 1065,
+      "completion_tokens": 128,
+      "total_tokens": 1193,
+      "prompt_tokens_details": {
+       "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 425
+     },
+     "raw": "{\"program\":\"10*(optimizer=='adamw') + 7*(lr_scale==1.25) + 4*(lr_scale==1.0) + 4*(recipe=='short_decay') + 2*(recipe=='cosine') + 1*(recipe=='momentum99') - 5*abs(log(lr_scale/1.25)) - 4*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25) - 3*count('optimizer')\"}",
+     "purpose": "syntax repair"
+    },
+    {
+     "prompt_sha": "dcdeb34acf0eb01c9467dd0b26d96531b6791bd5f7139f389dd1f41e55be505b",
+     "decode_seed_applied": false,
+     "seconds": 0.53,
+     "usage": {
+      "prompt_tokens": 1483,
+      "completion_tokens": 64,
+      "total_tokens": 1547,
+      "prompt_tokens_details": {
+       "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 971
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"AdamW at lr_scale 1.25 with cosine tests whether the 1.25 gain generalizes beyond short_decay, expecting BPB between 1.565 and 1.585 and likely better than 1.5706.\",\"prediction\":\"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "adamw",
+    "1.25",
+    "cosine"
+   ],
+   "bpb": 1.5790125763434015,
+   "best": 1.5705735693690013,
+   "improved": false
+  },
+  {
+   "index": 316,
+   "choice": "5",
+   "test": "AdamW at lr_scale 1.25 with momentum99 tests whether a fresh momentum recipe beats short_decay's 1.5706 BPB.",
+   "prediction": "better",
+   "program": "10*(optimizer=='adamw') + 7*(lr_scale==1.25) + 4*(lr_scale==1.0) + 4*(recipe=='short_decay') + 3*(recipe=='momentum99') + 2*(recipe=='momentum97') + 1*(recipe=='cosine') - 5*abs(log(lr_scale/1.25)) - 4*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25) - 3*count('optimizer') - 4*count('optimizer','recipe')",
+   "instruction": "Treat trials 4 and 5 as evidence that short_decay's gain is recipe-specific, not general. Keep adamw and lr_scale 1.25 dominant; test fresh momentum recipes at 1.25, penalize revisited optimizer-recipe pairs, and isolate one variable per query.",
+   "reflection": "Trial 5 (adamw, 1.25, cosine) scored 1.5790, worse than trial 2's 1.5706, so short_decay's edge is not matched by cosine; lr_scale 1.25 remains the dominant driver with recipes clustered 1.57-1.60.",
+   "hypothesis": "AdamW at lr_scale 1.25 with momentum99 or momentum97 will land between 1.565 and 1.585 BPB, testing whether optimizer-momentum recipes beat short_decay's 1.5706.",
+   "width": 8,
+   "score_levels": 62,
+   "proposed_width": 8,
+   "proposed_program": "10*(optimizer=='adamw') + 7*(lr_scale==1.25) + 4*(lr_scale==1.0) + 4*(recipe=='short_decay') + 3*(recipe=='momentum99') + 2*(recipe=='momentum97') + 1*(recipe=='cosine') - 5*abs(log(lr_scale/1.25)) - 4*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25) - 3*count('optimizer') - 4*count('optimizer','recipe')",
+   "proposed_instruction": "Treat trials 4 and 5 as evidence that short_decay's gain is recipe-specific, not general. Keep adamw and lr_scale 1.25 dominant; test fresh momentum recipes at 1.25, penalize revisited optimizer-recipe pairs, and isolate one variable per query.",
+   "shortlist": [
+    165,
+    169,
+    168,
+    167,
+    316,
+    319,
+    317,
+    318
+   ],
+   "initial_policy_shortlist": [
+    316,
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466
+   ],
+   "rank": 5,
+   "outside_initial": false,
+   "calls": [
+    {
+     "prompt_sha": "a5a08eefaf9bad3ec80b81eeee55fac5bd68d92b506b54685ac5c969f6947abf",
+     "decode_seed_applied": false,
+     "seconds": 1.75,
+     "usage": {
+      "prompt_tokens": 1769,
+      "completion_tokens": 352,
+      "total_tokens": 2121,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 745
+     },
+     "raw": "{\"reflection\": \"Trial 5 (adamw, 1.25, cosine) scored 1.5790, worse than trial 2's 1.5706, so short_decay's edge is not matched by cosine; lr_scale 1.25 remains the dominant driver with recipes clustered 1.57-1.60.\", \"hypothesis\": \"AdamW at lr_scale 1.25 with momentum99 or momentum97 will land between 1.565 and 1.585 BPB, testing whether optimizer-momentum recipes beat short_decay's 1.5706.\", \"program\": \"10*(optimizer=='adamw') + 7*(lr_scale==1.25) + 4*(lr_scale==1.0) + 4*(recipe=='short_decay') + 3*(recipe=='momentum99') + 2*(recipe=='momentum97') + 1*(recipe=='cosine') - 5*abs(log(lr_scale/1.25)) - 4*(optimizer!='adamw') + 1*same('optimizer') - 2*(recipe=='short_decay')*(lr_scale!=1.25) - 3*count('optimizer') - 4*count('optimizer','recipe')\", \"width\": \"8\", \"instruction\": \"Treat trials 4 and 5 as evidence that short_decay's gain is recipe-specific, not general. Keep adamw and lr_scale 1.25 dominant; test fresh momentum recipes at 1.25, penalize revisited optimizer-recipe pairs, and isolate one variable per query.\"}"
+    },
+    {
+     "prompt_sha": "12591033b597728ebc031cb21ecc8e61cdea82bff6de5aeee60dbe2fec2df755",
+     "decode_seed_applied": false,
+     "seconds": 0.62,
+     "usage": {
+      "prompt_tokens": 1666,
+      "completion_tokens": 46,
+      "total_tokens": 1712,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 898
+     },
+     "raw": "{\"choice\":\"5\",\"test\":\"AdamW at lr_scale 1.25 with momentum99 tests whether a fresh momentum recipe beats short_decay's 1.5706 BPB.\",\"prediction\":\"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "adamw",
+    "1.25",
+    "momentum99"
+   ],
+   "bpb": 1.6239332745362094,
+   "best": 1.5705735693690013,
+   "improved": false
+  },
+  {
+   "index": 169,
+   "choice": "2",
+   "test": "Muon NS at lr_scale 1.25 with short_decay tests whether a Newton-Schulz matrix optimizer beats AdamW's 1.5706 BPB under the best-known recipe.",
+   "prediction": "better",
+   "program": "10*(optimizer=='adamw') + 8*(lr_scale==1.25) + 4*(lr_scale==1.0) + 5*(recipe=='short_decay') + 2*(recipe=='cosine') + 1*(recipe=='momentum99') + 1*(recipe=='momentum97') - 6*abs(log(lr_scale/1.25)) - 5*(optimizer!='adamw') + 1*same('optimizer') - 3*(recipe=='short_decay')*(lr_scale!=1.25) - 4*count('optimizer') - 5*count('optimizer','recipe') - 2*count('recipe')",
+   "instruction": "Treat trials 4-6 as evidence that short_decay's gain is recipe-specific and momentum99 is a dead end. Keep adamw at lr_scale 1.25 dominant, test fresh recipes (wd025, split, warmup, floor) one variable at a time, penalize revisited optimizer-recipe pairs, and prefer unexplored recipes.",
+   "reflection": "Trial 5 (AdamW, 1.25, cosine) scored 1.5790, confirming short_decay's 1.5706 is recipe-specific rather than a general lr_scale=1.25 gain; momentum99 (trial 6) was worse at 1.6239.",
+   "hypothesis": "AdamW at lr_scale 1.25 with a fresh recipe such as wd025 or split will score between 1.565 and 1.585 BPB, and if it beats 1.5706 then short_decay is not uniquely optimal.",
+   "width": 8,
+   "score_levels": 72,
+   "proposed_width": 8,
+   "proposed_program": "10*(optimizer=='adamw') + 8*(lr_scale==1.25) + 4*(lr_scale==1.0) + 5*(recipe=='short_decay') + 2*(recipe=='cosine') + 1*(recipe=='momentum99') + 1*(recipe=='momentum97') - 6*abs(log(lr_scale/1.25)) - 5*(optimizer!='adamw') + 1*same('optimizer') - 3*(recipe=='short_decay')*(lr_scale!=1.25) - 4*count('optimizer') - 5*count('optimizer','recipe') - 2*count('recipe')",
+   "proposed_instruction": "Treat trials 4-6 as evidence that short_decay's gain is recipe-specific and momentum99 is a dead end. Keep adamw at lr_scale 1.25 dominant, test fresh recipes (wd025, split, warmup, floor) one variable at a time, penalize revisited optimizer-recipe pairs, and prefer unexplored recipes.",
+   "shortlist": [
+    165,
+    169,
+    168,
+    167,
+    432,
+    430,
+    434,
+    431
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 2,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "63ee751a33c976d5a10658dbb8be252aef3429b6c0c76ee4ad1b9c2898c51d7a",
+     "decode_seed_applied": false,
+     "seconds": 1.56,
+     "usage": {
+      "prompt_tokens": 1809,
+      "completion_tokens": 373,
+      "total_tokens": 2182,
+      "prompt_tokens_details": {
+       "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 1169
+     },
+     "raw": "{\"reflection\": \"Trial 5 (AdamW, 1.25, cosine) scored 1.5790, confirming short_decay's 1.5706 is recipe-specific rather than a general lr_scale=1.25 gain; momentum99 (trial 6) was worse at 1.6239.\", \"hypothesis\": \"AdamW at lr_scale 1.25 with a fresh recipe such as wd025 or split will score between 1.565 and 1.585 BPB, and if it beats 1.5706 then short_decay is not uniquely optimal.\", \"program\": \"10*(optimizer=='adamw') + 8*(lr_scale==1.25) + 4*(lr_scale==1.0) + 5*(recipe=='short_decay') + 2*(recipe=='cosine') + 1*(recipe=='momentum99') + 1*(recipe=='momentum97') - 6*abs(log(lr_scale/1.25)) - 5*(optimizer!='adamw') + 1*same('optimizer') - 3*(recipe=='short_decay')*(lr_scale!=1.25) - 4*count('optimizer') - 5*count('optimizer','recipe') - 2*count('recipe')\", \"width\": \"8\", \"instruction\": \"Treat trials 4-6 as evidence that short_decay's gain is recipe-specific and momentum99 is a dead end. Keep adamw at lr_scale 1.25 dominant, test fresh recipes (wd025, split, warmup, floor) one variable at a time, penalize revisited optimizer-recipe pairs, and prefer unexplored recipes.\"}"
+    },
+    {
+     "prompt_sha": "31c8f190334f41cd971cae8f2ad9b1cf227835afc4c3c2240ec9c0c124bc4f89",
+     "decode_seed_applied": false,
+     "seconds": 0.78,
+     "usage": {
+      "prompt_tokens": 1695,
+      "completion_tokens": 55,
+      "total_tokens": 1750,
+      "prompt_tokens_details": {
+       "cached_tokens": 384
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 384,
+      "prompt_cache_miss_tokens": 1311
+     },
+     "raw": "{\"choice\":\"2\",\"test\":\"Muon NS at lr_scale 1.25 with short_decay tests whether a Newton-Schulz matrix optimizer beats AdamW's 1.5706 BPB under the best-known recipe.\",\"prediction\":\"better\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "muon_ns",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.4732852002619736,
+   "best": 1.4732852002619736,
+   "improved": true
+  },
+  {
+   "index": 777,
+   "choice": "1",
+   "test": "Muon NS at lr_scale 1.25 with wd025 tests whether a fresh weight-decay recipe matches or beats short_decay's 1.4733 BPB.",
+   "prediction": "better",
+   "program": "12*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-8*abs(log(lr_scale/1.25))-4*(optimizer=='adamw')+4*(recipe=='short_decay')+2*(recipe=='cosine')+2*(recipe=='wd025')+2*(recipe=='split')+1*(recipe=='floor')+1*(recipe=='warmup')-6*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+2*same('optimizer')",
+   "instruction": "Treat trial 7 as evidence muon_ns dominates AdamW; keep lr_scale near 1.25. Probe fresh recipes (wd025, split, floor, warmup) one variable at a time under muon_ns, penalize revisited optimizer-recipe pairs, and prefer unexplored recipes.",
+   "reflection": "Trial 7 shows muon_ns at 1.25 with short_decay reaches 1.4733 BPB, far better than AdamW's best 1.5706 (trial 2); the optimizer choice is the dominant lever, not AdamW lr_scale.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with a fresh recipe (wd025 or split) will score between 1.46 and 1.50 BPB, confirming short_decay is not uniquely required.",
+   "width": 8,
+   "score_levels": 160,
+   "proposed_width": 8,
+   "proposed_program": "12*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-8*abs(log(lr_scale/1.25))-4*(optimizer=='adamw')+4*(recipe=='short_decay')+2*(recipe=='cosine')+2*(recipe=='wd025')+2*(recipe=='split')+1*(recipe=='floor')+1*(recipe=='warmup')-6*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+2*same('optimizer')",
+   "proposed_instruction": "Treat trial 7 as evidence muon_ns dominates AdamW; keep lr_scale near 1.25. Probe fresh recipes (wd025, split, floor, warmup) one variable at a time under muon_ns, penalize revisited optimizer-recipe pairs, and prefer unexplored recipes.",
+   "shortlist": [
+    777,
+    698,
+    927,
+    177,
+    935,
+    98,
+    56,
+    960
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "282b88c7e54c70a25b2633f3a4154d19db2d8bb05030174d2371089d04aeb4b9",
+     "decode_seed_applied": false,
+     "seconds": 1.59,
+     "usage": {
+      "prompt_tokens": 1853,
+      "completion_tokens": 343,
+      "total_tokens": 2196,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 1085
+     },
+     "raw": "{\"reflection\": \"Trial 7 shows muon_ns at 1.25 with short_decay reaches 1.4733 BPB, far better than AdamW's best 1.5706 (trial 2); the optimizer choice is the dominant lever, not AdamW lr_scale.\", \"hypothesis\": \"muon_ns at lr_scale 1.25 with a fresh recipe (wd025 or split) will score between 1.46 and 1.50 BPB, confirming short_decay is not uniquely required.\", \"program\": \"12*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-8*abs(log(lr_scale/1.25))-4*(optimizer=='adamw')+4*(recipe=='short_decay')+2*(recipe=='cosine')+2*(recipe=='wd025')+2*(recipe=='split')+1*(recipe=='floor')+1*(recipe=='warmup')-6*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+2*same('optimizer')\", \"width\": \"8\", \"instruction\": \"Treat trial 7 as evidence muon_ns dominates AdamW; keep lr_scale near 1.25. Probe fresh recipes (wd025, split, floor, warmup) one variable at a time under muon_ns, penalize revisited optimizer-recipe pairs, and prefer unexplored recipes.\"}"
+    },
+    {
+     "prompt_sha": "15a3a02b4ce8f4991252f1e1ab67c2d4534d1c41d1ea07451a093a0f08da8534",
+     "decode_seed_applied": false,
+     "seconds": 0.61,
+     "usage": {
+      "prompt_tokens": 1689,
+      "completion_tokens": 52,
+      "total_tokens": 1741,
+      "prompt_tokens_details": {
+       "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 1177
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"Muon NS at lr_scale 1.25 with wd025 tests whether a fresh weight-decay recipe matches or beats short_decay's 1.4733 BPB.\",\"prediction\":\"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "muon_ns",
+    "1.25",
+    "wd025"
+   ],
+   "bpb": 1.481109060816677,
+   "best": 1.4732852002619736,
+   "improved": false
+  },
+  {
+   "index": 698,
+   "choice": "1",
+   "test": "Muon NS at lr_scale 1.25 with split decay should test whether splitting matrix/aux decay beats short_decay's 1.4733 BPB, predicted slightly better.",
+   "prediction": "better",
+   "program": "12*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-8*abs(log(lr_scale/1.25))-4*(optimizer=='adamw')+4*(recipe=='short_decay')+2*(recipe=='cosine')+2*(recipe=='wd025')+2*(recipe=='split')+1*(recipe=='floor')+1*(recipe=='warmup')-6*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+2*same('optimizer')",
+   "instruction": "Treat trial 7 as evidence muon_ns dominates AdamW; keep lr_scale near 1.25. Probe fresh recipes (split, floor, warmup) one variable at a time under muon_ns, penalize revisited optimizer-recipe pairs, and prefer unexplored recipes.",
+   "reflection": "Trial 7 (muon_ns, 1.25, short_decay) reached 1.4733 BPB, far better than AdamW's 1.5706; trial 8 (muon_ns, 1.25, wd025) gave 1.4811, so short_decay still leads but wd025 is close, showing recipe matters within muon_ns.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with a fresh recipe (split or floor) will score between 1.46 and 1.50 BPB, and may beat short_decay's 1.4733.",
+   "width": 8,
+   "score_levels": 140,
+   "proposed_width": 8,
+   "proposed_program": "12*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-8*abs(log(lr_scale/1.25))-4*(optimizer=='adamw')+4*(recipe=='short_decay')+2*(recipe=='cosine')+2*(recipe=='wd025')+2*(recipe=='split')+1*(recipe=='floor')+1*(recipe=='warmup')-6*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+2*same('optimizer')",
+   "proposed_instruction": "Treat trial 7 as evidence muon_ns dominates AdamW; keep lr_scale near 1.25. Probe fresh recipes (split, floor, warmup) one variable at a time under muon_ns, penalize revisited optimizer-recipe pairs, and prefer unexplored recipes.",
+   "shortlist": [
+    698,
+    927,
+    935,
+    98,
+    960,
+    810,
+    619,
+    273
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "5ee6f6d6fd8e3c162d6f719997047e28a703528ffd4f7ef281e1f72b7196281f",
+     "decode_seed_applied": false,
+     "seconds": 1.38,
+     "usage": {
+      "prompt_tokens": 1856,
+      "completion_tokens": 362,
+      "total_tokens": 2218,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 1088
+     },
+     "raw": "{\"reflection\":\"Trial 7 (muon_ns, 1.25, short_decay) reached 1.4733 BPB, far better than AdamW's 1.5706; trial 8 (muon_ns, 1.25, wd025) gave 1.4811, so short_decay still leads but wd025 is close, showing recipe matters within muon_ns.\",\"hypothesis\":\"muon_ns at lr_scale 1.25 with a fresh recipe (split or floor) will score between 1.46 and 1.50 BPB, and may beat short_decay's 1.4733.\",\"program\":\"12*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-8*abs(log(lr_scale/1.25))-4*(optimizer=='adamw')+4*(recipe=='short_decay')+2*(recipe=='cosine')+2*(recipe=='wd025')+2*(recipe=='split')+1*(recipe=='floor')+1*(recipe=='warmup')-6*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+2*same('optimizer')\",\"width\":\"8\",\"instruction\":\"Treat trial 7 as evidence muon_ns dominates AdamW; keep lr_scale near 1.25. Probe fresh recipes (split, floor, warmup) one variable at a time under muon_ns, penalize revisited optimizer-recipe pairs, and prefer unexplored recipes.\"}"
+    },
+    {
+     "prompt_sha": "3e608ea983484a3bbb4f4de5138485f97f5446e491bd3274f675cd2c4fc1e6fc",
+     "decode_seed_applied": false,
+     "seconds": 0.56,
+     "usage": {
+      "prompt_tokens": 1734,
+      "completion_tokens": 53,
+      "total_tokens": 1787,
+      "prompt_tokens_details": {
+       "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 1222
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"Muon NS at lr_scale 1.25 with split decay should test whether splitting matrix/aux decay beats short_decay's 1.4733 BPB, predicted slightly better.\",\"prediction\":\"better\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "muon_ns",
+    "1.25",
+    "split"
+   ],
+   "bpb": 1.4796536326968226,
+   "best": 1.4732852002619736,
+   "improved": false
+  },
+  {
+   "index": 927,
+   "choice": "1",
+   "test": "Test muon_ns at lr_scale 1.25 with the fresh floor recipe against trial 7's short_decay 1.4733 BPB to see if floor matches or beats it.",
+   "prediction": "better",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='short_decay')+3*(recipe=='floor')+3*(recipe=='warmup')+2*(recipe=='cosine')+2*(recipe=='wd025')+1*(recipe=='split')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns at lr_scale near 1.25 as the dominant region; probe fresh single recipes (floor, warmup, cosine) under it, penalize revisited optimizer-recipe pairs, and drop split since trial 9 underperformed trial 7.",
+   "reflection": "Trial 9 (muon_ns, 1.25, split) scored 1.4797, worse than trial 7's short_decay 1.4733, so split decay does not beat short_decay; muon_ns at 1.25 remains the clear best region.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with a fresh recipe (floor or warmup) will score between 1.465 and 1.490 BPB, and floor may match or beat 1.4733.",
+   "width": 8,
+   "score_levels": 151,
+   "proposed_width": 8,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='short_decay')+3*(recipe=='floor')+3*(recipe=='warmup')+2*(recipe=='cosine')+2*(recipe=='wd025')+1*(recipe=='split')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns at lr_scale near 1.25 as the dominant region; probe fresh single recipes (floor, warmup, cosine) under it, penalize revisited optimizer-recipe pairs, and drop split since trial 9 underperformed trial 7.",
+   "shortlist": [
+    927,
+    327,
+    202,
+    926,
+    85,
+    960,
+    810,
+    619
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "3a13628c97e2b09a2652722abd83f614777fa2102570d36169c24d0f4ae1735f",
+     "decode_seed_applied": false,
+     "seconds": 1.42,
+     "usage": {
+      "prompt_tokens": 1885,
+      "completion_tokens": 335,
+      "total_tokens": 2220,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 1117
+     },
+     "raw": "{\"reflection\":\"Trial 9 (muon_ns, 1.25, split) scored 1.4797, worse than trial 7's short_decay 1.4733, so split decay does not beat short_decay; muon_ns at 1.25 remains the clear best region.\",\"hypothesis\":\"muon_ns at lr_scale 1.25 with a fresh recipe (floor or warmup) will score between 1.465 and 1.490 BPB, and floor may match or beat 1.4733.\",\"program\":\"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='short_decay')+3*(recipe=='floor')+3*(recipe=='warmup')+2*(recipe=='cosine')+2*(recipe=='wd025')+1*(recipe=='split')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\",\"width\":\"8\",\"instruction\":\"Keep muon_ns at lr_scale near 1.25 as the dominant region; probe fresh single recipes (floor, warmup, cosine) under it, penalize revisited optimizer-recipe pairs, and drop split since trial 9 underperformed trial 7.\"}"
+    },
+    {
+     "prompt_sha": "38689749dd789fa49a441eeeb2d5a0921e30251994478135c6aeabd7b5c9ce96",
+     "decode_seed_applied": false,
+     "seconds": 0.42,
+     "usage": {
+      "prompt_tokens": 1737,
+      "completion_tokens": 56,
+      "total_tokens": 1793,
+      "prompt_tokens_details": {
+       "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 1225
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"Test muon_ns at lr_scale 1.25 with the fresh floor recipe against trial 7's short_decay 1.4733 BPB to see if floor matches or beats it.\",\"prediction\":\"better\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "muon_ns",
+    "1.25",
+    "floor"
+   ],
+   "bpb": 1.4704572907160414,
+   "best": 1.4704572907160414,
+   "improved": true
+  },
+  {
+   "index": 202,
+   "choice": "6",
+   "test": "Test muon_ns at lr_scale 1.25 with warmup against floor's 1.4705 BPB to see if warmup matches or trails it.",
+   "prediction": "worse",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='short_decay')+4*(recipe=='floor')+3*(recipe=='warmup')+2*(recipe=='cosine')+2*(recipe=='wd025')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes (warmup, cosine, wd025) under it, penalize revisited optimizer-recipe pairs, and drop split since trial 9 underperformed trial 7.",
+   "reflection": "Trial 10 (muon_ns, 1.25, floor) hit 1.4705 BPB, the new best, confirming floor as a strong single recipe under muon_ns 1.25; trial 9 (split) at 1.4797 lagged trial 7's short_decay 1.4733, so split is dropped.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with warmup will score between 1.465 and 1.485 BPB, matching or slightly trailing floor's 1.4705 BPB.",
+   "width": 8,
+   "score_levels": 151,
+   "proposed_width": 8,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='short_decay')+4*(recipe=='floor')+3*(recipe=='warmup')+2*(recipe=='cosine')+2*(recipe=='wd025')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes (warmup, cosine, wd025) under it, penalize revisited optimizer-recipe pairs, and drop split since trial 9 underperformed trial 7.",
+   "shortlist": [
+    926,
+    168,
+    201,
+    326,
+    964,
+    202,
+    730,
+    664
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 6,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "243962110510afb5cf79bc9fb78b9ceb9fa5245f7649409fbc8855f3e9b4b727",
+     "decode_seed_applied": false,
+     "seconds": 1.48,
+     "usage": {
+      "prompt_tokens": 1902,
+      "completion_tokens": 344,
+      "total_tokens": 2246,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 1134
+     },
+     "raw": "{\"reflection\": \"Trial 10 (muon_ns, 1.25, floor) hit 1.4705 BPB, the new best, confirming floor as a strong single recipe under muon_ns 1.25; trial 9 (split) at 1.4797 lagged trial 7's short_decay 1.4733, so split is dropped.\", \"hypothesis\": \"muon_ns at lr_scale 1.25 with warmup will score between 1.465 and 1.485 BPB, matching or slightly trailing floor's 1.4705 BPB.\", \"program\": \"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='short_decay')+4*(recipe=='floor')+3*(recipe=='warmup')+2*(recipe=='cosine')+2*(recipe=='wd025')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\", \"width\": \"8\", \"instruction\": \"Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes (warmup, cosine, wd025) under it, penalize revisited optimizer-recipe pairs, and drop split since trial 9 underperformed trial 7.\"}"
+    },
+    {
+     "prompt_sha": "850d678ff796acf93f8fc02ce09dadae144940bae3922a021150eaf10fca95d0",
+     "decode_seed_applied": false,
+     "seconds": 0.61,
+     "usage": {
+      "prompt_tokens": 1763,
+      "completion_tokens": 51,
+      "total_tokens": 1814,
+      "prompt_tokens_details": {
+       "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 1251
+     },
+     "raw": "{\"choice\":\"6\",\"test\":\"Test muon_ns at lr_scale 1.25 with warmup against floor's 1.4705 BPB to see if warmup matches or trails it.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "muon_ns",
+    "1.25",
+    "warmup"
+   ],
+   "bpb": 1.4730018821765298,
+   "best": 1.4704572907160414,
+   "improved": false
+  },
+  {
+   "index": 926,
+   "choice": "1",
+   "test": "Test muon_polar at lr_scale 1.25 with floor against muon_ns floor's 1.4705 BPB to see if the polar variant matches or trails it.",
+   "prediction": "worse",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes (cosine, wd025) under it, penalize revisited optimizer-recipe pairs, and treat floor as the current best recipe to beat.",
+   "reflection": "Trial 10 (muon_ns, 1.25, floor) reached 1.4705 BPB, the best so far, beating short_decay's 1.4733; warmup at trial 11 was slightly worse at 1.4730, so floor is the strongest recipe under muon_ns.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with a fresh single recipe (cosine or wd025) will score between 1.465 and 1.485 BPB, with cosine likely matching or slightly trailing floor's 1.4705.",
+   "width": 8,
+   "score_levels": 172,
+   "proposed_width": 8,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes (cosine, wd025) under it, penalize revisited optimizer-recipe pairs, and treat floor as the current best recipe to beat.",
+   "shortlist": [
+    926,
+    814,
+    326,
+    925,
+    776,
+    89,
+    214,
+    813
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "30d0eadc27dd9a4b883a55b725eedefdda50eaab8e1b7ae90571551772141543",
+     "decode_seed_applied": false,
+     "seconds": 1.38,
+     "usage": {
+      "prompt_tokens": 1916,
+      "completion_tokens": 340,
+      "total_tokens": 2256,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 1148
+     },
+     "raw": "{\"reflection\": \"Trial 10 (muon_ns, 1.25, floor) reached 1.4705 BPB, the best so far, beating short_decay's 1.4733; warmup at trial 11 was slightly worse at 1.4730, so floor is the strongest recipe under muon_ns.\", \"hypothesis\": \"muon_ns at lr_scale 1.25 with a fresh single recipe (cosine or wd025) will score between 1.465 and 1.485 BPB, with cosine likely matching or slightly trailing floor's 1.4705.\", \"program\": \"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\", \"width\": \"8\", \"instruction\": \"Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes (cosine, wd025) under it, penalize revisited optimizer-recipe pairs, and treat floor as the current best recipe to beat.\"}"
+    },
+    {
+     "prompt_sha": "5e1b494a9976d66db088ef24e1be0fcb5f400f38a8192a3be764447937efa0a1",
+     "decode_seed_applied": false,
+     "seconds": 0.66,
+     "usage": {
+      "prompt_tokens": 1773,
+      "completion_tokens": 55,
+      "total_tokens": 1828,
+      "prompt_tokens_details": {
+       "cached_tokens": 512
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 512,
+      "prompt_cache_miss_tokens": 1261
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"Test muon_polar at lr_scale 1.25 with floor against muon_ns floor's 1.4705 BPB to see if the polar variant matches or trails it.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "muon_polar",
+    "1.25",
+    "floor"
+   ],
+   "bpb": 1.476013929575292,
+   "best": 1.4704572907160414,
+   "improved": false
+  },
+  {
+   "index": 810,
+   "choice": "8",
+   "test": "Test muon_ns at lr_scale 1.25 with cosine against floor's 1.4705 BPB to see if cosine matches or trails it.",
+   "prediction": "worse",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes (cosine, wd025) under it, penalize revisited optimizer-recipe pairs, and treat floor as the current best recipe to beat.",
+   "reflection": "Trial 12 showed muon_polar floor (1.4760) trails muon_ns floor (1.4705), confirming muon_ns dominance; trial 11 warmup (1.4730) also trailed floor, so floor remains best recipe under muon_ns at lr_scale 1.25.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with cosine will score between 1.465 and 1.485 BPB, likely matching or slightly trailing floor's 1.4705 BPB.",
+   "width": 8,
+   "score_levels": 141,
+   "proposed_width": 8,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes (cosine, wd025) under it, penalize revisited optimizer-recipe pairs, and treat floor as the current best recipe to beat.",
+   "shortlist": [
+    813,
+    925,
+    811,
+    814,
+    775,
+    213,
+    271,
+    810
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 8,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "51b4430a44b664b5048afccef989e1ac7d447f3bd08628587fc4e523d23b8c77",
+     "decode_seed_applied": false,
+     "seconds": 1.14,
+     "usage": {
+      "prompt_tokens": 1942,
+      "completion_tokens": 322,
+      "total_tokens": 2264,
+      "prompt_tokens_details": {
+       "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 1046
+     },
+     "raw": "{\"reflection\":\"Trial 12 showed muon_polar floor (1.4760) trails muon_ns floor (1.4705), confirming muon_ns dominance; trial 11 warmup (1.4730) also trailed floor, so floor remains best recipe under muon_ns at lr_scale 1.25.\",\"hypothesis\":\"muon_ns at lr_scale 1.25 with cosine will score between 1.465 and 1.485 BPB, likely matching or slightly trailing floor's 1.4705 BPB.\",\"program\":\"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\",\"width\":\"8\",\"instruction\":\"Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes (cosine, wd025) under it, penalize revisited optimizer-recipe pairs, and treat floor as the current best recipe to beat.\"}"
+    },
+    {
+     "prompt_sha": "70567b6c9e7594d08a0e0ebcba75578c2b318e861ac74c8e559e4b7b220658fb",
+     "decode_seed_applied": false,
+     "seconds": 0.77,
+     "usage": {
+      "prompt_tokens": 1793,
+      "completion_tokens": 49,
+      "total_tokens": 1842,
+      "prompt_tokens_details": {
+       "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 1153
+     },
+     "raw": "{\"choice\":\"8\",\"test\":\"Test muon_ns at lr_scale 1.25 with cosine against floor's 1.4705 BPB to see if cosine matches or trails it.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "muon_ns",
+    "1.25",
+    "cosine"
+   ],
+   "bpb": 1.4743173873534885,
+   "best": 1.4704572907160414,
+   "improved": false
+  },
+  {
+   "index": 925,
+   "choice": "1",
+   "test": "Test normuon at lr_scale 1.25 with floor against muon_ns floor's 1.4705 BPB to see if the normuon variant matches or trails it.",
+   "prediction": "worse",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "reflection": "Trial 13 muon_ns cosine (1.4743) trailed floor (1.4705), confirming floor as best recipe; trial 12 showed muon_polar worse than muon_ns. All muon_ns 1.25 recipes cluster 1.470-1.481, so untested recipes and lr_scale neighbors are the remaining upside.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with an untested recipe (e.g. momentum97 or embed) will score between 1.468 and 1.482 BPB, possibly beating floor's 1.4705.",
+   "width": 8,
+   "score_levels": 139,
+   "proposed_width": 8,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "shortlist": [
+    925,
+    775,
+    813,
+    271,
+    467,
+    663,
+    350,
+    963
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "533eae3d5299e38f03421d4649c4c869a4e3ee89ab0a5b6bfed7af869d18d09f",
+     "decode_seed_applied": false,
+     "seconds": 1.45,
+     "usage": {
+      "prompt_tokens": 1954,
+      "completion_tokens": 343,
+      "total_tokens": 2297,
+      "prompt_tokens_details": {
+       "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 1058
+     },
+     "raw": "{\"reflection\":\"Trial 13 muon_ns cosine (1.4743) trailed floor (1.4705), confirming floor as best recipe; trial 12 showed muon_polar worse than muon_ns. All muon_ns 1.25 recipes cluster 1.470-1.481, so untested recipes and lr_scale neighbors are the remaining upside.\",\"hypothesis\":\"muon_ns at lr_scale 1.25 with an untested recipe (e.g. momentum97 or embed) will score between 1.468 and 1.482 BPB, possibly beating floor's 1.4705.\",\"program\":\"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\",\"width\":\"8\",\"instruction\":\"Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.\"}"
+    },
+    {
+     "prompt_sha": "4b194cb1592fbb846405ca72298406d50413d766434a38242563197921c9544f",
+     "decode_seed_applied": false,
+     "seconds": 0.67,
+     "usage": {
+      "prompt_tokens": 1830,
+      "completion_tokens": 56,
+      "total_tokens": 1886,
+      "prompt_tokens_details": {
+       "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 1190
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"Test normuon at lr_scale 1.25 with floor against muon_ns floor's 1.4705 BPB to see if the normuon variant matches or trails it.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "normuon",
+    "1.25",
+    "floor"
+   ],
+   "bpb": 1.4705662802478272,
+   "best": 1.4704572907160414,
+   "improved": false
+  },
+  {
+   "index": 776,
+   "choice": "2",
+   "test": "muon_polar at lr_scale 1.25 with wd025 should trail muon_ns floor's 1.4705 BPB, testing whether the polar variant benefits from lighter weight decay.",
+   "prediction": "worse",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "reflection": "Trial 14 normuon at 1.25 with floor scored 1.47057, essentially tied with muon_ns floor (trial 10, 1.47046); optimizer family is not the main lever, and single recipes under muon_ns cluster at 1.470-1.481, so recipe and lr_scale interactions remain the open question.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with a fresh recipe (e.g. momentum97 or embed) will land between 1.468 and 1.482 BPB, not clearly beating floor's 1.4705.",
+   "width": 8,
+   "score_levels": 165,
+   "proposed_width": 8,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "shortlist": [
+    778,
+    776,
+    999,
+    964,
+    615,
+    730,
+    664,
+    582
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 2,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "27d033c1d34f4794bfff795a23ed349fdd93e042cbf8b8b3fcf0f1e3cd203c1c",
+     "decode_seed_applied": false,
+     "seconds": 1.41,
+     "usage": {
+      "prompt_tokens": 1995,
+      "completion_tokens": 345,
+      "total_tokens": 2340,
+      "prompt_tokens_details": {
+       "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 1099
+     },
+     "raw": "{\"reflection\":\"Trial 14 normuon at 1.25 with floor scored 1.47057, essentially tied with muon_ns floor (trial 10, 1.47046); optimizer family is not the main lever, and single recipes under muon_ns cluster at 1.470-1.481, so recipe and lr_scale interactions remain the open question.\",\"hypothesis\":\"muon_ns at lr_scale 1.25 with a fresh recipe (e.g. momentum97 or embed) will land between 1.468 and 1.482 BPB, not clearly beating floor's 1.4705.\",\"program\":\"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\",\"width\":\"8\",\"instruction\":\"Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.\"}"
+    },
+    {
+     "prompt_sha": "7a9d3b3be31f0b4ae8b541cab1e5c711551746e714f711e83ddc71f8803b2077",
+     "decode_seed_applied": false,
+     "seconds": 0.78,
+     "usage": {
+      "prompt_tokens": 1874,
+      "completion_tokens": 58,
+      "total_tokens": 1932,
+      "prompt_tokens_details": {
+       "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 1234
+     },
+     "raw": "{\"choice\":\"2\",\"test\":\"muon_polar at lr_scale 1.25 with wd025 should trail muon_ns floor's 1.4705 BPB, testing whether the polar variant benefits from lighter weight decay.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "muon_polar",
+    "1.25",
+    "wd025"
+   ],
+   "bpb": 1.4868512022775016,
+   "best": 1.4704572907160414,
+   "improved": false
+  },
+  {
+   "index": 999,
+   "choice": "1",
+   "test": "muon_row at 1.25 with golf_mix will likely trail muon_ns floor's 1.4705 BPB, testing whether the row variant can exploit the combined decay/wd/clip/momentum recipe.",
+   "prediction": "worse",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "reflection": "Trial 15 confirmed the prior expectation: muon_polar with wd025 scored 1.4869, trailing muon_ns floor's 1.4705. Across trials 7-15, muon_ns at 1.25 dominates, with floor best; variant optimizers and other recipes trail.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with an untested recipe (momentum97) will score between 1.468 and 1.482 BPB, not clearly beating floor's 1.4705.",
+   "width": 8,
+   "score_levels": 145,
+   "proposed_width": 8,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "shortlist": [
+    999,
+    615,
+    582,
+    236,
+    811,
+    432,
+    732,
+    849
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "f865aeb8c341c558f904d060c81dd5bd02eb8c742ac9f7fd8b789a978ac55915",
+     "decode_seed_applied": false,
+     "seconds": 1.38,
+     "usage": {
+      "prompt_tokens": 2021,
+      "completion_tokens": 328,
+      "total_tokens": 2349,
+      "prompt_tokens_details": {
+       "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 1125
+     },
+     "raw": "{\"reflection\":\"Trial 15 confirmed the prior expectation: muon_polar with wd025 scored 1.4869, trailing muon_ns floor's 1.4705. Across trials 7-15, muon_ns at 1.25 dominates, with floor best; variant optimizers and other recipes trail.\",\"hypothesis\":\"muon_ns at lr_scale 1.25 with an untested recipe (momentum97) will score between 1.468 and 1.482 BPB, not clearly beating floor's 1.4705.\",\"program\":\"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\",\"width\":\"8\",\"instruction\":\"Keep muon_ns near lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.\"}"
+    },
+    {
+     "prompt_sha": "2abad126d20f03ae8e858cb9d0263730ffca665de0da987fe3e6296795a32486",
+     "decode_seed_applied": false,
+     "seconds": 0.58,
+     "usage": {
+      "prompt_tokens": 1874,
+      "completion_tokens": 62,
+      "total_tokens": 1936,
+      "prompt_tokens_details": {
+       "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 1234
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"muon_row at 1.25 with golf_mix will likely trail muon_ns floor's 1.4705 BPB, testing whether the row variant can exploit the combined decay/wd/clip/momentum recipe.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "muon_row",
+    "1.25",
+    "golf_mix"
+   ],
+   "bpb": 1.4841341510843262,
+   "best": 1.4704572907160414,
+   "improved": false
+  },
+  {
+   "index": 434,
+   "choice": "1",
+   "test": "Test normuon at lr_scale 1.25 with momentum97 against muon_ns floor 1.4705, checking whether the normuon variant plus high momentum can close the optimizer gap.",
+   "prediction": "worse",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')+2*(recipe=='momentum97')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns at lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "reflection": "Trial 16 (muon_row, 1.25, golf_mix) scored 1.4841, worse than muon_ns floor's 1.4705, confirming row variant and composite recipes trail plain muon_ns at 1.25; the optimizer gap dominates recipe effects.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with momentum97 will score between 1.468 and 1.480 BPB, not clearly beating floor's 1.4705.",
+   "width": 8,
+   "score_levels": 158,
+   "proposed_width": 8,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')+2*(recipe=='momentum97')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns at lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "shortlist": [
+    434,
+    432,
+    430,
+    671,
+    813,
+    271,
+    467,
+    663
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "9787197cb0cb6e75b477ac725a64fb6a4014b2adfa539e2253c79ba007bfad51",
+     "decode_seed_applied": false,
+     "seconds": 1.36,
+     "usage": {
+      "prompt_tokens": 2064,
+      "completion_tokens": 327,
+      "total_tokens": 2391,
+      "prompt_tokens_details": {
+       "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 1168
+     },
+     "raw": "{\"reflection\":\"Trial 16 (muon_row, 1.25, golf_mix) scored 1.4841, worse than muon_ns floor's 1.4705, confirming row variant and composite recipes trail plain muon_ns at 1.25; the optimizer gap dominates recipe effects.\",\"hypothesis\":\"muon_ns at lr_scale 1.25 with momentum97 will score between 1.468 and 1.480 BPB, not clearly beating floor's 1.4705.\",\"program\":\"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')+2*(recipe=='momentum97')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\",\"width\":\"8\",\"instruction\":\"Keep muon_ns at lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.\"}"
+    },
+    {
+     "prompt_sha": "e10e020b5e360891da59f1fb141ddc79bb4ca697aa393164697932bc3b2bd014",
+     "decode_seed_applied": false,
+     "seconds": 0.53,
+     "usage": {
+      "prompt_tokens": 1920,
+      "completion_tokens": 58,
+      "total_tokens": 1978,
+      "prompt_tokens_details": {
+       "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 1280
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"Test normuon at lr_scale 1.25 with momentum97 against muon_ns floor 1.4705, checking whether the normuon variant plus high momentum can close the optimizer gap.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "normuon",
+    "1.25",
+    "momentum97"
+   ],
+   "bpb": 1.479326327606441,
+   "best": 1.4704572907160414,
+   "improved": false
+  },
+  {
+   "index": 847,
+   "choice": "6",
+   "test": "muon_polar at lr_scale 1.25 with embed lr .7 should trail muon_ns floor's 1.4705 BPB, testing whether the polar variant benefits from a reduced embedding learning rate.",
+   "prediction": "worse",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')+2*(recipe=='momentum97')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns at lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "reflection": "Trial 17 normuon momentum97 scored 1.4793, trailing muon_ns floor 1.4705 as predicted; normuon remains uncompetitive, and muon_ns at 1.25 is the clear optimizer choice.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with momentum97 will score between 1.468 and 1.480 BPB, testing whether high momentum beats floor's 1.4705.",
+   "width": 8,
+   "score_levels": 132,
+   "proposed_width": 8,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')+2*(recipe=='momentum97')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns at lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "shortlist": [
+    964,
+    615,
+    730,
+    664,
+    582,
+    847,
+    389,
+    236
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 6,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "ec715fb9c658fa9367e460d4c09b94ce38e42f35dade4bfa4e43494318cd93a4",
+     "decode_seed_applied": false,
+     "seconds": 1.27,
+     "usage": {
+      "prompt_tokens": 2090,
+      "completion_tokens": 318,
+      "total_tokens": 2408,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 1066
+     },
+     "raw": "{\"reflection\":\"Trial 17 normuon momentum97 scored 1.4793, trailing muon_ns floor 1.4705 as predicted; normuon remains uncompetitive, and muon_ns at 1.25 is the clear optimizer choice.\",\"hypothesis\":\"muon_ns at lr_scale 1.25 with momentum97 will score between 1.468 and 1.480 BPB, testing whether high momentum beats floor's 1.4705.\",\"program\":\"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')+2*(recipe=='momentum97')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\",\"width\":\"8\",\"instruction\":\"Keep muon_ns at lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.\"}"
+    },
+    {
+     "prompt_sha": "ccf6fbce95a2c294095423a22a7ea7cea3376cffb77004fbb2535b4bc073d1c8",
+     "decode_seed_applied": false,
+     "seconds": 0.59,
+     "usage": {
+      "prompt_tokens": 1932,
+      "completion_tokens": 62,
+      "total_tokens": 1994,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 1164
+     },
+     "raw": "{\"choice\":\"6\",\"test\":\"muon_polar at lr_scale 1.25 with embed lr .7 should trail muon_ns floor's 1.4705 BPB, testing whether the polar variant benefits from a reduced embedding learning rate.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "muon_polar",
+    "1.25",
+    "embed"
+   ],
+   "bpb": 1.4733902108406445,
+   "best": 1.4704572907160414,
+   "improved": false
+  },
+  {
+   "index": 615,
+   "choice": "1",
+   "test": "muon_row at lr_scale 1.25 with aux_wd should trail muon_ns floor's 1.4705 BPB, testing whether the row variant gains from auxiliary weight decay.",
+   "prediction": "worse",
+   "program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')+2*(recipe=='momentum97')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "instruction": "Keep muon_ns at lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "reflection": "Trial 18 (muon_polar, embed) scored 1.4734, worse than muon_ns floor 1.4705, so the polar variant still trails and embed lr .7 did not close the gap; muon_ns at 1.25 remains dominant.",
+   "hypothesis": "muon_ns at lr_scale 1.25 with momentum97 will score between 1.468 and 1.480 BPB, not clearly beating floor's 1.4705.",
+   "width": 4,
+   "score_levels": 145,
+   "proposed_width": 4,
+   "proposed_program": "14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')+2*(recipe=='momentum97')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')",
+   "proposed_instruction": "Keep muon_ns at lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.",
+   "shortlist": [
+    615,
+    582,
+    236,
+    811
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "c196e78b1e18dc06fa8f59fdee3fe9d1939c9d105c3e09d10aa97ba9b2e702da",
+     "decode_seed_applied": false,
+     "seconds": 1.33,
+     "usage": {
+      "prompt_tokens": 2111,
+      "completion_tokens": 325,
+      "total_tokens": 2436,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 1087
+     },
+     "raw": "{\"reflection\":\"Trial 18 (muon_polar, embed) scored 1.4734, worse than muon_ns floor 1.4705, so the polar variant still trails and embed lr .7 did not close the gap; muon_ns at 1.25 remains dominant.\",\"hypothesis\":\"muon_ns at lr_scale 1.25 with momentum97 will score between 1.468 and 1.480 BPB, not clearly beating floor's 1.4705.\",\"program\":\"14*(optimizer=='muon_ns')+6*(optimizer=='muon_polar')+4*(optimizer=='normuon')+3*(optimizer=='muon_row')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+1*(recipe=='warmup')+2*(recipe=='momentum97')-7*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+3*same('optimizer')\",\"width\":\"4\",\"instruction\":\"Keep muon_ns at lr_scale 1.25 dominant; probe fresh single recipes under it, penalize revisited optimizer-recipe pairs, and treat floor as the recipe to beat. Review each result against its prediction, separating joint from single-variable effects.\"}"
+    },
+    {
+     "prompt_sha": "4d0e98552a72a8c69d04bf746e322c2119c7558c8e7da8404200bf0885e18d1a",
+     "decode_seed_applied": false,
+     "seconds": 0.97,
+     "usage": {
+      "prompt_tokens": 1885,
+      "completion_tokens": 57,
+      "total_tokens": 1942,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 1117
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"muon_row at lr_scale 1.25 with aux_wd should trail muon_ns floor's 1.4705 BPB, testing whether the row variant gains from auxiliary weight decay.\",\"prediction\":\"worse\"}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "muon_row",
+    "1.25",
+    "aux_wd"
+   ],
+   "bpb": 1.466656425246561,
+   "best": 1.466656425246561,
+   "improved": true
+  },
+  {
+   "index": 432,
+   "choice": "1",
+   "test": "muon_row at lr 1.25 with momentum97 should beat aux_wd's 1.46666 BPB if high momentum compounds the row-variant gain.",
+   "prediction": "better",
+   "program": "10*(optimizer=='muon_row')+7*(optimizer=='muon_ns')+4*(optimizer=='muon_polar')+3*(optimizer=='normuon')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='aux_wd')+4*(recipe=='floor')+3*(recipe=='cosine')+3*(recipe=='momentum97')+2*(recipe=='wd025')+1*(recipe=='short_decay')-6*count('optimizer','recipe')-2*count('optimizer')-2*count('recipe')+4*same('optimizer')",
+   "instruction": "Treat muon_row+aux_wd as the recipe to beat; probe fresh single recipes under muon_row at lr 1.25, then recheck muon_ns floor. Penalize revisited optimizer-recipe pairs and separate joint from single-variable effects.",
+   "reflection": "Trial 19 (muon_row, 1.25, aux_wd) hit a new best 1.46666, beating muon_ns floor 1.47046, so row+aux_wd is the recipe to beat and the optimizer prior favoring muon_ns is now suspect. Trial 18 showed muon_polar embed (1.47339) still trails.",
+   "hypothesis": "muon_row at lr_scale 1.25 with momentum97 or cosine will score between 1.462 and 1.470 BPB, testing whether high momentum or cosine decay compounds the aux_wd gain on the row variant.",
+   "width": 4,
+   "score_levels": 224,
+   "proposed_width": 4,
+   "proposed_program": "10*(optimizer=='muon_row')+7*(optimizer=='muon_ns')+4*(optimizer=='muon_polar')+3*(optimizer=='normuon')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='aux_wd')+4*(recipe=='floor')+3*(recipe=='cosine')+3*(recipe=='momentum97')+2*(recipe=='wd025')+1*(recipe=='short_decay')-6*count('optimizer','recipe')-2*count('optimizer')-2*count('recipe')+4*same('optimizer')",
+   "proposed_instruction": "Treat muon_row+aux_wd as the recipe to beat; probe fresh single recipes under muon_row at lr 1.25, then recheck muon_ns floor. Penalize revisited optimizer-recipe pairs and separate joint from single-variable effects.",
+   "shortlist": [
+    432,
+    582,
+    236,
+    732
+   ],
+   "initial_policy_shortlist": [
+    962,
+    583,
+    662,
+    270,
+    387,
+    504,
+    466,
+    354
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "prompt_sha": "b09e9ee405ebb9d5829e2d77f575c71bf1b116b45a46a37d640321a26ff2833e",
+     "decode_seed_applied": false,
+     "seconds": 1.64,
+     "usage": {
+      "prompt_tokens": 2125,
+      "completion_tokens": 375,
+      "total_tokens": 2500,
+      "prompt_tokens_details": {
+       "cached_tokens": 1024
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1024,
+      "prompt_cache_miss_tokens": 1101
+     },
+     "raw": "{\"reflection\": \"Trial 19 (muon_row, aux_wd) beat the previous best at 1.4667 BPB, showing aux_wd is a strong recipe and that muon_row is not as weak as its golf_mix result (1.4841) suggested; the optimizer gap is smaller than assumed.\", \"hypothesis\": \"muon_row at lr_scale 1.25 with floor or cosine will land between 1.462 and 1.472 BPB, matching or beating trial 19's 1.4667, while muon_ns with aux_wd will be near 1.465-1.475.\", \"program\": \"12*(optimizer=='muon_ns')+9*(optimizer=='muon_row')+6*(optimizer=='muon_polar')+5*(optimizer=='normuon')-9*abs(log(lr_scale/1.25))-6*(optimizer=='adamw')+6*(recipe=='aux_wd')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+2*(recipe=='momentum97')+1*(recipe=='warmup')-8*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+4*same('optimizer')\", \"width\": \"4\", \"instruction\": \"Keep muon_ns and muon_row at lr_scale 1.25 dominant; probe fresh recipes (aux_wd, floor, cosine) under both, penalize revisited optimizer-recipe pairs, and treat aux_wd and floor as recipes to beat. Separate joint from single-variable effects.\"}",
+     "error": "expression too complex"
+    },
+    {
+     "prompt_sha": "7b0b58483a6e13417100f1ba4842a71dcd331d3a6efa0e02cd0c649cb1679cbe",
+     "decode_seed_applied": false,
+     "seconds": 0.66,
+     "usage": {
+      "prompt_tokens": 1110,
+      "completion_tokens": 160,
+      "total_tokens": 1270,
+      "prompt_tokens_details": {
+       "cached_tokens": 640
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 640,
+      "prompt_cache_miss_tokens": 470
+     },
+     "raw": "{\"program\":\"12*(optimizer=='muon_ns')+9*(optimizer=='muon_row')+6*(optimizer=='muon_polar')+5*(optimizer=='normuon')-9*abs(log(lr_scale/1.25))-6*(optimizer=='adamw')+6*(recipe=='aux_wd')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+2*(recipe=='momentum97')+1*(recipe=='warmup')-8*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+4*same('optimizer')\"}",
+     "purpose": "syntax repair",
+     "error": "expression too complex"
+    },
+    {
+     "prompt_sha": "f735b5dcc2530dde90409964662bdf9f91c2b1f35450cc6f04b51b71fd47c793",
+     "decode_seed_applied": false,
+     "seconds": 0.7,
+     "usage": {
+      "prompt_tokens": 1110,
+      "completion_tokens": 160,
+      "total_tokens": 1270,
+      "prompt_tokens_details": {
+       "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 214
+     },
+     "raw": "{\"program\":\"12*(optimizer=='muon_ns')+9*(optimizer=='muon_row')+6*(optimizer=='muon_polar')+5*(optimizer=='normuon')-9*abs(log(lr_scale/1.25))-6*(optimizer=='adamw')+6*(recipe=='aux_wd')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+2*(recipe=='momentum97')+1*(recipe=='warmup')-8*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+4*same('optimizer')\"}",
+     "purpose": "syntax repair",
+     "error": "expression too complex"
+    },
+    {
+     "prompt_sha": "e258fdaacf31a3d0bb347c28d0e9fa9be5f51b068195793bfac97ed3a1af069c",
+     "decode_seed_applied": false,
+     "seconds": 0.67,
+     "usage": {
+      "prompt_tokens": 1110,
+      "completion_tokens": 160,
+      "total_tokens": 1270,
+      "prompt_tokens_details": {
+       "cached_tokens": 896
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 896,
+      "prompt_cache_miss_tokens": 214
+     },
+     "raw": "{\"program\":\"12*(optimizer=='muon_ns')+9*(optimizer=='muon_row')+6*(optimizer=='muon_polar')+5*(optimizer=='normuon')-9*abs(log(lr_scale/1.25))-6*(optimizer=='adamw')+6*(recipe=='aux_wd')+5*(recipe=='floor')+4*(recipe=='cosine')+3*(recipe=='wd025')+2*(recipe=='short_decay')+2*(recipe=='momentum97')+1*(recipe=='warmup')-8*count('optimizer','recipe')-3*count('optimizer')-2*count('recipe')+4*same('optimizer')\"}",
+     "purpose": "syntax repair",
+     "error": "expression too complex"
+    },
+    {
+     "prompt_sha": "4dc4817c854b0b1fe5f7df9efa802c7646f22c6de32749f4f86295a24f98bb7c",
+     "decode_seed_applied": false,
+     "seconds": 1.7,
+     "usage": {
+      "prompt_tokens": 2142,
+      "completion_tokens": 360,
+      "total_tokens": 2502,
+      "prompt_tokens_details": {
+       "cached_tokens": 1792
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 1792,
+      "prompt_cache_miss_tokens": 350
+     },
+     "raw": "{\"reflection\": \"Trial 19 (muon_row, 1.25, aux_wd) hit a new best 1.46666, beating muon_ns floor 1.47046, so row+aux_wd is the recipe to beat and the optimizer prior favoring muon_ns is now suspect. Trial 18 showed muon_polar embed (1.47339) still trails.\", \"hypothesis\": \"muon_row at lr_scale 1.25 with momentum97 or cosine will score between 1.462 and 1.470 BPB, testing whether high momentum or cosine decay compounds the aux_wd gain on the row variant.\", \"program\": \"10*(optimizer=='muon_row')+7*(optimizer=='muon_ns')+4*(optimizer=='muon_polar')+3*(optimizer=='normuon')-9*abs(log(lr_scale/1.25))-5*(optimizer=='adamw')+5*(recipe=='aux_wd')+4*(recipe=='floor')+3*(recipe=='cosine')+3*(recipe=='momentum97')+2*(recipe=='wd025')+1*(recipe=='short_decay')-6*count('optimizer','recipe')-2*count('optimizer')-2*count('recipe')+4*same('optimizer')\", \"width\": \"4\", \"instruction\": \"Treat muon_row+aux_wd as the recipe to beat; probe fresh single recipes under muon_row at lr 1.25, then recheck muon_ns floor. Penalize revisited optimizer-recipe pairs and separate joint from single-variable effects.\"}"
+    },
+    {
+     "prompt_sha": "286e85d762b3d162d874abaf5bf89c9721f8bee7672803c342c9fde93e4ebac4",
+     "decode_seed_applied": false,
+     "seconds": 0.62,
+     "usage": {
+      "prompt_tokens": 1926,
+      "completion_tokens": 49,
+      "total_tokens": 1975,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      },
+      "completion_tokens_details": {
+       "reasoning_tokens": 0,
+       "safety_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 1158
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"muon_row at lr 1.25 with momentum97 should beat aux_wd's 1.46666 BPB if high momentum compounds the row-variant gain.\",\"prediction\":\"better\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "muon_row",
+    "1.25",
+    "momentum97"
+   ],
+   "bpb": 1.475832081497368,
+   "best": 1.466656425246561,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The prediction that muon_row+momentum97 would beat aux_wd failed: 1.4758321 vs 1.4666564 BPB.",
+  "finding": "Best observed design is muon_row at lr_scale 1.25 with aux_wd at 1.4666564 BPB, beating muon_ns floor 1.4704573 and all other trials.",
+  "revision": "Single-recipe gains under muon_row did not compound, so I now penalize revisited optimizer-recipe pairs and separate joint from single-variable effects rather than extrapolating from aux_wd.",
+  "next_hypothesis": "A fresh muon_row at lr_scale 1.25 with a recipe not yet paired with muon_row, such as split or two_thirds, may beat 1.4666564 BPB, and muon_ns floor should be rechecked as a control.",
+  "trace": {
+   "prompt_sha": "6d6aecb07e8f2c2c9a78f45f3dce606a6b3583e0af1b3efe2715912aeeb14fc1",
+   "decode_seed_applied": false,
+   "seconds": 1.12,
+   "usage": {
+    "prompt_tokens": 1589,
+    "completion_tokens": 200,
+    "total_tokens": 1789,
+    "prompt_tokens_details": {
+     "cached_tokens": 768
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 768,
+    "prompt_cache_miss_tokens": 821
+   },
+   "raw": "{\"last_result\": \"The prediction that muon_row+momentum97 would beat aux_wd failed: 1.4758321 vs 1.4666564 BPB.\", \"finding\": \"Best observed design is muon_row at lr_scale 1.25 with aux_wd at 1.4666564 BPB, beating muon_ns floor 1.4704573 and all other trials.\", \"revision\": \"Single-recipe gains under muon_row did not compound, so I now penalize revisited optimizer-recipe pairs and separate joint from single-variable effects rather than extrapolating from aux_wd.\", \"next_hypothesis\": \"A fresh muon_row at lr_scale 1.25 with a recipe not yet paired with muon_row, such as split or two_thirds, may beat 1.4666564 BPB, and muon_ns floor should be rechecked as a control.\"}"
+  }
+ }
+}

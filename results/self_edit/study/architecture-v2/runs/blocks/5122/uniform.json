@@ -1,0 +1,393 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "dd3754e57e0c1368af0d6b3595d17972d929cc243817846eb4834a45b501938d",
+ "seed": 5122,
+ "domain": "blocks",
+ "arm": "uniform",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 801,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "4",
+    "L",
+    "silu",
+    "3",
+    "channel"
+   ],
+   "bpb": 1.4897431008433566,
+   "best": 1.4897431008433566,
+   "improved": true
+  },
+  {
+   "index": 498,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "2",
+    "SL",
+    "swiglu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4837910173216304,
+   "best": 1.4837910173216304,
+   "improved": true
+  },
+  {
+   "index": 422,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 3,
+   "x": [
+    "2",
+    "L",
+    "relu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4873647687590332,
+   "best": 1.4837910173216304,
+   "improved": false
+  },
+  {
+   "index": 825,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 4,
+   "x": [
+    "4",
+    "SL",
+    "relu2",
+    "4",
+    "channel"
+   ],
+   "bpb": 1.4854968996264368,
+   "best": 1.4837910173216304,
+   "improved": false
+  },
+  {
+   "index": 767,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 5,
+   "x": [
+    "4",
+    "L",
+    "swiglu",
+    "3",
+    "output"
+   ],
+   "bpb": 1.4945502191563702,
+   "best": 1.4837910173216304,
+   "improved": false
+  },
+  {
+   "index": 156,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 6,
+   "x": [
+    "1",
+    "SL",
+    "relu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4750351996116275,
+   "best": 1.4750351996116275,
+   "improved": true
+  },
+  {
+   "index": 307,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 7,
+   "x": [
+    "1",
+    "SSSSLL",
+    "swiglu",
+    "2",
+    "constant"
+   ],
+   "bpb": 1.4885346721368309,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 707,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 8,
+   "x": [
+    "2",
+    "SSSSLL",
+    "silu",
+    "2",
+    "output"
+   ],
+   "bpb": 1.4861606528194116,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 121,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 9,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "4",
+    "constant"
+   ],
+   "bpb": 1.487246116055397,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 81,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 10,
+   "x": [
+    "1",
+    "L",
+    "silu",
+    "3",
+    "channel"
+   ],
+   "bpb": 1.4852188890461755,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 62,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 11,
+   "x": [
+    "1",
+    "L",
+    "relu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.48875593973544,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 641,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 12,
+   "x": [
+    "2",
+    "SSSSLL",
+    "relu2",
+    "3",
+    "output"
+   ],
+   "bpb": 1.4818985371306497,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 936,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 13,
+   "x": [
+    "4",
+    "SSSL",
+    "swiglu",
+    "2",
+    "learned"
+   ],
+   "bpb": 1.502668565141345,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 380,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 14,
+   "x": [
+    "2",
+    "L",
+    "gelu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.5032837289890708,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 650,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 15,
+   "x": [
+    "2",
+    "SSSSLL",
+    "gelu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.5028424995534209,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 221,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 16,
+   "x": [
+    "1",
+    "SSSL",
+    "swiglu",
+    "2",
+    "output"
+   ],
+   "bpb": 1.4870411986293586,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 1010,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 17,
+   "x": [
+    "4",
+    "SSSSLL",
+    "gelu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4956657578081847,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 934,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 18,
+   "x": [
+    "4",
+    "SSSL",
+    "gelu",
+    "4",
+    "silu"
+   ],
+   "bpb": 1.494444197752009,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 5,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 19,
+   "x": [
+    "1",
+    "L",
+    "relu2",
+    "2",
+    "output"
+   ],
+   "bpb": 1.4868861039167856,
+   "best": 1.4750351996116275,
+   "improved": false
+  },
+  {
+   "index": 313,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 20,
+   "x": [
+    "1",
+    "SSSSLL",
+    "swiglu",
+    "3",
+    "constant"
+   ],
+   "bpb": 1.484788826955353,
+   "best": 1.4750351996116275,
+   "improved": false
+  }
+ ],
+ "complete": true
+}

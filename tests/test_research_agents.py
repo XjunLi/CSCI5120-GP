@@ -18,7 +18,7 @@ class ProposalAdapters(unittest.TestCase):
     def test_constrained_schema_matches_each_track(self):
         for track in TRACKS:
             spec = dict(track=track, profile="team", seed=42, agent="local", model="fixture")
-            base = dict(round=0, config=baseline("team"), val_bpb=3.0)
+            base = dict(round=0, config=baseline("team", track), val_bpb=3.0)
             first = brief(spec, base, [])
             second = brief(spec, base, [dict(round=1, kept=False, next_policy=first["policy"])])
             for state in [first, second]:

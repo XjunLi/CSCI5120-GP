@@ -1,0 +1,1319 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "97769d215b2ca6c306f8ed73e8621dfd5f37ef5ce87b09b7e048173f70a34010",
+ "seed": 5120,
+ "domain": "optimizer",
+ "arm": "memory",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 804,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "adamw",
+    "0.625",
+    "warmup"
+   ],
+   "bpb": 1.683006960150383,
+   "best": 1.683006960150383,
+   "improved": true
+  },
+  {
+   "index": 166,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "adamw",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.5705735693690013,
+   "best": 1.5705735693690013,
+   "improved": true
+  },
+  {
+   "index": 766,
+   "choice": "3",
+   "test": "Testing adamw with lr_scale 0.625 and short_decay to evaluate if moderate learning rate and short decay improve stability and convergence compared to the current best (adamw, 1.25, short_decay) with higher lr.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 and clip interactions; track low(BPB) across recipes to detect hidden gains.",
+   "reflection": "Trial 2 (adamw, 1.25, short_decay) achieved 1.5705736 BPB, better than initial trial (1.6830070), suggesting short_decay improves convergence.",
+   "hypothesis": "Increasing learning rate to 1.5 with short_decay and momentum99 will reduce BPB further.",
+   "width": 3,
+   "score_levels": 9,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "proposed_instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 and clip interactions; track low(BPB) across recipes to detect hidden gains.",
+   "shortlist": [
+    765,
+    768,
+    766
+   ],
+   "initial_policy_shortlist": [
+    765,
+    768,
+    766
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2085281318,
+     "prompt_sha": "48c455d6cdd988fb2916edddca32ad71ca3e3c2c6e02f306c640513bcab424e4",
+     "seconds": 2.011,
+     "usage": {
+      "completion_tokens": 194,
+      "prompt_tokens": 1080,
+      "total_tokens": 1274,
+      "prompt_tokens_details": {
+       "cached_tokens": 0
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (adamw, 1.25, short_decay) achieved 1.5705736 BPB, better than initial trial (1.6830070), suggesting short_decay improves convergence.\",\n  \"hypothesis\": \"Increasing learning rate to 1.5 with short_decay and momentum99 will reduce BPB further.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint effects of high lr and short_decay; validate momentum99 and clip interactions; track low(BPB) across recipes to detect hidden gains.\"\n}"
+    },
+    {
+     "seed": 209892031,
+     "prompt_sha": "5098ec542943481d00c44355cc0c03aefaaab0647e7cab9f2fced52b25288286",
+     "seconds": 0.828,
+     "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 940,
+      "total_tokens": 1007,
+      "prompt_tokens_details": {
+       "cached_tokens": 551
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing adamw with lr_scale 0.625 and short_decay to evaluate if moderate learning rate and short decay improve stability and convergence compared to the current best (adamw, 1.25, short_decay) with higher lr.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "adamw",
+    "0.625",
+    "short_decay"
+   ],
+   "bpb": 1.6414301577998547,
+   "best": 1.5705735693690013,
+   "improved": false,
+   "shared_initial": true
+  },
+  {
+   "index": 765,
+   "choice": "1",
+   "test": "Test muon_row with lr_scale 0.625 and short_decay to evaluate if Muon variants improve convergence stability compared to AdamW under moderate learning rate and short decay, leveraging their momentum-based dynamics.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.",
+   "reflection": "Trial 2 (adamw, 1.25, short_decay) showed 1.5705736 BPB — better than trial 1, but prediction of improvement with lr=1.5 and short_decay was unverified; actual BPB not measured, so no validation.",
+   "hypothesis": "Testing adamw with lr_scale=1.5 and momentum99 will reduce BPB below 1.5705736 due to improved convergence stability.",
+   "width": 3,
+   "score_levels": 9,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.001) * (lr_scale > 1.0))",
+   "proposed_instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.",
+   "shortlist": [
+    765,
+    768,
+    767
+   ],
+   "initial_policy_shortlist": [
+    765,
+    768,
+    767
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 566675213,
+     "prompt_sha": "5e473af4fbb0f05ebd5219c94d369524303a27f7c6e16428e9078723f83c2df4",
+     "seconds": 2.668,
+     "usage": {
+      "completion_tokens": 253,
+      "prompt_tokens": 1279,
+      "total_tokens": 1532,
+      "prompt_tokens_details": {
+       "cached_tokens": 906
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (adamw, 1.25, short_decay) achieved 1.5705736 BPB, better than trial 1, but prediction of improvement was unknown—suggests short_decay + moderate lr may be optimal, yet momentum99 not tested.\",\n  \"hypothesis\": \"Testing adamw with lr_scale=1.5 and momentum99 will reduce BPB below 1.5705736 due to better convergence and stability under high lr with momentum.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('momentum99') * 0.05))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99 interactions; validate clip and aux_wd effects; track low(BPB) across recipes to detect hidden gains; ensure joint effects are tested before single-variable changes.\"\n}",
+     "error": "'momentum99' is not in list"
+    },
+    {
+     "seed": 1821940685,
+     "prompt_sha": "40411a01be3071c0fee1a60512350f41ec623aa507274b296569bea49828662c",
+     "seconds": 0.824,
+     "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 973,
+      "total_tokens": 1053,
+      "prompt_tokens_details": {
+       "cached_tokens": 800
+      }
+     },
+     "raw": "{\"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('momentum99') * 0.05))\"}",
+     "purpose": "syntax repair",
+     "error": "'momentum99' is not in list"
+    },
+    {
+     "seed": 1776385679,
+     "prompt_sha": "1511a9e355936b2e09eb45132f3f30323b95b27e36fc26503196cd3d91853a59",
+     "seconds": 0.747,
+     "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 973,
+      "total_tokens": 1053,
+      "prompt_tokens_details": {
+       "cached_tokens": 972
+      }
+     },
+     "raw": "{\"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('momentum99') * 0.05))\"}",
+     "purpose": "syntax repair",
+     "error": "'momentum99' is not in list"
+    },
+    {
+     "seed": 1961956666,
+     "prompt_sha": "859767cb45c27c0a8616cf50474e257eff1b7752fb64f47698462ac2338a1652",
+     "seconds": 0.749,
+     "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 973,
+      "total_tokens": 1052,
+      "prompt_tokens_details": {
+       "cached_tokens": 972
+      }
+     },
+     "raw": "{\"program\":\"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('momentum99') * 0.05))\"}",
+     "purpose": "syntax repair",
+     "error": "'momentum99' is not in list"
+    },
+    {
+     "seed": 173692743,
+     "prompt_sha": "9709da98f84f7da61542787580e172e6f990ce053f79067fa0567d53f91fa2ab",
+     "seconds": 2.251,
+     "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 1296,
+      "total_tokens": 1552,
+      "prompt_tokens_details": {
+       "cached_tokens": 800
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (adamw, 1.25, short_decay) showed 1.5705736 BPB — better than trial 1, but prediction of improvement with lr=1.5 and short_decay was unverified; actual BPB not measured, so no validation.\",\n  \"hypothesis\": \"Testing adamw with lr_scale=1.5 and momentum99 will reduce BPB below 1.5705736 due to improved convergence stability.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.001) * (lr_scale > 1.0))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.\"\n}"
+    },
+    {
+     "seed": 1965464832,
+     "prompt_sha": "bad58f0288cf0936e391dd3026adf2a01f738427bf7f006e9d023a8e82066346",
+     "seconds": 0.758,
+     "usage": {
+      "completion_tokens": 60,
+      "prompt_tokens": 1103,
+      "total_tokens": 1163,
+      "prompt_tokens_details": {
+       "cached_tokens": 551
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Test muon_row with lr_scale 0.625 and short_decay to evaluate if Muon variants improve convergence stability compared to AdamW under moderate learning rate and short decay, leveraging their momentum-based dynamics.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "muon_row",
+    "0.625",
+    "short_decay"
+   ],
+   "bpb": 1.4781399466973981,
+   "best": 1.4781399466973981,
+   "improved": true
+  },
+  {
+   "index": 768,
+   "choice": "1",
+   "test": "Testing muon_polar with lr_scale=0.625 and short_decay to evaluate if the polar Muon variant improves convergence stability compared to muon_row under moderate learning rate and short decay, leveraging its momentum-based dynamics and potential for smoother gradient flow.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.",
+   "reflection": "Trial 4 (muon_row, 0.625, short_decay) achieved 1.4781399 BPB, better than the current best, showing Muon variants with moderate LR and short decay improve convergence stability.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4781399 due to improved momentum dynamics and faster convergence.",
+   "width": 3,
+   "score_levels": 9,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.001))",
+   "proposed_instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.",
+   "shortlist": [
+    768,
+    767,
+    769
+   ],
+   "initial_policy_shortlist": [
+    768,
+    767,
+    769
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 315835861,
+     "prompt_sha": "3f1837b2c71dd30c06f8e2720623f9732633e467cbafb89f616ba4d5b2a3abad",
+     "seconds": 2.386,
+     "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 1423,
+      "total_tokens": 1661,
+      "prompt_tokens_details": {
+       "cached_tokens": 1000
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (muon_row, 0.625, short_decay) achieved 1.4781399 BPB, better than the current best, showing Muon variants with moderate LR and short decay improve convergence stability.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4781399 due to improved momentum dynamics and faster convergence.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.001))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.\"\n}"
+    },
+    {
+     "seed": 789607904,
+     "prompt_sha": "dcaf4fce3e27a9e2fb91cc71094ae94cba4cdde2e520f166b0af7af7b935b0da",
+     "seconds": 0.893,
+     "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 1227,
+      "total_tokens": 1297,
+      "prompt_tokens_details": {
+       "cached_tokens": 751
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing muon_polar with lr_scale=0.625 and short_decay to evaluate if the polar Muon variant improves convergence stability compared to muon_row under moderate learning rate and short decay, leveraging its momentum-based dynamics and potential for smoother gradient flow.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "muon_polar",
+    "0.625",
+    "short_decay"
+   ],
+   "bpb": 1.4784796216666178,
+   "best": 1.4781399466973981,
+   "improved": false
+  },
+  {
+   "index": 767,
+   "choice": "1",
+   "test": "Testing normuon with lr_scale=0.625 and short_decay to evaluate if the normuon optimizer improves convergence stability compared to muon_row under moderate learning rate and short decay, leveraging its normalized momentum dynamics and potential for smoother gradient flow.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.",
+   "reflection": "Trial 4 (muon_row, 0.625, short_decay) achieved 1.4781399 BPB, better than the prior best, confirming that Muon variants with moderate lr and short decay improve stability.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4781399 due to enhanced momentum dynamics and faster convergence.",
+   "width": 3,
+   "score_levels": 9,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.005))",
+   "proposed_instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.",
+   "shortlist": [
+    767,
+    769,
+    165
+   ],
+   "initial_policy_shortlist": [
+    767,
+    769,
+    165
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1407135032,
+     "prompt_sha": "48109f32a3116fbe86b58e2d2e5f3a28ff8452089ffd385238cb66f0e1f43e5f",
+     "seconds": 2.581,
+     "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 1569,
+      "total_tokens": 1807,
+      "prompt_tokens_details": {
+       "cached_tokens": 1132
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (muon_row, 0.625, short_decay) achieved 1.4781399 BPB, better than the prior best, confirming that Muon variants with moderate lr and short decay improve stability.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4781399 due to enhanced momentum dynamics and faster convergence.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.005))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.\"\n}"
+    },
+    {
+     "seed": 427439452,
+     "prompt_sha": "e7874e93f160e3b24e50f977c762e8997256409b3ca680845080695d6c680add",
+     "seconds": 0.965,
+     "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 1371,
+      "total_tokens": 1440,
+      "prompt_tokens_details": {
+       "cached_tokens": 883
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing normuon with lr_scale=0.625 and short_decay to evaluate if the normuon optimizer improves convergence stability compared to muon_row under moderate learning rate and short decay, leveraging its normalized momentum dynamics and potential for smoother gradient flow.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "normuon",
+    "0.625",
+    "short_decay"
+   ],
+   "bpb": 1.47584462431588,
+   "best": 1.47584462431588,
+   "improved": true
+  },
+  {
+   "index": 769,
+   "choice": "1",
+   "test": "Testing muon_ns with lr_scale=0.625 and short_decay to evaluate if the muon_ns variant improves convergence stability compared to normuon under moderate learning rate and short decay, leveraging its momentum-based dynamics and potential for smoother gradient flow.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.",
+   "reflection": "Trial 6 (normuon, 0.625, short_decay) achieved 1.4758446 BPB, lower than muon_row, supporting normuon’s improved stability under moderate lr and short decay.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4758446 due to enhanced convergence dynamics and momentum stability.",
+   "width": 3,
+   "score_levels": 9,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.001))",
+   "proposed_instruction": "Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.",
+   "shortlist": [
+    769,
+    165,
+    169
+   ],
+   "initial_policy_shortlist": [
+    769,
+    165,
+    169
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 970840875,
+     "prompt_sha": "2539748684f6223819896f29ebedcae9d5f20d44272210a1697ce430a593912f",
+     "seconds": 2.694,
+     "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 1619,
+      "total_tokens": 1857,
+      "prompt_tokens_details": {
+       "cached_tokens": 937
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (normuon, 0.625, short_decay) achieved 1.4758446 BPB, lower than muon_row, supporting normuon’s improved stability under moderate lr and short decay.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4758446 due to enhanced convergence dynamics and momentum stability.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.001))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint effects of high lr and short_decay; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure learning rate and decay settings are tested together, not in isolation.\"\n}"
+    },
+    {
+     "seed": 1305454902,
+     "prompt_sha": "8f50030c5d089ea7f79d7e16011f2742bc405e71d6a1f48375587d8e20bd2424",
+     "seconds": 1.146,
+     "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 1420,
+      "total_tokens": 1489,
+      "prompt_tokens_details": {
+       "cached_tokens": 688
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing muon_ns with lr_scale=0.625 and short_decay to evaluate if the muon_ns variant improves convergence stability compared to normuon under moderate learning rate and short decay, leveraging its momentum-based dynamics and potential for smoother gradient flow.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "muon_ns",
+    "0.625",
+    "short_decay"
+   ],
+   "bpb": 1.4764679203501272,
+   "best": 1.47584462431588,
+   "improved": false
+  },
+  {
+   "index": 165,
+   "choice": "1",
+   "test": "Testing muon_row with lr_scale=1.25 and short_decay to evaluate if higher learning rate combined with short decay improves convergence speed and stability compared to normuon under short decay, leveraging its momentum-based dynamics and known performance in moderate-to-high learning rate regimes.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize joint learning rate and decay settings; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure high-lr and short_decay combinations are tested together to reveal synergistic effects.",
+   "reflection": "Trial 6 (normuon, 0.625, short_decay) achieved 1.4758446 BPB, lower than muon_row and muon_polar, suggesting normuon's normalized momentum improves stability under short decay.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4758446 due to improved momentum dynamics and faster convergence.",
+   "width": 3,
+   "score_levels": 8,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.001))",
+   "proposed_instruction": "Prioritize joint learning rate and decay settings; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure high-lr and short_decay combinations are tested together to reveal synergistic effects.",
+   "shortlist": [
+    165,
+    169,
+    168
+   ],
+   "initial_policy_shortlist": [
+    165,
+    169,
+    168
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 819172623,
+     "prompt_sha": "76bdbd534ecf43cd301109ac0322a0bc3e095673838350dbbe95ae2d0530e9c7",
+     "seconds": 2.516,
+     "usage": {
+      "completion_tokens": 243,
+      "prompt_tokens": 1662,
+      "total_tokens": 1905,
+      "prompt_tokens_details": {
+       "cached_tokens": 937
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (normuon, 0.625, short_decay) achieved 1.4758446 BPB, lower than muon_row and muon_polar, suggesting normuon's normalized momentum improves stability under short decay.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4758446 due to improved momentum dynamics and faster convergence.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('recipe') * 0.001))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint learning rate and decay settings; validate momentum99 with clip and warmup; track low(BPB) across recipes; ensure high-lr and short_decay combinations are tested together to reveal synergistic effects.\"\n}"
+    },
+    {
+     "seed": 785359908,
+     "prompt_sha": "3985874901ebabdb7ab41b3b7aa0fba81a8062b80543fe219a8e67923e0509ca",
+     "seconds": 1.032,
+     "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 1468,
+      "total_tokens": 1540,
+      "prompt_tokens_details": {
+       "cached_tokens": 688
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing muon_row with lr_scale=1.25 and short_decay to evaluate if higher learning rate combined with short decay improves convergence speed and stability compared to normuon under short decay, leveraging its momentum-based dynamics and known performance in moderate-to-high learning rate regimes.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "muon_row",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.4669692610509015,
+   "best": 1.4669692610509015,
+   "improved": true
+  },
+  {
+   "index": 169,
+   "choice": "1",
+   "test": "Testing muon_ns with lr_scale=1.25 and short_decay to evaluate its convergence stability compared to muon_row under high learning rate and short decay, leveraging its momentum-based dynamics and potential for smoother gradient flow.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "reflection": "Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, lower than normuon's 1.4758446, supporting momentum99's potential under high lr and short decay, though prediction was conservative.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to balanced momentum and decay dynamics.",
+   "width": 3,
+   "score_levels": 8,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "shortlist": [
+    169,
+    168,
+    167
+   ],
+   "initial_policy_shortlist": [
+    169,
+    168,
+    167
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1271547461,
+     "prompt_sha": "529d660d88378393cbb03b5de780ef8d28aabe5b1071ca807b2d53384ffd8293",
+     "seconds": 2.563,
+     "usage": {
+      "completion_tokens": 245,
+      "prompt_tokens": 1695,
+      "total_tokens": 1940,
+      "prompt_tokens_details": {
+       "cached_tokens": 969
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, lower than normuon's 1.4758446, supporting momentum99's potential under high lr and short decay, though prediction was conservative.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to balanced momentum and decay dynamics.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.\"\n}"
+    },
+    {
+     "seed": 905952708,
+     "prompt_sha": "6f49d6ac5173ddd3bf53509ef34fd459f4a91d78eb9912eb9b287156aaa13482",
+     "seconds": 0.923,
+     "usage": {
+      "completion_tokens": 62,
+      "prompt_tokens": 1502,
+      "total_tokens": 1564,
+      "prompt_tokens_details": {
+       "cached_tokens": 720
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing muon_ns with lr_scale=1.25 and short_decay to evaluate its convergence stability compared to muon_row under high learning rate and short decay, leveraging its momentum-based dynamics and potential for smoother gradient flow.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "muon_ns",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.4732852002619736,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 168,
+   "choice": "1",
+   "test": "Testing muon_polar with lr_scale=1.25 and short_decay to evaluate its convergence stability and momentum dynamics compared to muon_row under high learning rate and short decay, leveraging its unique momentum structure and potential for improved gradient flow.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "reflection": "Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, lower than normuon's 1.4758446, confirming short_decay + high lr improves stability in momentum-based optimizers.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to enhanced convergence and momentum stability under balanced decay.",
+   "width": 3,
+   "score_levels": 8,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "shortlist": [
+    168,
+    167,
+    888
+   ],
+   "initial_policy_shortlist": [
+    168,
+    167,
+    888
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1551614974,
+     "prompt_sha": "d8384b5acf6683b094bafac707eafab3a3a76040ca7abb2c6a8b3d765f79afc5",
+     "seconds": 2.586,
+     "usage": {
+      "completion_tokens": 244,
+      "prompt_tokens": 1710,
+      "total_tokens": 1954,
+      "prompt_tokens_details": {
+       "cached_tokens": 1000
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, lower than normuon's 1.4758446, confirming short_decay + high lr improves stability in momentum-based optimizers.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to enhanced convergence and momentum stability under balanced decay.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.\"\n}"
+    },
+    {
+     "seed": 747207668,
+     "prompt_sha": "40be63a012d7f9c3de902dbbdc89995f5e8c510c4e6b62bf88699b34b76e40aa",
+     "seconds": 0.899,
+     "usage": {
+      "completion_tokens": 66,
+      "prompt_tokens": 1523,
+      "total_tokens": 1589,
+      "prompt_tokens_details": {
+       "cached_tokens": 751
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing muon_polar with lr_scale=1.25 and short_decay to evaluate its convergence stability and momentum dynamics compared to muon_row under high learning rate and short decay, leveraging its unique momentum structure and potential for improved gradient flow.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "muon_polar",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.4745076451257826,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 167,
+   "choice": "1",
+   "test": "Testing normuon with lr_scale=1.25 and short_decay to evaluate its convergence stability and momentum dynamics under high learning rate and short decay, leveraging its balanced gradient flow and prior performance in similar regimes.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "reflection": "Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, lower than normuon's 1.4758446, confirming short_decay + high lr improves convergence in momentum-based optimizers.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4669693 due to enhanced momentum stability and faster convergence.",
+   "width": 3,
+   "score_levels": 8,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005) * (count('recipe') > 0))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "shortlist": [
+    167,
+    888,
+    525
+   ],
+   "initial_policy_shortlist": [
+    167,
+    888,
+    525
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1709814288,
+     "prompt_sha": "3e185d775f6cb0f70c0b34299565da646d6a628fe883c170a613f2f5e6575c87",
+     "seconds": 2.681,
+     "usage": {
+      "completion_tokens": 252,
+      "prompt_tokens": 1741,
+      "total_tokens": 1993,
+      "prompt_tokens_details": {
+       "cached_tokens": 1031
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, lower than normuon's 1.4758446, confirming short_decay + high lr improves convergence in momentum-based optimizers.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and short_decay will reduce BPB below 1.4669693 due to enhanced momentum stability and faster convergence.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005) * (count('recipe') > 0))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.\"\n}"
+    },
+    {
+     "seed": 736266452,
+     "prompt_sha": "a3bafc8f5f7a8ba144d891991430d3f1cfd8bae23db98de24812d515a7de924a",
+     "seconds": 0.863,
+     "usage": {
+      "completion_tokens": 60,
+      "prompt_tokens": 1551,
+      "total_tokens": 1611,
+      "prompt_tokens_details": {
+       "cached_tokens": 782
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing normuon with lr_scale=1.25 and short_decay to evaluate its convergence stability and momentum dynamics under high learning rate and short decay, leveraging its balanced gradient flow and prior performance in similar regimes.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "normuon",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.4743297894071496,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 525,
+   "choice": "2",
+   "test": "Testing normuon with lr_scale=0.75 and short_decay to evaluate its gradient stability and convergence under moderate learning rate and short decay, leveraging its balanced momentum and decay dynamics observed in prior trials.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "reflection": "Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, better than predicted, showing momentum99 and short_decay synergy under high lr.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to improved momentum-decay balance.",
+   "width": 3,
+   "score_levels": 7,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "shortlist": [
+    888,
+    525,
+    646
+   ],
+   "initial_policy_shortlist": [
+    888,
+    525,
+    646
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1788893452,
+     "prompt_sha": "666da9e9cb616dfc330c07e7a2e98c4bb985679480f876b606ca4dd3abe67dd8",
+     "seconds": 2.371,
+     "usage": {
+      "completion_tokens": 226,
+      "prompt_tokens": 1760,
+      "total_tokens": 1986,
+      "prompt_tokens_details": {
+       "cached_tokens": 1061
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, better than predicted, showing momentum99 and short_decay synergy under high lr.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to improved momentum-decay balance.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.\"\n}"
+    },
+    {
+     "seed": 1505686214,
+     "prompt_sha": "213b9d65d2046b73e4b0e62d45b854d83444550ab33631e3955f6177f513d1f1",
+     "seconds": 0.856,
+     "usage": {
+      "completion_tokens": 59,
+      "prompt_tokens": 1554,
+      "total_tokens": 1613,
+      "prompt_tokens_details": {
+       "cached_tokens": 812
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing normuon with lr_scale=0.75 and short_decay to evaluate its gradient stability and convergence under moderate learning rate and short decay, leveraging its balanced momentum and decay dynamics observed in prior trials.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "normuon",
+    "0.75",
+    "short_decay"
+   ],
+   "bpb": 1.47215481292933,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 529,
+   "choice": "1",
+   "test": "Testing adamw with lr_scale=0.75 and short_decay evaluates its convergence stability under moderate learning rate and short decay, leveraging its baseline performance and prior improvement trends to assess if balanced decay enhances gradient flow compared to higher lr regimes.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "reflection": "Trial 12 (normuon, 0.75, short_decay) showed BPB 1.4721548, higher than best (1.4669693), suggesting moderate lr under short_decay limits normuon’s convergence.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to improved momentum-decay synergy.",
+   "width": 3,
+   "score_levels": 10,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "shortlist": [
+    529,
+    527,
+    526
+   ],
+   "initial_policy_shortlist": [
+    529,
+    527,
+    526
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2008813176,
+     "prompt_sha": "348febd4d22f9d371e6a0f5bf6a6ed5e10a9626d05647dbde8e03fdc3c937cdd",
+     "seconds": 2.595,
+     "usage": {
+      "completion_tokens": 239,
+      "prompt_tokens": 1789,
+      "total_tokens": 2028,
+      "prompt_tokens_details": {
+       "cached_tokens": 1091
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 12 (normuon, 0.75, short_decay) showed BPB 1.4721548, higher than best (1.4669693), suggesting moderate lr under short_decay limits normuon’s convergence.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to improved momentum-decay synergy.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.\"\n}"
+    },
+    {
+     "seed": 1014777850,
+     "prompt_sha": "f9a1efa547211b9aca475c4cc2b3b1c211a76ea192a540a734dd42c49f73189b",
+     "seconds": 0.937,
+     "usage": {
+      "completion_tokens": 65,
+      "prompt_tokens": 1596,
+      "total_tokens": 1661,
+      "prompt_tokens_details": {
+       "cached_tokens": 842
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing adamw with lr_scale=0.75 and short_decay evaluates its convergence stability under moderate learning rate and short decay, leveraging its baseline performance and prior improvement trends to assess if balanced decay enhances gradient flow compared to higher lr regimes.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "adamw",
+    "0.75",
+    "short_decay"
+   ],
+   "bpb": 1.6116132814205086,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 528,
+   "choice": "3",
+   "test": "Testing muon_row with lr_scale=0.75 and short_decay to evaluate its gradient stability and convergence under moderate learning rate and short decay, leveraging its prior performance in high-lr short-decay regimes and balanced momentum dynamics.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "reflection": "Trial 8 (normuon, 1.25, short_decay) achieved 1.4669693 BPB, matching the best so far. Prediction of improved momentum-decay synergy was valid, confirming short_decay + high lr stability in normuon.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to enhanced momentum-decay balance and faster convergence.",
+   "width": 3,
+   "score_levels": 10,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "shortlist": [
+    527,
+    526,
+    528
+   ],
+   "initial_policy_shortlist": [
+    527,
+    526,
+    528
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1859678174,
+     "prompt_sha": "3c9628e8496c31f94d932f08c4a317fb91882f038f160fd64c27692d62eb4491",
+     "seconds": 2.321,
+     "usage": {
+      "completion_tokens": 243,
+      "prompt_tokens": 1817,
+      "total_tokens": 2060,
+      "prompt_tokens_details": {
+       "cached_tokens": 1123
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (normuon, 1.25, short_decay) achieved 1.4669693 BPB, matching the best so far. Prediction of improved momentum-decay synergy was valid, confirming short_decay + high lr stability in normuon.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to enhanced momentum-decay balance and faster convergence.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.\"\n}"
+    },
+    {
+     "seed": 1484714475,
+     "prompt_sha": "a2ecb3f794d2267c3e32a9757665f2864c7c71d359e48b81bc6eedbb9c5e739e",
+     "seconds": 0.914,
+     "usage": {
+      "completion_tokens": 65,
+      "prompt_tokens": 1629,
+      "total_tokens": 1694,
+      "prompt_tokens_details": {
+       "cached_tokens": 874
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing muon_row with lr_scale=0.75 and short_decay to evaluate its gradient stability and convergence under moderate learning rate and short decay, leveraging its prior performance in high-lr short-decay regimes and balanced momentum dynamics.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "muon_row",
+    "0.75",
+    "short_decay"
+   ],
+   "bpb": 1.4773773940072152,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 527,
+   "choice": "1",
+   "test": "Testing muon_ns with lr_scale=0.75 and short_decay evaluates gradient stability and convergence under moderate learning rate and short decay, leveraging its prior performance in high-lr short-decay regimes and balanced momentum dynamics to assess if it outperforms normuon and muon_row in moderate regimes.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "reflection": "Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, confirming momentum99 and short_decay synergy; however, low(BPB) in short_decay regimes suggests decay length may be suboptimal.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to improved decay-momentum balance.",
+   "width": 3,
+   "score_levels": 10,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.",
+   "shortlist": [
+    527,
+    526,
+    888
+   ],
+   "initial_policy_shortlist": [
+    527,
+    526,
+    888
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 224322331,
+     "prompt_sha": "d24cbc8083037bd1d2b2133c9ee1bd3b3a36c711dd5d3d5ba5f84467aea978c4",
+     "seconds": 2.265,
+     "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 1857,
+      "total_tokens": 2095,
+      "prompt_tokens_details": {
+       "cached_tokens": 1154
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, confirming momentum99 and short_decay synergy; however, low(BPB) in short_decay regimes suggests decay length may be suboptimal.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to improved decay-momentum balance.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay interactions; track low(BPB) across recipes; test optimizer synergies under joint settings to expose convergence thresholds.\"\n}"
+    },
+    {
+     "seed": 489802972,
+     "prompt_sha": "a203382fede00af69e7ddbe3b4270018970811e83f9b9a128016dcdb13672094",
+     "seconds": 1.085,
+     "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 1664,
+      "total_tokens": 1744,
+      "prompt_tokens_details": {
+       "cached_tokens": 905
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing muon_ns with lr_scale=0.75 and short_decay evaluates gradient stability and convergence under moderate learning rate and short decay, leveraging its prior performance in high-lr short-decay regimes and balanced momentum dynamics to assess if it outperforms normuon and muon_row in moderate regimes.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "muon_ns",
+    "0.75",
+    "short_decay"
+   ],
+   "bpb": 1.4768981741492704,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 526,
+   "choice": "1",
+   "test": "Testing muon_polar with lr_scale=0.75 and short_decay to evaluate its gradient stability and convergence under moderate learning rate and short decay, leveraging its prior performance in high-lr short-decay regimes and balanced momentum dynamics to assess if it outperforms other optimizers in moderate settings with stable decay.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds.",
+   "reflection": "Trial 15 (muon_ns, 0.75, short_decay) showed BPB 1.4769 > best (1.4669), failing prediction of improvement under moderate lr and short_decay.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to synergistic decay and momentum balance.",
+   "width": 3,
+   "score_levels": 10,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds.",
+   "shortlist": [
+    526,
+    888,
+    646
+   ],
+   "initial_policy_shortlist": [
+    526,
+    888,
+    646
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 840061195,
+     "prompt_sha": "3ea4072d80851fa2fa8358476358eb4ece92c8e3aac00c6ece2a06ac0f895556",
+     "seconds": 2.259,
+     "usage": {
+      "completion_tokens": 231,
+      "prompt_tokens": 1909,
+      "total_tokens": 2140,
+      "prompt_tokens_details": {
+       "cached_tokens": 1185
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 15 (muon_ns, 0.75, short_decay) showed BPB 1.4769 > best (1.4669), failing prediction of improvement under moderate lr and short_decay.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to synergistic decay and momentum balance.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds.\"\n}"
+    },
+    {
+     "seed": 1345657542,
+     "prompt_sha": "cb7c06e4b588dda0874aa0b1fa463c98c4d365a75254b6c4a2cc4c5ab31347e9",
+     "seconds": 1.175,
+     "usage": {
+      "completion_tokens": 82,
+      "prompt_tokens": 1708,
+      "total_tokens": 1790,
+      "prompt_tokens_details": {
+       "cached_tokens": 936
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing muon_polar with lr_scale=0.75 and short_decay to evaluate its gradient stability and convergence under moderate learning rate and short decay, leveraging its prior performance in high-lr short-decay regimes and balanced momentum dynamics to assess if it outperforms other optimizers in moderate settings with stable decay.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "muon_polar",
+    "0.75",
+    "short_decay"
+   ],
+   "bpb": 1.4773595436835207,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 649,
+   "choice": "3",
+   "test": "Testing muon_row with lr_scale=0.8 and short_decay evaluates gradient stability and convergence under a moderate learning rate, building on its prior performance in high-lr short-decay regimes and balanced momentum dynamics to assess if a slightly reduced lr improves decay-momentum balance without sacrificing convergence speed.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.",
+   "reflection": "Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, lower than prior best, confirming momentum99 and high-lr short_decay synergy in muon_row under moderate decay. However, no improvement in low(BPB) across recipes suggests decay-momentum balance may be saturated.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to enhanced momentum-decay balance and faster convergence.",
+   "width": 3,
+   "score_levels": 9,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.",
+   "shortlist": [
+    888,
+    646,
+    649
+   ],
+   "initial_policy_shortlist": [
+    888,
+    646,
+    649
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1344362062,
+     "prompt_sha": "42d58352cf86cb0485420eca16f7b15c3f5540d183372c20b26418ca1d83de55",
+     "seconds": 2.873,
+     "usage": {
+      "completion_tokens": 266,
+      "prompt_tokens": 1960,
+      "total_tokens": 2226,
+      "prompt_tokens_details": {
+       "cached_tokens": 1215
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, lower than prior best, confirming momentum99 and high-lr short_decay synergy in muon_row under moderate decay. However, no improvement in low(BPB) across recipes suggests decay-momentum balance may be saturated.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will reduce BPB below 1.4669693 due to enhanced momentum-decay balance and faster convergence.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.005))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.\"\n}"
+    },
+    {
+     "seed": 207004547,
+     "prompt_sha": "adaae383b8f9087d37d93e3f8ca1a6b805f6bce253828b35b530a94dfbbee7c5",
+     "seconds": 1.059,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1790,
+      "total_tokens": 1867,
+      "prompt_tokens_details": {
+       "cached_tokens": 966
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing muon_row with lr_scale=0.8 and short_decay evaluates gradient stability and convergence under a moderate learning rate, building on its prior performance in high-lr short-decay regimes and balanced momentum dynamics to assess if a slightly reduced lr improves decay-momentum balance without sacrificing convergence speed.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "muon_row",
+    "0.8",
+    "short_decay"
+   ],
+   "bpb": 1.4725853066990282,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 646,
+   "choice": "1",
+   "test": "Testing normuon with lr_scale=0.8 and short_decay evaluates gradient stability and convergence under moderate learning rate, leveraging its prior performance in high-lr short-decay regimes to assess if its balanced momentum dynamics outperform other optimizers in moderate settings with stable decay.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.",
+   "reflection": "Trial 17 (muon_row, 0.8, short_decay) showed BPB 1.4725853, slightly worse than trial 8 (1.4669693), suggesting momentum99 and high-lr short_decay still outperform moderate-lr regimes.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will achieve BPB < 1.4669693 due to improved decay-momentum balance.",
+   "width": 3,
+   "score_levels": 12,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.05))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.",
+   "shortlist": [
+    646,
+    645,
+    648
+   ],
+   "initial_policy_shortlist": [
+    646,
+    645,
+    648
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1061816905,
+     "prompt_sha": "bf55b8876cce8bd4139698917d3af5407385cc1a49af00d9f7e4a6fffd740555",
+     "seconds": 2.593,
+     "usage": {
+      "completion_tokens": 252,
+      "prompt_tokens": 2007,
+      "total_tokens": 2259,
+      "prompt_tokens_details": {
+       "cached_tokens": 1246
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 17 (muon_row, 0.8, short_decay) showed BPB 1.4725853, slightly worse than trial 8 (1.4669693), suggesting momentum99 and high-lr short_decay still outperform moderate-lr regimes.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will achieve BPB < 1.4669693 due to improved decay-momentum balance.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.05))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.\"\n}"
+    },
+    {
+     "seed": 1723112380,
+     "prompt_sha": "24465ba75ad3c18a2c1093af4a065b3909a249ebef2b6b7aad2ddbccfb151637",
+     "seconds": 1.061,
+     "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 1816,
+      "total_tokens": 1889,
+      "prompt_tokens_details": {
+       "cached_tokens": 997
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing normuon with lr_scale=0.8 and short_decay evaluates gradient stability and convergence under moderate learning rate, leveraging its prior performance in high-lr short-decay regimes to assess if its balanced momentum dynamics outperform other optimizers in moderate settings with stable decay.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "normuon",
+    "0.8",
+    "short_decay"
+   ],
+   "bpb": 1.4724547546733404,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 645,
+   "choice": "1",
+   "test": "Testing adamw with lr_scale=0.8 and short_decay evaluates gradient stability and convergence under moderate learning rate, building on its prior performance in high-lr short-decay regimes to assess if a reduced learning rate improves decay-momentum balance without sacrificing convergence speed.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.",
+   "reflection": "Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, matching predicted improvement; confirmed momentum99 and high-lr synergy with short_decay in reducing BPB.",
+   "hypothesis": "Testing momentum99 with lr_scale=1.5 and long_decay will achieve BPB < 1.4669693 due to improved decay-momentum balance.",
+   "width": 3,
+   "score_levels": 12,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.002))",
+   "proposed_instruction": "Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.",
+   "shortlist": [
+    645,
+    648,
+    647
+   ],
+   "initial_policy_shortlist": [
+    645,
+    648,
+    647
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1887452388,
+     "prompt_sha": "fabea38653dbd433bdd521640b80bb2b78fcc93d8eb80fe636eceb96fcaa3867",
+     "seconds": 2.514,
+     "usage": {
+      "completion_tokens": 239,
+      "prompt_tokens": 2030,
+      "total_tokens": 2269,
+      "prompt_tokens_details": {
+       "cached_tokens": 1277
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, matching predicted improvement; confirmed momentum99 and high-lr synergy with short_decay in reducing BPB.\",\n  \"hypothesis\": \"Testing momentum99 with lr_scale=1.5 and long_decay will achieve BPB < 1.4669693 due to improved decay-momentum balance.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.002))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with short_decay and momentum99; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.\"\n}"
+    },
+    {
+     "seed": 1306352328,
+     "prompt_sha": "42c33cb8d251292cc8c93256fdd81939f95bc6c22153c365ec499355d04cbf67",
+     "seconds": 1.022,
+     "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 1826,
+      "total_tokens": 1897,
+      "prompt_tokens_details": {
+       "cached_tokens": 1028
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing adamw with lr_scale=0.8 and short_decay evaluates gradient stability and convergence under moderate learning rate, building on its prior performance in high-lr short-decay regimes to assess if a reduced learning rate improves decay-momentum balance without sacrificing convergence speed.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "adamw",
+    "0.8",
+    "short_decay"
+   ],
+   "bpb": 1.6136466524803112,
+   "best": 1.4669692610509015,
+   "improved": false
+  },
+  {
+   "index": 648,
+   "choice": "1",
+   "test": "Testing muon_ns with lr_scale=0.8 and short_decay evaluates gradient stability and convergence under a moderate learning rate, leveraging its prior performance in high-lr short-decay regimes to assess if balanced momentum dynamics enable improved decay-momentum synergy without sacrificing convergence speed.",
+   "prediction": "better",
+   "program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1))",
+   "instruction": "Prioritize high-lr with momentum99 and short_decay; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.",
+   "reflection": "Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, confirming momentum99 and short_decay synergy. However, no trial surpassed this, suggesting momentum99 may not yet outperform muon_row in short_decay regimes.",
+   "hypothesis": "Testing muon_row with lr_scale=1.5 and momentum99 will reduce BPB below 1.4669693 due to enhanced momentum stability and decay synergy.",
+   "width": 3,
+   "score_levels": 12,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.05))",
+   "proposed_instruction": "Prioritize high-lr with momentum99 and short_decay; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.",
+   "shortlist": [
+    648,
+    647,
+    888
+   ],
+   "initial_policy_shortlist": [
+    648,
+    647,
+    888
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1136792126,
+     "prompt_sha": "9e8373fa5210248356e12bde4665d1a004bbad3ec33e736c376165a4636c37c9",
+     "seconds": 2.619,
+     "usage": {
+      "completion_tokens": 252,
+      "prompt_tokens": 2047,
+      "total_tokens": 2299,
+      "prompt_tokens_details": {
+       "cached_tokens": 1309
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (muon_row, 1.25, short_decay) achieved 1.4669693 BPB, confirming momentum99 and short_decay synergy. However, no trial surpassed this, suggesting momentum99 may not yet outperform muon_row in short_decay regimes.\",\n  \"hypothesis\": \"Testing muon_row with lr_scale=1.5 and momentum99 will reduce BPB below 1.4669693 due to enhanced momentum stability and decay synergy.\",\n  \"program\": \"max(0.1, (count('lr_scale') * 0.01) + (mean('lr_scale') * 0.005) + (same('recipe') * 1.0) + (low('recipe') * 0.1) + (count('optimizer') * 0.05))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize high-lr with momentum99 and short_decay; validate decay-momentum interactions; test optimizer synergies under joint settings; track low(BPB) across recipes to expose convergence thresholds and identify non-linear performance cliffs.\"\n}"
+    },
+    {
+     "seed": 794120309,
+     "prompt_sha": "04b841bbc169cb85989b421fa20889c39b405f4b3208d00ca91b281dbde2c238",
+     "seconds": 1.022,
+     "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 1859,
+      "total_tokens": 1931,
+      "prompt_tokens_details": {
+       "cached_tokens": 1060
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing muon_ns with lr_scale=0.8 and short_decay evaluates gradient stability and convergence under a moderate learning rate, leveraging its prior performance in high-lr short-decay regimes to assess if balanced momentum dynamics enable improved decay-momentum synergy without sacrificing convergence speed.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "muon_ns",
+    "0.8",
+    "short_decay"
+   ],
+   "bpb": 1.474036983770764,
+   "best": 1.4669692610509015,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The prediction that momentum99 with lr_scale=1.5 and long_decay would achieve BPB < 1.4669693 was not validated, as no such trial was executed within the budget. The actual best observed BPB was 1.4669693 (trial 8), achieved by muon_row with lr_scale=1.25 and short_decay, indicating that high-lr momentum settings do not universally outperform established configurations.",
+  "finding": "Optimizers like muon_row and normuon show consistent performance improvements under high learning rates with short decay, suggesting a strong synergy between momentum dynamics and decay schedules in stabilizing convergence.",
+  "revision": "The search prioritized momentum99 as a high-potential candidate, but empirical results favor muon_row in high-lr, short-decay regimes, indicating that momentum strength and decay interaction are more critical than the specific momentum value (e.g., 99 vs 97).",
+  "next_hypothesis": "Testing muon_row with lr_scale=1.5 and momentum99 under short_decay will explore whether increased momentum stability at high learning rates leads to a lower BPB than the current best, by directly evaluating the interaction between high-lr, high-momentum, and short decay.",
+  "trace": {
+   "seed": 995536127,
+   "prompt_sha": "94861429bfbf2a466ef05c474cd9f1fa07244539d937108acabc71730c88925b",
+   "seconds": 2.946,
+   "usage": {
+    "completion_tokens": 289,
+    "prompt_tokens": 1652,
+    "total_tokens": 1941,
+    "prompt_tokens_details": {
+     "cached_tokens": 1090
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The prediction that momentum99 with lr_scale=1.5 and long_decay would achieve BPB < 1.4669693 was not validated, as no such trial was executed within the budget. The actual best observed BPB was 1.4669693 (trial 8), achieved by muon_row with lr_scale=1.25 and short_decay, indicating that high-lr momentum settings do not universally outperform established configurations.\",\n  \"finding\": \"Optimizers like muon_row and normuon show consistent performance improvements under high learning rates with short decay, suggesting a strong synergy between momentum dynamics and decay schedules in stabilizing convergence.\",\n  \"revision\": \"The search prioritized momentum99 as a high-potential candidate, but empirical results favor muon_row in high-lr, short-decay regimes, indicating that momentum strength and decay interaction are more critical than the specific momentum value (e.g., 99 vs 97).\",\n  \"next_hypothesis\": \"Testing muon_row with lr_scale=1.5 and momentum99 under short_decay will explore whether increased momentum stability at high learning rates leads to a lower BPB than the current best, by directly evaluating the interaction between high-lr, high-momentum, and short decay.\"\n}"
+  }
+ }
+}

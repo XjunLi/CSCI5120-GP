@@ -1,0 +1,74 @@
+{
+  "optimizer": {
+    "training": "optimizer_grid",
+    "axes": [
+      "optimizer",
+      "lr_scale",
+      "recipe"
+    ],
+    "seeds": [
+      42
+    ],
+    "budget": 20,
+    "description": "Choose the matrix optimizer, learning rate multiplier and training recipe. Base rates are 0.001 for AdamW and 0.04 for Muon variants, with AdamW for auxiliary weights."
+  },
+  "blocks72": {
+    "training": "blocks",
+    "axes": [
+      "kv_heads",
+      "window_pattern",
+      "mlp",
+      "value_gate"
+    ],
+    "seeds": [
+      42
+    ],
+    "budget": 20,
+    "description": "Choose KV head count, attention window pattern (S short, L long), MLP and value gate. MLP expansion is fixed at 4."
+  },
+  "blocks": {
+    "training": "blocks_wide",
+    "axes": [
+      "kv_heads",
+      "window_pattern",
+      "mlp",
+      "expansion",
+      "value_gate"
+    ],
+    "seeds": [
+      42
+    ],
+    "budget": 20,
+    "description": "Choose KV head count, attention window pattern (S short, L long), MLP, hidden expansion factor and value gate. Each model uses six layers and four query heads."
+  },
+  "text": {
+    "training": "text",
+    "axes": [
+      "vocab_size",
+      "context"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "budget": 10,
+    "description": "Choose vocabulary size and training context. The evaluation context stays fixed."
+  },
+  "depth": {
+    "training": "depth_plus",
+    "axes": [
+      "attention",
+      "mlp",
+      "value",
+      "layout"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "budget": 4,
+    "description": "At eight block applications, choose whether attention with gates, MLPs and value embeddings share weights. Shared modules follow ABCDABCD (stack) or ABABCDCD (pairs)."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "source": "junzhe/optimizer@b3882a3",
+  "training": 42,
+  "transfer": [
+    43,
+    44
+  ],
+  "seeds": [
+    5120,
+    5121,
+    5122,
+    5123,
+    5124,
+    5125,
+    5126,
+    5127,
+    5128,
+    5129
+  ],
+  "budget": 20,
+  "primary": [
+    "evolve",
+    "fixed"
+  ],
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "sha": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+  "sampling": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "max_tokens": 52
+  },
+  "versions": {
+    "codex": "0.177.1",
+    "pi": "1.6.0",
+    "opencode": "2.4.1",
+    "dsh": "0.2.1-rc.3",
+    "claude": "2.1.331",
+    "claw": "0.1.13"
+  },
+  "arms": [
+    "uniform",
+    "evolution",
+    "gp_ei",
+    "gp_lcb",
+    "fixed",
+    "evolve",
+    "plain",
+    "route_only",
+    "no_rollback",
+    "random_rules",
+    "blind",
+    "codex",
+    "pi",
+    "opencode",
+    "dsh",
+    "claude",
+    "claw"
+  ],
+  "codes": "anonymized all four factors",
+  "anchors": 0,
+  "cover": 8,
+  "shortlist": 16,
+  "evaluation": "20-query nominees locked before fresh eight-block evaluation, no course confirm. Paired exact two-sided sign flip; other comparisons exploratory.",
+  "inputs": {
+    "plan.json": "3cfeff5748cec45954566bdcf8f72b2dae765e505728e8c7b638582b0322429d",
+    "holdout.json": "b08a23fd142e73d21f79b83bf0899110f6605b4ec7c1092d46e92b61e3b213f1",
+    "study.py": "c937ea86c494aa3a6348d917d4c46164e4e7f6654744ab2ca0d933bb7b61132c",
+    "search.py": "a2cfb52437e3d612f0ebeb7fa7ba98be9fc4031b85581bd176e27f4dcb69a029",
+    "bridge.py": "5d2fd2a06e90b4b47a079066ea9109f95e0c7e38739cd2b64a7a15ff98ed359b",
+    "harness_worker.py": "1bc7e75b0918cdd0315cdb21560d1952e1afdb565b46968f4d2ea96a49876332",
+    "runtime.py": "9b9dcfb5934a4f52d8c05a5819c5867173cc4e5396fbc0c2c1a6fe3c47ab3976",
+    "train.py": "2b3115f1569dc326e31f4a17fee2dede1530c8d9f6738cd55ca56b656818aa71"
+  }
+}

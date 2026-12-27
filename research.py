@@ -14,7 +14,8 @@ from filelock import FileLock, Timeout
 from lab.corpus import corpus, prepare
 from lab.harness import brief, candidate, incumbent, update_policy
 from lab.protocol import (BYTE_LIMIT, PROFILES, REVISION, ROOT, ROUNDS, SEEDS, TRACKS,
-                          allowed, baseline, digest, identity, read, source_hashes, write)
+                          allowed, baseline, digest, identity, read, source_hashes, training_config, write)
+from lab.settings import TRAINING_TRACKS, track_name
 
 
 ARMS = ("fixed", "adaptive")
@@ -34,7 +35,7 @@ def environment(profile):
 def experiment(profile, track, seed, agent, model):
     data, manifest = corpus(profile)
     spec = dict(profile=profile, track=track, seed=seed, agent=agent, model=model,
-                fixed=PROFILES[profile], allowed=allowed(track, profile), baseline=baseline(profile),
+                fixed=PROFILES[profile], allowed=allowed(track, profile), baseline=baseline(profile, track),
                 byte_limit=BYTE_LIMIT, rounds=ROUNDS, upstream=REVISION, sources=source_hashes(),
                 environment=environment(profile), data=manifest)
     return spec, data
@@ -243,15 +244,75 @@ def summary(root, spec, data, base, confirm):
     return output
 
 
+def parse_edits(values):
+    edits = {}
+    for item in values:
+        key, sep, raw = item.partition("=")
+        if not sep or not key or not raw or key in edits:
+            raise ValueError(f"Expected unique FIELD=VALUE arguments, got {item!r}")
+        try:
+            edits[key] = json.loads(raw)
+        except json.JSONDecodeError:
+            edits[key] = raw
+    return edits
+
+
+def configured_run(args):
+    track, profile = args.config, args.profile
+    info = dict(track=track, profile=profile, budget=PROFILES[profile])
+    if track == "optimizer_grid":
+        from lab.lookup_space import GRID, SEED, TARGET
+
+        if args.seed != SEED or args.set:
+            raise ValueError(f"Optimizer grid uses seed {SEED} and a registered design")
+        if args.action == "show":
+            return dict(info, grid=GRID, configurations=TARGET)
+        if not 1 <= args.limit <= TARGET:
+            raise ValueError(f"Choose --limit between 1 and {TARGET}")
+        from lookup import worker, export_table
+
+        args.out.mkdir(parents=True, exist_ok=False)
+        worker(argparse.Namespace(profile=profile, folder=args.out, eager=False, stop=args.limit,
+                                  seconds=float("inf"), limit=0))
+        return export_table(args.out, check_models=True)
+    if getattr(args, "limit", 1) != 1:
+        raise ValueError("--limit applies only to optimizer_grid")
+    config = training_config(track, profile, parse_edits(args.set) if args.set else None)
+    if args.action == "show":
+        return dict(info, baseline=baseline(profile, track), axes=allowed(track, profile), config=config)
+    spec, data = experiment(profile, track, args.seed, "configured", "none")
+    spec["config"] = config
+    args.out.mkdir(parents=True, exist_ok=False)
+    write(args.out / "spec.json", spec)
+    result = measured(config, spec, data, args.out / "model.ptz")
+    record = dict(result, config=config, seed=args.seed, track=track, spec_id=identity(spec))
+    write(args.out / "result.json", record)
+    if record["status"] != "ok":
+        raise ValueError(f"Training failed: {record['status']}")
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description="Controlled autoresearch experiments")
     commands = parser.add_subparsers(dest="action", required=True)
     prep = commands.add_parser("prepare", help="Build frozen train, development and confirmation data")
     prep.add_argument("--profile", required=True, choices=PROFILES)
     prep.add_argument("--source-dir", type=Path, help="Existing ClimbMix parquet shard directory")
+    for action, help_text in [("show", "Inspect a training config without running it"),
+                              ("train", "Train and evaluate a configuration in a fresh directory")]:
+        command = commands.add_parser(action, help=help_text)
+        command.add_argument("--config", type=track_name, choices=TRAINING_TRACKS, required=True,
+                             metavar="TRACK_OR_PATH", help="Track name or JSON path in configs/training")
+        command.add_argument("--profile", choices=PROFILES, default="smoke")
+        command.add_argument("--seed", type=int, choices=SEEDS, default=42)
+        command.add_argument("--set", action="append", default=[], metavar="FIELD=VALUE",
+                             help="Edit the baseline. Without --set, use the track sample.")
+        if action == "train":
+            command.add_argument("--out", required=True, type=Path, help="New run directory")
+            command.add_argument("--limit", type=int, default=1, help="Optimizer grid rows to train")
     init = commands.add_parser("init", help="Lock settings and train a shared baseline for the two arms")
     init.add_argument("run", type=Path)
-    init.add_argument("--track", required=True, choices=TRACKS)
+    init.add_argument("--track", "--config", dest="track", type=track_name, required=True, choices=TRACKS)
     init.add_argument("--profile", choices=PROFILES, default="smoke")
     init.add_argument("--seed", type=int, choices=SEEDS, default=42)
     init.add_argument("--agent", required=True, help="Harness name and version")
@@ -266,6 +327,9 @@ def main():
         if name == "loop":
             command.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
+    if args.action in ("show", "train"):
+        print(json.dumps(configured_run(args), indent=2))
+        return
     if args.action == "prepare":
         path = ROOT / "data" / ("research-" + args.profile)
         path.parent.mkdir(exist_ok=True)

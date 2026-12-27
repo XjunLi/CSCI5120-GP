@@ -1,0 +1,16 @@
+{
+  "axes": {
+    "kv_heads": [1, 2, 4],
+    "window_pattern": ["L", "SL", "SSSL", "SSSSLL"],
+    "mlp": ["relu2", "gelu", "swiglu", "relu", "silu"],
+    "expansion": [2, 3, 4],
+    "value_gate": ["learned", "constant", "shared", "channel", "silu", "output"]
+  },
+  "baseline": {
+    "expansion": 4
+  },
+  "sample": {
+    "window_pattern": "SL",
+    "value_gate": "output"
+  }
+}

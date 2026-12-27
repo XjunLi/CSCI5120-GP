@@ -1,0 +1,16 @@
+{
+  "profile_axes": {
+    "vocab_size": "vocabularies",
+    "context": "contexts"
+  },
+  "sample": {
+    "smoke": {
+      "vocab_size": 320,
+      "context": 32
+    },
+    "team": {
+      "vocab_size": 4096,
+      "context": 512
+    }
+  }
+}

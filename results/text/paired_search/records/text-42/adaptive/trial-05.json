@@ -1,0 +1,67 @@
+{
+  "round": 5,
+  "arm": "adaptive",
+  "previous": "589358d64b70068c9bc75072cc923d772587b488ac3c73e1b464d55f59437916",
+  "parent_round": 1,
+  "policy": {
+    "version": 2,
+    "route": "open",
+    "stage": "active",
+    "since": 4,
+    "decision": "rollback",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "kept": false,
+  "prompt_sha256": "abceb06af654484118067dd6ac0e137fe9d3554fbeb2d0adb2b64dd0ce427ffc",
+  "reply_sha256": "d32b5386e4a2b8b676827404a7cb664ecf1caade45ddc0b171ebe8eddb74eddc",
+  "agent_seconds": 16.306108103017323,
+  "proposal": {
+    "round": 5,
+    "change": {
+      "context": 2048
+    },
+    "hypothesis": "context increase to 2048 tokens should help in reducing the development bits per UTF-8 byte (BPB) as a larger context can capture more information and potentially lead to more efficient encoding and compression of the model parameters, which could",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 6144,
+    "context": 2048
+  },
+  "steps": 730,
+  "training_seconds": 127.54486690700287,
+  "tokens": 23920640,
+  "model_sha256": "2cdfc902c4e2177bcda56074ea66c5737cc62f96f9fa9dcfdb6f79d599ad6032",
+  "model_bytes": 8052854,
+  "code_bytes": 78469,
+  "artifact_bytes": 8131323,
+  "parameters": 9830604,
+  "val_bpb": 1.4790757112067563,
+  "peak_vram_mib": 1442.59375,
+  "status": "ok",
+  "elapsed_seconds": 128.0495266910002,
+  "next_policy": {
+    "version": 2,
+    "route": "open",
+    "stage": "active",
+    "since": 4,
+    "decision": "rollback",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "checksum": "194ca6054a4cc1c53dd868aea081941456125b135850cf9828491f8d53666606"
+}

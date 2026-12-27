@@ -1,0 +1,89 @@
+{
+  "track": "text",
+  "selection": "development only",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "baseline": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 1024
+  },
+  "agent": "llama.cpp-b12359",
+  "model": "qwen2.5-7b-instruct-q4_k_m-dfce12e3",
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "device": "NVIDIA H200 NVL",
+    "packages": {
+      "numpy": "2.5.5",
+      "tiktoken": "0.12.0",
+      "rustbpe": "0.1.0",
+      "pyarrow": "23.0.1"
+    }
+  },
+  "input": {
+    "mode": "loop",
+    "command_sha256": "a1657b8bf3b765fef4e5cc0fc8f610c2db2fef50f5bffe89b71744216f1ff744"
+  },
+  "data_id": "edb5720e3ae452c00ac8b7f3c29c5321825ae6873fa2878a6a9200763236e131",
+  "sources": {
+    "research.py": "1cbda1897f9c324a0a8f469fdd35484d5d8698a2482d192ce9c6753036eb8ec8",
+    "program.md": "aa51130619655a150e4cc9b0eb0e6aa72287107646123f398d02126bd59c9a6f",
+    "agents/llama.py": "542c4e8d2f0c874a676a6c2ffef9f87fd6779c6f76d478f88f2de1d176a23206",
+    "agents/native.py": "a15ed601601740bf2e7d279fa74da0a74689f26a1e6ef3eeb07963a1d9602dce",
+    "lab/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "lab/corpus.py": "b4f593204c492267688fa4694689e00b78f5a94d2f1cb6b313b8993c7a082f12",
+    "lab/harness.py": "a059d4d0cd4ea5ada103ed144ec94c0fbe21f10bb39929cefe638c770426dea7",
+    "lab/protocol.py": "e6210fead34375315b8171d6d7ce47dd4a99fe646f6b37821932d78304512ebe",
+    "lab/trainer.py": "09e94df0508ed4092840141130226475e3bb6f0c964bca001d976ddda1517188",
+    "autoresearch/train.py": "2954175f4ac42ad65164aef40910ef953789abcd05a5cc886ac9ba5a00814414",
+    "autoresearch/prepare.py": "4f2ba9cbb8ba8c4a3d35be405a913e2f3be3af9aea103ed52ef7b2a662058150"
+  },
+  "course_revision": "666d2d7d6d70aa3ea9ab83502498ba583a74ab33",
+  "proposer": {
+    "build": "llama.cpp b12359",
+    "device": "CPU",
+    "threads": 4,
+    "temperature": 0,
+    "context": 16384,
+    "slots": 1
+  },
+  "budget": {
+    "steps": 730,
+    "width": 256,
+    "eval_context": 1024,
+    "batch_tokens": 32768,
+    "micro_tokens": 4096,
+    "contexts": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "vocabularies": [
+      2048,
+      3072,
+      4096,
+      6144,
+      8192
+    ]
+  },
+  "byte_limit": 16000000,
+  "wall_seconds": {
+    "search": 3742.55,
+    "grid": 4086.51
+  }
+}

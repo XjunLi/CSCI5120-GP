@@ -4,6 +4,9 @@ import os
 import tempfile
 from pathlib import Path
 
+from . import sharing
+from .settings import CONFIG_FILES, SETTINGS, SHARED
+
 ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = ROOT / "autoresearch"
 REVISION = "228791fb499afffb54b46200aca536f79142f117"
@@ -11,51 +14,54 @@ PINNED = {
     "train.py": "2954175f4ac42ad65164aef40910ef953789abcd05a5cc886ac9ba5a00814414",
     "prepare.py": "4f2ba9cbb8ba8c4a3d35be405a913e2f3be3af9aea103ed52ef7b2a662058150",
 }
-PROFILES = {
-    "smoke": dict(steps=8, width=64, eval_context=64, batch_tokens=256,
-                  micro_tokens=128, contexts=[16, 32, 64, 128], vocabularies=[288, 320, 352, 384, 416]),
-    # ceil(3 * 7_966_391 / 32_768) on the reference 8192-vocabulary corpus.
-    # Lock once for all arms and tracks, including alternative vocabularies.
-    "team": dict(steps=730, width=256, eval_context=1024, batch_tokens=32768,
-                 micro_tokens=4096, contexts=[256, 512, 1024, 2048], vocabularies=[2048, 3072, 4096, 6144, 8192]),
-}
-SEEDS = (42, 43, 44)
-ROUNDS = 6
-BYTE_LIMIT = 16_000_000
+PROFILES = SHARED["profiles"]
+SEEDS = tuple(SHARED["seeds"])
+ROUNDS = SHARED["rounds"]
+BYTE_LIMIT = SHARED["byte_limit"]
 TRACKS = {
-    "depth": {
-        "unique_layers": [2, 4, 6, 8, 10, 12],
-        "repeats": [1, 2, 3],
-    },
-    "optimizer": {
-        "optimizer": ["muon_adamw", "adamw"],
-        "matrix_lr_scale": [0.5, 0.75, 1.0, 1.25, 1.5],
-        "weight_decay": [0.0, 0.1, 0.2],
-        "warmdown": [0.25, 0.5, 0.75],
-    },
-    "blocks": {
-        "kv_heads": [1, 2, 4],
-        "window_pattern": ["L", "SL", "SSSL", "SSSSLL"],
-        "mlp": ["relu2", "gelu", "swiglu"],
-        "value_gate": ["learned", "constant"],
-    },
+    "depth": sharing.DEPTH,
+    "depth_plus": sharing.SPACE,
+    "optimizer": SETTINGS["optimizer"]["axes"],
+    "blocks": SETTINGS["blocks"]["axes"],
     "text": {},
 }
 
 
 def allowed(track, profile):
     if track == "text":
-        spec = PROFILES[profile]
-        return {"vocab_size": spec["vocabularies"], "context": spec["contexts"]}
+        return {k: PROFILES[profile][name] for k, name in SETTINGS[track]["profile_axes"].items()}
+    if track == "blocks_wide":
+        return SETTINGS[track]["axes"]
     return TRACKS[track]
 
 
-def baseline(profile):
+def baseline(profile, track=None):
     spec = PROFILES[profile]
-    return dict(unique_layers=6, repeats=1, optimizer="muon_adamw", matrix_lr_scale=1.0,
-                weight_decay=0.2, warmdown=0.5, kv_heads=2, window_pattern="SSSL",
-                mlp="relu2", value_gate="learned", vocab_size=spec["vocabularies"][-1],
-                context=spec["eval_context"])
+    config = dict(SHARED["baseline"], vocab_size=spec["vocabularies"][-1], context=spec["eval_context"])
+    if track is not None:
+        config.update(SETTINGS[track].get("baseline", {}))
+    return config
+
+
+def training_config(track, profile, overrides=None):
+    """Resolve a sample or apply explicit edits to the baseline, never to the sample."""
+    axes = allowed(track, profile)
+    if overrides is None:
+        sample = SETTINGS[track]["sample"]
+        overrides = sample[profile] if track == "text" else sample
+    config = baseline(profile, track)
+    for name, value in overrides.items():
+        if name not in axes:
+            raise ValueError(f"{name} is not an editable field for {track}")
+        for choice in axes[name]:
+            if type(value) is type(choice) and value == choice:
+                config[name] = choice
+                break
+        else:
+            raise ValueError(f"Invalid {name}={value!r}. Choose from {axes[name]}")
+    if track == "depth_plus" and not sharing.canonical(config):
+        raise ValueError("Invalid or redundant depth-sharing configuration")
+    return config
 
 
 def digest(data):
@@ -78,7 +84,8 @@ def source(name):
 
 def source_hashes():
     paths = [ROOT / "research.py", ROOT / "program.md",
-             *sorted((ROOT / "agents").glob("*.py")), *sorted((ROOT / "lab").glob("*.py"))]
+             *sorted((ROOT / "agents").glob("*.py")), *sorted((ROOT / "lab").glob("*.py")),
+             *CONFIG_FILES]
     hashes = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes().replace(b"\r\n", b"\n")) for p in paths}
     for name in PINNED:
         hashes["autoresearch/" + name] = digest(source(name))

@@ -1,0 +1,31 @@
+{
+  "main": "4f8d090cc6e89c3af76bf9b8de78cffae471d50fde304d7c451d35816c314b34",
+  "sources": {
+    "mcp_tool.py": "d546ee74a5c67cb4aa5bea58113ee1e905ec3b06823b3d13d4630b60fd2b249b",
+    "sessions.py": "af8faac8bee61239c686b54b67abbb5b8676bcf6c0b1a79bde8b4d4d497a5564",
+    "native_loop.py": "b476ff3c319718b690eeead7bcfeafc9613411015fd9bc6736f9233b69d31f91"
+  },
+  "versions": {
+    "codex": "0.177.1",
+    "pi": "1.6.0",
+    "opencode": "2.4.1",
+    "dsh": "0.2.1-rc.3",
+    "claude": "2.1.331",
+    "claw": "0.1.13"
+  },
+  "seeds": [
+    5120,
+    5121,
+    5122
+  ],
+  "arms": [
+    "codex",
+    "pi",
+    "opencode",
+    "dsh",
+    "claude",
+    "claw"
+  ],
+  "budget": 20,
+  "scope": "One CLI session. Only the query function is exposed to the model. Tool dispatch and feedback via actual CLI and stdio MCP. Terminal acknowledgment is a fixed transport event."
+}

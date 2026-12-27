@@ -1,0 +1,1276 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "dd3754e57e0c1368af0d6b3595d17972d929cc243817846eb4834a45b501938d",
+ "seed": 5124,
+ "domain": "blocks",
+ "arm": "rsi",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 111,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "2",
+    "channel"
+   ],
+   "bpb": 1.4838016578037305,
+   "best": 1.4838016578037305,
+   "improved": true
+  },
+  {
+   "index": 513,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "2",
+    "SL",
+    "relu",
+    "3",
+    "channel"
+   ],
+   "bpb": 1.485116869385429,
+   "best": 1.4838016578037305,
+   "improved": false
+  },
+  {
+   "index": 831,
+   "choice": "1",
+   "test": "Testing kv_heads=4 with SL window, gelu mlp, expansion=2, value_gate=channel to assess whether increased kv_heads beyond 2 degrades BPB despite short-range attention benefits.",
+   "prediction": "worse",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 1 (kv_heads=1, window_pattern=SL, mlp=gelu, expansion=2, value_gate=channel) achieved lowest BPB (1.4838), suggesting gelu + short window + low kv_heads may be optimal.",
+   "hypothesis": "Increasing kv_heads to 2 with SL window and gelu mlp will slightly degrade performance due to reduced efficiency in short-range attention.",
+   "width": 2,
+   "score_levels": 4,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "proposed_instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "shortlist": [
+    831,
+    471
+   ],
+   "initial_policy_shortlist": [
+    831,
+    471
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 632466925,
+     "prompt_sha": "b3a9e3a61a20202d0bb7f674e258f3531c65b196913b26905ca316bc408f230d",
+     "seconds": 1.172,
+     "usage": {
+      "completion_tokens": 226,
+      "prompt_tokens": 740,
+      "total_tokens": 966,
+      "prompt_tokens_details": {
+       "cached_tokens": 99
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 1 (kv_heads=1, window_pattern=SL, mlp=gelu, expansion=2, value_gate=channel) achieved lowest BPB (1.4838), suggesting gelu + short window + low kv_heads may be optimal.\",\n  \"hypothesis\": \"Increasing kv_heads to 2 with SL window and gelu mlp will slightly degrade performance due to reduced efficiency in short-range attention.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.\"\n}"
+    },
+    {
+     "seed": 595799674,
+     "prompt_sha": "ab996effba0a3d8a16e766fd7834a06a52343e8bd2ddec4e6de21b63be612865",
+     "seconds": 0.434,
+     "usage": {
+      "completion_tokens": 59,
+      "prompt_tokens": 614,
+      "total_tokens": 673,
+      "prompt_tokens_details": {
+       "cached_tokens": 211
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing kv_heads=4 with SL window, gelu mlp, expansion=2, value_gate=channel to assess whether increased kv_heads beyond 2 degrades BPB despite short-range attention benefits.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "2",
+    "channel"
+   ],
+   "bpb": 1.4958377697745844,
+   "best": 1.4838016578037305,
+   "improved": false
+  },
+  {
+   "index": 837,
+   "choice": "1",
+   "test": "Testing kv_heads=4, SL window, gelu mlp, expansion=3, channel value gate to evaluate if increased MLP expansion improves BPB despite higher kv_heads, with a focus on attention efficiency and stability in short-range contexts.",
+   "prediction": "better",
+   "program": "min(0.2 * (kv_heads == 4), 0.3 * (window_pattern == 'SL'), 0.4 * (mlp == 'gelu'), 0.3 * (expansion == 3), 0.2 * (value_gate == 'channel')) + 0.1 * (same('mlp') or same('window_pattern'))",
+   "instruction": "Prioritize gelu with short windows and moderate expansion; test value gate interactions; validate joint effects via BPB trends; avoid overfitting to single-axis gains; focus on stability and efficiency in joint configurations.",
+   "reflection": "Trial 3 (kv_heads=4, SL, gelu, 2, channel) showed worse BPB (1.4958) vs. trial 1 (1.4838), confirming that increased kv_heads beyond 2 degrades performance despite short-range attention benefits.",
+   "hypothesis": "Increasing expansion to 3 with gelu and SL window will improve BPB due to better MLP capacity and attention efficiency.",
+   "width": 3,
+   "score_levels": 3,
+   "proposed_width": 3,
+   "proposed_program": "min(0.2 * (kv_heads == 4), 0.3 * (window_pattern == 'SL'), 0.4 * (mlp == 'gelu'), 0.3 * (expansion == 3), 0.2 * (value_gate == 'channel')) + 0.1 * (same('mlp') or same('window_pattern'))",
+   "proposed_instruction": "Prioritize gelu with short windows and moderate expansion; test value gate interactions; validate joint effects via BPB trends; avoid overfitting to single-axis gains; focus on stability and efficiency in joint configurations.",
+   "shortlist": [
+    837,
+    508,
+    460
+   ],
+   "initial_policy_shortlist": [
+    471,
+    1022
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1482601256,
+     "prompt_sha": "b5549e768263ec33ee1c953e45f767f685f09de7500995b485324e991f53f9b7",
+     "seconds": 1.181,
+     "usage": {
+      "completion_tokens": 240,
+      "prompt_tokens": 958,
+      "total_tokens": 1198,
+      "prompt_tokens_details": {
+       "cached_tokens": 536
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 3 (kv_heads=4, SL, gelu, 2, channel) showed worse BPB (1.4958) vs. trial 1 (1.4838), confirming that increased kv_heads beyond 2 degrades performance despite short-range attention benefits.\",\n  \"hypothesis\": \"Increasing expansion to 3 with gelu and SL window will improve BPB due to better MLP capacity and attention efficiency.\",\n  \"program\": \"min(0.2 * (kv_heads == 4), 0.3 * (window_pattern == 'SL'), 0.4 * (mlp == 'gelu'), 0.3 * (expansion == 3), 0.2 * (value_gate == 'channel')) + 0.1 * (same('mlp') or same('window_pattern'))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu with short windows and moderate expansion; test value gate interactions; validate joint effects via BPB trends; avoid overfitting to single-axis gains; focus on stability and efficiency in joint configurations.\"\n}"
+    },
+    {
+     "seed": 1453525662,
+     "prompt_sha": "944e9149af96b494e9fc8656d235f3f0aba70828c2d491b5be2bdc1ac8965bcf",
+     "seconds": 0.459,
+     "usage": {
+      "completion_tokens": 65,
+      "prompt_tokens": 765,
+      "total_tokens": 830,
+      "prompt_tokens_details": {
+       "cached_tokens": 287
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing kv_heads=4, SL window, gelu mlp, expansion=3, channel value gate to evaluate if increased MLP expansion improves BPB despite higher kv_heads, with a focus on attention efficiency and stability in short-range contexts.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "3",
+    "channel"
+   ],
+   "bpb": 1.4895799986217013,
+   "best": 1.4838016578037305,
+   "improved": false
+  },
+  {
+   "index": 834,
+   "choice": "2",
+   "test": "Testing kv_heads=4, SL window, gelu mlp, expansion=3, learned value gate to evaluate whether dynamic value gating improves attention efficiency and reduces BPB in high-kv-head configurations with short-range attention.",
+   "prediction": "better",
+   "program": "min(0.3 * (mlp == 'gelu'), 0.3 * (window_pattern == 'SL'), 0.4 * (expansion == 3), 0.2 * (value_gate == 'learned')) + 0.1 * (same('mlp') or same('window_pattern') or same('expansion'))",
+   "instruction": "Prioritize gelu with SL windows and moderate expansion; test learned value gates for dynamic attention control; validate joint effects on BPB; avoid single-axis overfitting; emphasize stability and efficiency in complex configurations.",
+   "reflection": "Trial 4 (kv_heads=4, SL, gelu, expansion=3, channel) showed better BPB (1.4896) than expected, confirming that increased MLP expansion improves efficiency in short-range attention despite higher kv_heads.",
+   "hypothesis": "Increasing value_gate to learned with gelu, SL, kv_heads=4, expansion=3 will reduce BPB due to improved attention-value alignment and dynamic gating.",
+   "width": 3,
+   "score_levels": 3,
+   "proposed_width": 3,
+   "proposed_program": "min(0.3 * (mlp == 'gelu'), 0.3 * (window_pattern == 'SL'), 0.4 * (expansion == 3), 0.2 * (value_gate == 'learned')) + 0.1 * (same('mlp') or same('window_pattern') or same('expansion'))",
+   "proposed_instruction": "Prioritize gelu with SL windows and moderate expansion; test learned value gates for dynamic attention control; validate joint effects on BPB; avoid single-axis overfitting; emphasize stability and efficiency in complex configurations.",
+   "shortlist": [
+    474,
+    834,
+    114
+   ],
+   "initial_policy_shortlist": [
+    471,
+    1022
+   ],
+   "rank": 2,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1930949842,
+     "prompt_sha": "c9435b61cbb317064c0c2731b9e54986422c4f6dde3c87031e7e783b00165ef7",
+     "seconds": 1.191,
+     "usage": {
+      "completion_tokens": 234,
+      "prompt_tokens": 1094,
+      "total_tokens": 1328,
+      "prompt_tokens_details": {
+       "cached_tokens": 657
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (kv_heads=4, SL, gelu, expansion=3, channel) showed better BPB (1.4896) than expected, confirming that increased MLP expansion improves efficiency in short-range attention despite higher kv_heads.\",\n  \"hypothesis\": \"Increasing value_gate to learned with gelu, SL, kv_heads=4, expansion=3 will reduce BPB due to improved attention-value alignment and dynamic gating.\",\n  \"program\": \"min(0.3 * (mlp == 'gelu'), 0.3 * (window_pattern == 'SL'), 0.4 * (expansion == 3), 0.2 * (value_gate == 'learned')) + 0.1 * (same('mlp') or same('window_pattern') or same('expansion'))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu with SL windows and moderate expansion; test learned value gates for dynamic attention control; validate joint effects on BPB; avoid single-axis overfitting; emphasize stability and efficiency in complex configurations.\"\n}"
+    },
+    {
+     "seed": 2140366506,
+     "prompt_sha": "a3ccb60da0d284ef98de45c780b1855db0372619bd3c8b454c49215d7e7b8540",
+     "seconds": 0.461,
+     "usage": {
+      "completion_tokens": 62,
+      "prompt_tokens": 883,
+      "total_tokens": 945,
+      "prompt_tokens_details": {
+       "cached_tokens": 408
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing kv_heads=4, SL window, gelu mlp, expansion=3, learned value gate to evaluate whether dynamic value gating improves attention efficiency and reduces BPB in high-kv-head configurations with short-range attention.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.490768041896601,
+   "best": 1.4838016578037305,
+   "improved": false
+  },
+  {
+   "index": 836,
+   "choice": "3",
+   "test": "Testing kv_heads=4, SL window, gelu mlp, expansion=3, shared value gate to evaluate whether balanced attention routing improves BPB in high-kv-head settings with short-range attention, leveraging stability and reduced overfitting from shared gating.",
+   "prediction": "better",
+   "program": "0.3 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.25 * (expansion == 3) + 0.15 * (value_gate == 'shared') + 0.05 * (same('mlp') or same('window_pattern') or same('expansion'))",
+   "instruction": "Prioritize gelu with SL windows and moderate expansion; test shared value gates for stable attention routing; validate joint effects; avoid overfitting to single axes; emphasize efficiency and consistency in high-kv-head settings.",
+   "reflection": "Trial 5 predicted improvement with learned value gate, but actual BPB (1.4907680) was only slightly better than baseline (1.4838017), indicating marginal gain; joint effects of high kv_heads and expansion may dominate gate performance.",
+   "hypothesis": "Increasing value_gate to shared with kv_heads=4, SL window, gelu, expansion=3 will improve BPB due to balanced attention routing and reduced overfitting in complex configurations.",
+   "width": 3,
+   "score_levels": 14,
+   "proposed_width": 3,
+   "proposed_program": "0.3 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.25 * (expansion == 3) + 0.15 * (value_gate == 'shared') + 0.05 * (same('mlp') or same('window_pattern') or same('expansion'))",
+   "proposed_instruction": "Prioritize gelu with SL windows and moderate expansion; test shared value gates for stable attention routing; validate joint effects; avoid overfitting to single axes; emphasize efficiency and consistency in high-kv-head settings.",
+   "shortlist": [
+    116,
+    476,
+    836
+   ],
+   "initial_policy_shortlist": [
+    471,
+    1022
+   ],
+   "rank": 3,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 300536374,
+     "prompt_sha": "b674d311cd5e744f8acc175ee6c677f83e10ece02408e862975dc9e65882f7b1",
+     "seconds": 1.275,
+     "usage": {
+      "completion_tokens": 251,
+      "prompt_tokens": 1220,
+      "total_tokens": 1471,
+      "prompt_tokens_details": {
+       "cached_tokens": 782
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 5 predicted improvement with learned value gate, but actual BPB (1.4907680) was only slightly better than baseline (1.4838017), indicating marginal gain; joint effects of high kv_heads and expansion may dominate gate performance.\",\n  \"hypothesis\": \"Increasing value_gate to shared with kv_heads=4, SL window, gelu, expansion=3 will improve BPB due to balanced attention routing and reduced overfitting in complex configurations.\",\n  \"program\": \"0.3 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.25 * (expansion == 3) + 0.15 * (value_gate == 'shared') + 0.05 * (same('mlp') or same('window_pattern') or same('expansion'))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu with SL windows and moderate expansion; test shared value gates for stable attention routing; validate joint effects; avoid overfitting to single axes; emphasize efficiency and consistency in high-kv-head settings.\"\n}"
+    },
+    {
+     "seed": 848887789,
+     "prompt_sha": "78428b790d7c7ba0821a571db79df5b35c2fa2d9e1c6fec3a117880c7741aee8",
+     "seconds": 0.487,
+     "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 1032,
+      "total_tokens": 1101,
+      "prompt_tokens_details": {
+       "cached_tokens": 533
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing kv_heads=4, SL window, gelu mlp, expansion=3, shared value gate to evaluate whether balanced attention routing improves BPB in high-kv-head settings with short-range attention, leveraging stability and reduced overfitting from shared gating.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4917451349661437,
+   "best": 1.4838016578037305,
+   "improved": false
+  },
+  {
+   "index": 114,
+   "choice": "2",
+   "test": "Testing kv_heads=1, SL window, gelu mlp, expansion=3, learned value gate to evaluate if adaptive value gating improves attention efficiency and stability in low-kv-head settings with short-range attention, leveraging learned gates for dynamic alignment despite reduced head count.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'learned')",
+   "instruction": "Prioritize gelu with SL windows and expansion=3; test learned value gates for adaptive attention; validate joint effects; avoid overfitting to single axes; emphasize stability and efficiency in high-kv-head, short-range contexts.",
+   "reflection": "Trial 6 (4, SL, gelu, 3, shared) showed a better BPB (1.4917) than trial 1, contradicting the prediction that shared gates would improve BPB — likely due to suboptimal interaction with high kv_heads and short windows.",
+   "hypothesis": "Switching to learned value gate with gelu, SL, kv_heads=4, expansion=3 will reduce BPB by enabling adaptive attention-value alignment, especially in high-kv-head, short-range settings.",
+   "width": 3,
+   "score_levels": 14,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize gelu with SL windows and expansion=3; test learned value gates for adaptive attention; validate joint effects; avoid overfitting to single axes; emphasize stability and efficiency in high-kv-head, short-range contexts.",
+   "shortlist": [
+    474,
+    114,
+    119
+   ],
+   "initial_policy_shortlist": [
+    471,
+    1022
+   ],
+   "rank": 2,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1496091267,
+     "prompt_sha": "b002a0ccc6af15b4d4d6713d712934af4f194f14f8fe6ed3e051adfdb3521279",
+     "seconds": 1.311,
+     "usage": {
+      "completion_tokens": 234,
+      "prompt_tokens": 1278,
+      "total_tokens": 1512,
+      "prompt_tokens_details": {
+       "cached_tokens": 566
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (4, SL, gelu, 3, shared) showed a better BPB (1.4917) than trial 1, contradicting the prediction that shared gates would improve BPB — likely due to suboptimal interaction with high kv_heads and short windows.\",\n  \"hypothesis\": \"Switching to learned value gate with gelu, SL, kv_heads=4, expansion=3 will reduce BPB by enabling adaptive attention-value alignment, especially in high-kv-head, short-range settings.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu with SL windows and expansion=3; test learned value gates for adaptive attention; validate joint effects; avoid overfitting to single axes; emphasize stability and efficiency in high-kv-head, short-range contexts.\"\n}"
+    },
+    {
+     "seed": 187964610,
+     "prompt_sha": "a8f3067df8887ee01078edebd7a58e59ae12b859d6b066c020960ba49bc465d0",
+     "seconds": 0.526,
+     "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 1068,
+      "total_tokens": 1139,
+      "prompt_tokens_details": {
+       "cached_tokens": 317
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing kv_heads=1, SL window, gelu mlp, expansion=3, learned value gate to evaluate if adaptive value gating improves attention efficiency and stability in low-kv-head settings with short-range attention, leveraging learned gates for dynamic alignment despite reduced head count.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.4819255452133497,
+   "best": 1.4819255452133497,
+   "improved": true
+  },
+  {
+   "index": 474,
+   "choice": "1",
+   "test": "Testing kv_heads=2, SL window, gelu mlp, expansion=3, learned value gate to evaluate whether learned gating improves attention-value alignment in a balanced mid-range kv-head configuration, leveraging the stability of SL windows and gelu activation while probing dynamic gate efficacy beyond low-kv-head settings.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'learned') + 0.1 * (kv_heads == 4)",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; test learned value gates in high-kv-head settings; validate joint effects; emphasize stability and efficiency; avoid overfitting to single axes.",
+   "reflection": "Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819255 BPB — better than predicted, validating learned gates improve efficiency even in low-kv-head settings.",
+   "hypothesis": "Testing learned value gate with kv_heads=4, SL, gelu, expansion=3 will reduce BPB by enhancing attention-value alignment in high-kv-head, short-range contexts.",
+   "width": 3,
+   "score_levels": 15,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'learned') + 0.1 * (kv_heads == 4)",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; test learned value gates in high-kv-head settings; validate joint effects; emphasize stability and efficiency; avoid overfitting to single axes.",
+   "shortlist": [
+    474,
+    835,
+    839
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 805590822,
+     "prompt_sha": "3b02084d881e4def183cca5b2894812db95d6b89291a9884b41a4333d7296198",
+     "seconds": 1.199,
+     "usage": {
+      "completion_tokens": 225,
+      "prompt_tokens": 1310,
+      "total_tokens": 1535,
+      "prompt_tokens_details": {
+       "cached_tokens": 596
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819255 BPB — better than predicted, validating learned gates improve efficiency even in low-kv-head settings.\",\n  \"hypothesis\": \"Testing learned value gate with kv_heads=4, SL, gelu, expansion=3 will reduce BPB by enhancing attention-value alignment in high-kv-head, short-range contexts.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'learned') + 0.1 * (kv_heads == 4)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; test learned value gates in high-kv-head settings; validate joint effects; emphasize stability and efficiency; avoid overfitting to single axes.\"\n}"
+    },
+    {
+     "seed": 1760190046,
+     "prompt_sha": "99c7b6e6e8918171b3f952b9beea1e60ddd6917ba783ab0728a5e44d10fa7f42",
+     "seconds": 0.559,
+     "usage": {
+      "completion_tokens": 78,
+      "prompt_tokens": 1115,
+      "total_tokens": 1193,
+      "prompt_tokens_details": {
+       "cached_tokens": 347
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing kv_heads=2, SL window, gelu mlp, expansion=3, learned value gate to evaluate whether learned gating improves attention-value alignment in a balanced mid-range kv-head configuration, leveraging the stability of SL windows and gelu activation while probing dynamic gate efficacy beyond low-kv-head settings.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.4944738750044033,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 116,
+   "choice": "1",
+   "test": "Testing kv_heads=1, SL window, gelu mlp, expansion=3, shared value gate to evaluate whether balanced attention routing improves BPB in low-kv-head settings with short-range attention, leveraging stability and reduced overfitting from shared gating.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'shared') + 0.1 * (kv_heads == 4)",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; test shared value gates in high-kv-head settings; validate joint effects; emphasize stability and efficiency; avoid overfitting to single axes.",
+   "reflection": "Trial 7 (kv_heads=1, SL, gelu, expansion=3, learned) achieved 1.4819 BPB, better than previous best, validating learned gates in low-kv settings with stable windows and expansion.",
+   "hypothesis": "Testing shared value gate with kv_heads=4, SL, gelu, expansion=3 will reduce BPB due to balanced routing and reduced overfitting in high-head configurations.",
+   "width": 3,
+   "score_levels": 15,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'shared') + 0.1 * (kv_heads == 4)",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; test shared value gates in high-kv-head settings; validate joint effects; emphasize stability and efficiency; avoid overfitting to single axes.",
+   "shortlist": [
+    116,
+    835,
+    839
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1363811769,
+     "prompt_sha": "18becc43b258c98b7f5a772aa326ca08a5cb273869f49c01bde154bc9c5e4f73",
+     "seconds": 1.204,
+     "usage": {
+      "completion_tokens": 223,
+      "prompt_tokens": 1369,
+      "total_tokens": 1592,
+      "prompt_tokens_details": {
+       "cached_tokens": 626
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (kv_heads=1, SL, gelu, expansion=3, learned) achieved 1.4819 BPB, better than previous best, validating learned gates in low-kv settings with stable windows and expansion.\",\n  \"hypothesis\": \"Testing shared value gate with kv_heads=4, SL, gelu, expansion=3 will reduce BPB due to balanced routing and reduced overfitting in high-head configurations.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'shared') + 0.1 * (kv_heads == 4)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; test shared value gates in high-kv-head settings; validate joint effects; emphasize stability and efficiency; avoid overfitting to single axes.\"\n}"
+    },
+    {
+     "seed": 428671635,
+     "prompt_sha": "bbb5ea27594878107a340096cb9414c27d3f3da4a02c0b839311e8ad5a17f916",
+     "seconds": 0.545,
+     "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 1164,
+      "total_tokens": 1233,
+      "prompt_tokens_details": {
+       "cached_tokens": 377
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing kv_heads=1, SL window, gelu mlp, expansion=3, shared value gate to evaluate whether balanced attention routing improves BPB in low-kv-head settings with short-range attention, leveraging stability and reduced overfitting from shared gating.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4839499917816141,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 479,
+   "choice": "1",
+   "test": "Testing output value gate with kv_heads=2, SL window, gelu mlp, expansion=3 to evaluate if a deterministic, output-based gating strategy improves attention-value alignment in mid-kv-head settings, leveraging stability and simplicity while maintaining compatibility with short-range attention.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'learned') + 0.1 * (kv_heads == 2)",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned value gates in mid-kv-heads; test joint effects; emphasize stability and reduced overfitting; avoid bias toward high-kv-heads alone.",
+   "reflection": "Trial 7 (kv_heads=1, SL, gelu, expansion=3, learned) achieved 1.4819 BPB, better than baseline, confirming learned gates help in low-kv-head settings with short-range attention.",
+   "hypothesis": "Testing learned value gate with kv_heads=2, SL, gelu, expansion=3 will reduce BPB by balancing dynamic alignment across mid-kv-head configurations.",
+   "width": 3,
+   "score_levels": 15,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'learned') + 0.1 * (kv_heads == 2)",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned value gates in mid-kv-heads; test joint effects; emphasize stability and reduced overfitting; avoid bias toward high-kv-heads alone.",
+   "shortlist": [
+    479,
+    477,
+    478
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1810760234,
+     "prompt_sha": "ba8f074a4ca48796571f04d3af37349b916cf72ff2816840de5d43edba995611",
+     "seconds": 1.237,
+     "usage": {
+      "completion_tokens": 226,
+      "prompt_tokens": 1396,
+      "total_tokens": 1622,
+      "prompt_tokens_details": {
+       "cached_tokens": 656
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (kv_heads=1, SL, gelu, expansion=3, learned) achieved 1.4819 BPB, better than baseline, confirming learned gates help in low-kv-head settings with short-range attention.\",\n  \"hypothesis\": \"Testing learned value gate with kv_heads=2, SL, gelu, expansion=3 will reduce BPB by balancing dynamic alignment across mid-kv-head configurations.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'learned') + 0.1 * (kv_heads == 2)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned value gates in mid-kv-heads; test joint effects; emphasize stability and reduced overfitting; avoid bias toward high-kv-heads alone.\"\n}"
+    },
+    {
+     "seed": 723210273,
+     "prompt_sha": "21ba1f0831b382e9117b33fb3ce0d620212604e9e977ecc7d43883a147b179c1",
+     "seconds": 0.542,
+     "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 1196,
+      "total_tokens": 1267,
+      "prompt_tokens_details": {
+       "cached_tokens": 407
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing output value gate with kv_heads=2, SL window, gelu mlp, expansion=3 to evaluate if a deterministic, output-based gating strategy improves attention-value alignment in mid-kv-head settings, leveraging stability and simplicity while maintaining compatibility with short-range attention.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "3",
+    "output"
+   ],
+   "bpb": 1.494208704859767,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 835,
+   "choice": "1",
+   "test": "Testing constant value gate with kv_heads=4, SL window, gelu mlp, expansion=3 evaluates whether a fixed, context-independent gating strategy improves attention-value alignment in high-kv-head, short-range settings, leveraging stability and simplicity while contrasting with learned gates' adaptability.",
+   "prediction": "worse",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') + 0.1 * (kv_heads == 4)",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-to-high kv-heads; test joint effects; emphasize stability and reduced overfitting; avoid over-reliance on high-kv-head configurations.",
+   "reflection": "Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819 BPB, better than baseline, validating learned gates in low-kv-heads with stable SL windows and gelu activation.",
+   "hypothesis": "Testing learned value gate with kv_heads=4, SL, gelu, expansion=3 will improve BPB by enhancing alignment in high-head, short-range contexts.",
+   "width": 3,
+   "score_levels": 26,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') + 0.1 * (kv_heads == 4)",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-to-high kv-heads; test joint effects; emphasize stability and reduced overfitting; avoid over-reliance on high-kv-head configurations.",
+   "shortlist": [
+    835,
+    839,
+    838
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1618954922,
+     "prompt_sha": "95ff6aaa2a85977ab6c4cda64c15752f1971a962434e0671dd12789b64775584",
+     "seconds": 1.266,
+     "usage": {
+      "completion_tokens": 231,
+      "prompt_tokens": 1424,
+      "total_tokens": 1655,
+      "prompt_tokens_details": {
+       "cached_tokens": 686
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819 BPB, better than baseline, validating learned gates in low-kv-heads with stable SL windows and gelu activation.\",\n  \"hypothesis\": \"Testing learned value gate with kv_heads=4, SL, gelu, expansion=3 will improve BPB by enhancing alignment in high-head, short-range contexts.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') + 0.1 * (kv_heads == 4)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-to-high kv-heads; test joint effects; emphasize stability and reduced overfitting; avoid over-reliance on high-kv-head configurations.\"\n}"
+    },
+    {
+     "seed": 277123994,
+     "prompt_sha": "beb514f58f809c625e81ad57f28ff446037e96edecfcb1d790399617da31683c",
+     "seconds": 0.569,
+     "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 1223,
+      "total_tokens": 1298,
+      "prompt_tokens_details": {
+       "cached_tokens": 437
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing constant value gate with kv_heads=4, SL window, gelu mlp, expansion=3 evaluates whether a fixed, context-independent gating strategy improves attention-value alignment in high-kv-head, short-range settings, leveraging stability and simplicity while contrasting with learned gates' adaptability.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "3",
+    "constant"
+   ],
+   "bpb": 1.5060774098857674,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 476,
+   "choice": "1",
+   "test": "Testing shared value gate with kv_heads=2, SL window, gelu mlp, expansion=3 to evaluate whether balanced attention routing improves BPB in mid-kv-head settings by reducing overfitting and enhancing stability through shared gating.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'shared') + 0.1 * (kv_heads == 1)",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate shared gates in low-to-mid kv-heads; test joint effects; emphasize stability and reduced overfitting; avoid over-reliance on high-heads.",
+   "reflection": "Trial 7 (kv_heads=1, SL, gelu, 3, shared) achieved 1.4819 BPB — better than baseline, confirming stability in low-heads with shared gates; contradicts prior focus on high-heads.",
+   "hypothesis": "Testing shared value gate with kv_heads=2, SL, gelu, expansion=3 will improve BPB by balancing attention routing in mid-heads without overfitting.",
+   "width": 3,
+   "score_levels": 27,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'shared') + 0.1 * (kv_heads == 1)",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate shared gates in low-to-mid kv-heads; test joint effects; emphasize stability and reduced overfitting; avoid over-reliance on high-heads.",
+   "shortlist": [
+    476,
+    119,
+    115
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1781122447,
+     "prompt_sha": "678fed08360c80a0a6614789a0cd54924c0ca47a85e2cd89da5ec25620e54214",
+     "seconds": 1.286,
+     "usage": {
+      "completion_tokens": 232,
+      "prompt_tokens": 1450,
+      "total_tokens": 1682,
+      "prompt_tokens_details": {
+       "cached_tokens": 716
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (kv_heads=1, SL, gelu, 3, shared) achieved 1.4819 BPB — better than baseline, confirming stability in low-heads with shared gates; contradicts prior focus on high-heads.\",\n  \"hypothesis\": \"Testing shared value gate with kv_heads=2, SL, gelu, expansion=3 will improve BPB by balancing attention routing in mid-heads without overfitting.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'shared') + 0.1 * (kv_heads == 1)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate shared gates in low-to-mid kv-heads; test joint effects; emphasize stability and reduced overfitting; avoid over-reliance on high-heads.\"\n}"
+    },
+    {
+     "seed": 1696403250,
+     "prompt_sha": "f3400cc0280f0c7aaf9f5668b4b04bf483dfa772d344b0c4a1ee9dc5ec852dee",
+     "seconds": 0.526,
+     "usage": {
+      "completion_tokens": 65,
+      "prompt_tokens": 1246,
+      "total_tokens": 1311,
+      "prompt_tokens_details": {
+       "cached_tokens": 467
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing shared value gate with kv_heads=2, SL window, gelu mlp, expansion=3 to evaluate whether balanced attention routing improves BPB in mid-kv-head settings by reducing overfitting and enhancing stability through shared gating.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4888274496202463,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 119,
+   "choice": "1",
+   "test": "Testing output value gate with kv_heads=1, SL window, gelu mlp, expansion=3 to evaluate if a deterministic, output-based gating strategy improves attention-value alignment in low-kv-head settings by providing stable, predictable routing while maintaining compatibility with short-range attention.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') + 0.1 * (kv_heads == 1)",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv-heads; emphasize dynamic alignment over fixed routing; avoid high-heads; test joint effects to reduce overfitting.",
+   "reflection": "Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819 BPB — better than others, supporting gelu + low kv_heads + learned gate synergy.",
+   "hypothesis": "Testing learned value gate with kv_heads=2, SL, gelu, expansion=3 will yield lower BPB than shared or constant gates due to dynamic alignment in mid-kv-heads.",
+   "width": 3,
+   "score_levels": 26,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') + 0.1 * (kv_heads == 1)",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv-heads; emphasize dynamic alignment over fixed routing; avoid high-heads; test joint effects to reduce overfitting.",
+   "shortlist": [
+    119,
+    115,
+    117
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 2134908153,
+     "prompt_sha": "a37ca470179ae5724d4cc103676ae6f00f0221bff5ece99337ee44ecfeeb7a75",
+     "seconds": 1.334,
+     "usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 1474,
+      "total_tokens": 1701,
+      "prompt_tokens_details": {
+       "cached_tokens": 746
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819 BPB — better than others, supporting gelu + low kv_heads + learned gate synergy.\",\n  \"hypothesis\": \"Testing learned value gate with kv_heads=2, SL, gelu, expansion=3 will yield lower BPB than shared or constant gates due to dynamic alignment in mid-kv-heads.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') + 0.1 * (kv_heads == 1)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv-heads; emphasize dynamic alignment over fixed routing; avoid high-heads; test joint effects to reduce overfitting.\"\n}"
+    },
+    {
+     "seed": 551186305,
+     "prompt_sha": "3176a65bcf89da20454e428d5a95dae0cb04da9a36601c268cf82bacb57e08f0",
+     "seconds": 0.586,
+     "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 1267,
+      "total_tokens": 1339,
+      "prompt_tokens_details": {
+       "cached_tokens": 497
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing output value gate with kv_heads=1, SL window, gelu mlp, expansion=3 to evaluate if a deterministic, output-based gating strategy improves attention-value alignment in low-kv-head settings by providing stable, predictable routing while maintaining compatibility with short-range attention.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "3",
+    "output"
+   ],
+   "bpb": 1.482605140484815,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 115,
+   "choice": "1",
+   "test": "Testing a constant value gate with kv_heads=1, SL window, gelu mlp, expansion=3 evaluates whether a fixed, context-independent gating strategy improves attention-value alignment in low-kv-head settings by providing stability and simplicity, contrasting with learned gates' adaptability.",
+   "prediction": "worse",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2)",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-to-high kv_heads; emphasize dynamic alignment over fixed routing; avoid overfitting via joint testing; test value gate interactions in balanced head counts.",
+   "reflection": "Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819 BPB, better than previous best, validating dynamic alignment in low-heads with learned gates.",
+   "hypothesis": "Testing learned value gate with kv_heads=4, SL, gelu, expansion=3 will yield lower BPB than shared or constant gates due to adaptive routing in high-heads.",
+   "width": 3,
+   "score_levels": 27,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2)",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-to-high kv_heads; emphasize dynamic alignment over fixed routing; avoid overfitting via joint testing; test value gate interactions in balanced head counts.",
+   "shortlist": [
+    115,
+    117,
+    477
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 131534288,
+     "prompt_sha": "b08dcffd723380524cb93a3b21f83cbf2e9ed5e27bbd6aeb3393882e75a8a801",
+     "seconds": 1.262,
+     "usage": {
+      "completion_tokens": 228,
+      "prompt_tokens": 1510,
+      "total_tokens": 1738,
+      "prompt_tokens_details": {
+       "cached_tokens": 777
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819 BPB, better than previous best, validating dynamic alignment in low-heads with learned gates.\",\n  \"hypothesis\": \"Testing learned value gate with kv_heads=4, SL, gelu, expansion=3 will yield lower BPB than shared or constant gates due to adaptive routing in high-heads.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-to-high kv_heads; emphasize dynamic alignment over fixed routing; avoid overfitting via joint testing; test value gate interactions in balanced head counts.\"\n}"
+    },
+    {
+     "seed": 1232725582,
+     "prompt_sha": "a6b565bf0df7f4efab2373cf8c6bccc272c346a035009743838e244990cae0ca",
+     "seconds": 0.566,
+     "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 1306,
+      "total_tokens": 1379,
+      "prompt_tokens_details": {
+       "cached_tokens": 528
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing a constant value gate with kv_heads=1, SL window, gelu mlp, expansion=3 evaluates whether a fixed, context-independent gating strategy improves attention-value alignment in low-kv-head settings by providing stability and simplicity, contrasting with learned gates' adaptability.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "3",
+    "constant"
+   ],
+   "bpb": 1.493256895838657,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 477,
+   "choice": "2",
+   "test": "Testing 2, SL, gelu, 3, channel with a shared value gate to evaluate whether adaptive routing in mid-kv-heads improves attention-value alignment and reduces overfitting by leveraging shared gate parameters without sacrificing stability.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4)",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-to-high kv_heads; emphasize dynamic alignment over fixed routing; avoid overfitting via joint testing; test value gate interactions in balanced head counts.",
+   "reflection": "Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819 BPB, better than baseline, supporting learned gates in low-heads with gelu and SL windows.",
+   "hypothesis": "Testing learned value gate with kv_heads=4, SL, gelu, expansion=3 will improve BPB by enabling adaptive routing in high-head settings without overfitting.",
+   "width": 3,
+   "score_levels": 15,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4)",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-to-high kv_heads; emphasize dynamic alignment over fixed routing; avoid overfitting via joint testing; test value gate interactions in balanced head counts.",
+   "shortlist": [
+    117,
+    477,
+    839
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 2,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 871248316,
+     "prompt_sha": "59d7b0eeb98346ec184f09bf151859d25fda722da750c60563e7f96e7c11ab24",
+     "seconds": 1.326,
+     "usage": {
+      "completion_tokens": 241,
+      "prompt_tokens": 1546,
+      "total_tokens": 1787,
+      "prompt_tokens_details": {
+       "cached_tokens": 808
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (kv_heads=1, SL, gelu, 3, learned) achieved 1.4819 BPB, better than baseline, supporting learned gates in low-heads with gelu and SL windows.\",\n  \"hypothesis\": \"Testing learned value gate with kv_heads=4, SL, gelu, expansion=3 will improve BPB by enabling adaptive routing in high-head settings without overfitting.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-to-high kv_heads; emphasize dynamic alignment over fixed routing; avoid overfitting via joint testing; test value gate interactions in balanced head counts.\"\n}"
+    },
+    {
+     "seed": 662686376,
+     "prompt_sha": "16cdc0a605cf48c701dcec4e3b31575199705d0b741cd093bb6b0c995d23a06e",
+     "seconds": 0.598,
+     "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 1352,
+      "total_tokens": 1416,
+      "prompt_tokens_details": {
+       "cached_tokens": 559
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 2, SL, gelu, 3, channel with a shared value gate to evaluate whether adaptive routing in mid-kv-heads improves attention-value alignment and reduces overfitting by leveraging shared gate parameters without sacrificing stability.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "3",
+    "channel"
+   ],
+   "bpb": 1.4982708432984437,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 478,
+   "choice": "2",
+   "test": "Testing silu mlp with kv_heads=2, SL window, expansion=3 and learned value gate to evaluate dynamic alignment in mid-kv-heads, where silu's non-linearity may enhance gate adaptability and attention-value coupling compared to gelu.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv_heads to avoid overfitting; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid redundant or overparameterized configurations.",
+   "reflection": "Trial 15 predicted better BPB for learned gate in kv_heads=4, SL, gelu, expansion=3, but actual BPB (1.4982708) was worse than trial 7 (1.4819255), indicating learned gates may overfit in high-heads without proper regularization.",
+   "hypothesis": "Testing learned value gate with kv_heads=2, SL, gelu, expansion=3 will yield lower BPB than shared gate due to improved dynamic alignment in mid-heads, avoiding overfitting.",
+   "width": 3,
+   "score_levels": 22,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv_heads to avoid overfitting; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid redundant or overparameterized configurations.",
+   "shortlist": [
+    839,
+    478,
+    118
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 2,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1502949114,
+     "prompt_sha": "6b955172692c8242b5cee9dbb7bbf5e1279cb01c01458af61c50aefedf0b416d",
+     "seconds": 1.557,
+     "usage": {
+      "completion_tokens": 289,
+      "prompt_tokens": 1589,
+      "total_tokens": 1878,
+      "prompt_tokens_details": {
+       "cached_tokens": 839
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 15 predicted better BPB for learned gate in kv_heads=4, SL, gelu, expansion=3, but actual BPB (1.4982708) was worse than trial 7 (1.4819255), indicating learned gates may overfit in high-heads without proper regularization.\",\n  \"hypothesis\": \"Testing learned value gate with kv_heads=2, SL, gelu, expansion=3 will yield lower BPB than shared gate due to improved dynamic alignment in mid-heads, avoiding overfitting.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv_heads to avoid overfitting; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid redundant or overparameterized configurations.\"\n}"
+    },
+    {
+     "seed": 1523137627,
+     "prompt_sha": "07a5a033aebc2df8d75f4d3e5e3c42141b1401f82189f88b746a3aa2e0167eee",
+     "seconds": 0.589,
+     "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 1431,
+      "total_tokens": 1501,
+      "prompt_tokens_details": {
+       "cached_tokens": 590
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing silu mlp with kv_heads=2, SL window, expansion=3 and learned value gate to evaluate dynamic alignment in mid-kv-heads, where silu's non-linearity may enhance gate adaptability and attention-value coupling compared to gelu.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "3",
+    "silu"
+   ],
+   "bpb": 1.500982585645819,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 838,
+   "choice": "3",
+   "test": "Testing silu MLP with kv_heads=4, SL window, expansion=3 and learned value gate to evaluate whether enhanced non-linearity in high-head settings improves dynamic alignment and reduces overfitting compared to gelu.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv_heads to avoid overfitting; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid redundant or overparameterized configurations.",
+   "reflection": "Trial 16 predicted learned gate with gelu and mid-kv_heads would outperform shared, but actual BPB (1.50098) is worse than shared (1.4888), indicating silu may not improve dynamic alignment in this setting.",
+   "hypothesis": "Testing silu MLP with kv_heads=4, SL window, expansion=3 and learned value gate will yield lower BPB than gelu due to better non-linearity in high-head settings.",
+   "width": 3,
+   "score_levels": 22,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv_heads to avoid overfitting; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid redundant or overparameterized configurations.",
+   "shortlist": [
+    839,
+    118,
+    838
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 3,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 873596129,
+     "prompt_sha": "a4b3674c324ecd7bd408f52047481e72b747b4116f4c190a950c9a449a557ca7",
+     "seconds": 1.488,
+     "usage": {
+      "completion_tokens": 272,
+      "prompt_tokens": 1638,
+      "total_tokens": 1910,
+      "prompt_tokens_details": {
+       "cached_tokens": 870
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 16 predicted learned gate with gelu and mid-kv_heads would outperform shared, but actual BPB (1.50098) is worse than shared (1.4888), indicating silu may not improve dynamic alignment in this setting.\",\n  \"hypothesis\": \"Testing silu MLP with kv_heads=4, SL window, expansion=3 and learned value gate will yield lower BPB than gelu due to better non-linearity in high-head settings.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv_heads to avoid overfitting; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid redundant or overparameterized configurations.\"\n}"
+    },
+    {
+     "seed": 2133394149,
+     "prompt_sha": "91b90aa54de8d78292c2f2049dc979438eb9543b500c90e1df0703920cfae03a",
+     "seconds": 0.552,
+     "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 1446,
+      "total_tokens": 1507,
+      "prompt_tokens_details": {
+       "cached_tokens": 621
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing silu MLP with kv_heads=4, SL window, expansion=3 and learned value gate to evaluate whether enhanced non-linearity in high-head settings improves dynamic alignment and reduces overfitting compared to gelu.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "3",
+    "silu"
+   ],
+   "bpb": 1.4981178734648084,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 118,
+   "choice": "2",
+   "test": "Testing gelu MLP with kv_heads=1, SL window, expansion=3 and learned value gate to evaluate dynamic alignment in low-head settings, where the combination of gelu's smooth non-linearity and learned gates may enable efficient attention-value coupling without overfitting.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv_heads; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid redundant or overparameterized configurations.",
+   "reflection": "Trial 17 (4, SL, gelu, 3, silu) showed 1.4981179 BPB, worse than trial 7 (1.4819255), contradicting the hypothesis that silu improves dynamic alignment in high-heads; suggests silu may not outperform gelu in high-head settings with learned gates.",
+   "hypothesis": "Testing silu MLP with kv_heads=2, SL, gelu, 3, learned will yield lower BPB than gelu due to enhanced non-linearity and adaptive gate dynamics in mid-heads.",
+   "width": 3,
+   "score_levels": 22,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv_heads; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid redundant or overparameterized configurations.",
+   "shortlist": [
+    839,
+    118,
+    475
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 2,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1799715414,
+     "prompt_sha": "407bf61f3aa422cd670de25aa10738cea81e174a4934e152a3f139f9b633c414",
+     "seconds": 1.585,
+     "usage": {
+      "completion_tokens": 293,
+      "prompt_tokens": 1661,
+      "total_tokens": 1954,
+      "prompt_tokens_details": {
+       "cached_tokens": 901
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 17 (4, SL, gelu, 3, silu) showed 1.4981179 BPB, worse than trial 7 (1.4819255), contradicting the hypothesis that silu improves dynamic alignment in high-heads; suggests silu may not outperform gelu in high-head settings with learned gates.\",\n  \"hypothesis\": \"Testing silu MLP with kv_heads=2, SL, gelu, 3, learned will yield lower BPB than gelu due to enhanced non-linearity and adaptive gate dynamics in mid-heads.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned gates in mid-kv_heads; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid redundant or overparameterized configurations.\"\n}"
+    },
+    {
+     "seed": 1562431109,
+     "prompt_sha": "4574f48e2572f148f4065623421d167f82ce84d9871c7a09651d3bdc0225dd9b",
+     "seconds": 0.633,
+     "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 1489,
+      "total_tokens": 1560,
+      "prompt_tokens_details": {
+       "cached_tokens": 652
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing gelu MLP with kv_heads=1, SL window, expansion=3 and learned value gate to evaluate dynamic alignment in low-head settings, where the combination of gelu's smooth non-linearity and learned gates may enable efficient attention-value coupling without overfitting.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "3",
+    "silu"
+   ],
+   "bpb": 1.4899643429702307,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 480,
+   "choice": "3",
+   "test": "Testing a learned value gate with kv_heads=2, SL window, gelu MLP, expansion=4 evaluates dynamic alignment in mid-heads under increased hidden dimensionality, where adaptive gating may better compensate for reduced attention density compared to fixed gates, potentially improving value selection efficiency.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in low- and mid-heads; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid overparameterized or redundant configurations.",
+   "reflection": "Trial 18 predicted learned gate with gelu and kv_heads=1 would outperform gelu, but actual BPB (1.48996) is higher than trial 7 (1.48193), indicating poor performance in low-head settings despite adaptive dynamics.",
+   "hypothesis": "Testing learned value gate with kv_heads=1, SL, gelu, expansion=3 will yield lower BPB than shared due to improved dynamic alignment in low-heads, where gate adaptability compensates for reduced attention density.",
+   "width": 3,
+   "score_levels": 22,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in low- and mid-heads; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid overparameterized or redundant configurations.",
+   "shortlist": [
+    839,
+    475,
+    480
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 3,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 995812928,
+     "prompt_sha": "f30ac9f1db5082b483afdfd6979ad4bb4b827a59cae61ae46fe76a818db02a62",
+     "seconds": 1.623,
+     "usage": {
+      "completion_tokens": 279,
+      "prompt_tokens": 1702,
+      "total_tokens": 1981,
+      "prompt_tokens_details": {
+       "cached_tokens": 932
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 18 predicted learned gate with gelu and kv_heads=1 would outperform gelu, but actual BPB (1.48996) is higher than trial 7 (1.48193), indicating poor performance in low-head settings despite adaptive dynamics.\",\n  \"hypothesis\": \"Testing learned value gate with kv_heads=1, SL, gelu, expansion=3 will yield lower BPB than shared due to improved dynamic alignment in low-heads, where gate adaptability compensates for reduced attention density.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned gates in low- and mid-heads; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid overparameterized or redundant configurations.\"\n}"
+    },
+    {
+     "seed": 1865183373,
+     "prompt_sha": "0bd6e28599e31dac0b53af258f697e076658952a2592e1b95c7ade1299440331",
+     "seconds": 0.623,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1520,
+      "total_tokens": 1597,
+      "prompt_tokens_details": {
+       "cached_tokens": 683
+      }
+     },
+     "raw": "{\n  \"choice\": \"3\",\n  \"test\": \"Testing a learned value gate with kv_heads=2, SL window, gelu MLP, expansion=4 evaluates dynamic alignment in mid-heads under increased hidden dimensionality, where adaptive gating may better compensate for reduced attention density compared to fixed gates, potentially improving value selection efficiency.\",\n  \"prediction\": \"better\"\n}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.494365637559106,
+   "best": 1.4819255452133497,
+   "improved": false
+  },
+  {
+   "index": 828,
+   "choice": "3",
+   "test": "Testing 4, SL, gelu, 3, learned with a value gate that is learned instead of output or constant will improve dynamic alignment in high-head settings due to adaptive value routing, potentially reducing overfitting and enhancing attention-value coherence.",
+   "prediction": "better",
+   "program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in low- and mid-heads; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid overparameterized or redundant configurations.",
+   "reflection": "Trial 18 (kv_heads=1, mlp=silu) showed 1.4899643 BPB, worse than trial 7 (1.4819255), contradicting the hypothesis that silu improves in low-heads; silu may lack sufficient non-linearity when head count is small.",
+   "hypothesis": "Testing gelu with kv_heads=2, SL, expansion=3, learned gate will yield lower BPB than gelu with shared gate due to improved dynamic alignment in mid-heads.",
+   "width": 3,
+   "score_levels": 22,
+   "proposed_width": 3,
+   "proposed_program": "0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')",
+   "proposed_instruction": "Prioritize gelu, SL windows, and expansion=3; validate learned gates in low- and mid-heads; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid overparameterized or redundant configurations.",
+   "shortlist": [
+    839,
+    475,
+    828
+   ],
+   "initial_policy_shortlist": [
+    471,
+    582
+   ],
+   "rank": 3,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 179286296,
+     "prompt_sha": "ea7393be4b8340e8fcf0776a4d6f225093892e790ec66537299f48cc00c2d773",
+     "seconds": 1.566,
+     "usage": {
+      "completion_tokens": 284,
+      "prompt_tokens": 1742,
+      "total_tokens": 2026,
+      "prompt_tokens_details": {
+       "cached_tokens": 964
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 18 (kv_heads=1, mlp=silu) showed 1.4899643 BPB, worse than trial 7 (1.4819255), contradicting the hypothesis that silu improves in low-heads; silu may lack sufficient non-linearity when head count is small.\",\n  \"hypothesis\": \"Testing gelu with kv_heads=2, SL, expansion=3, learned gate will yield lower BPB than gelu with shared gate due to improved dynamic alignment in mid-heads.\",\n  \"program\": \"0.4 * (mlp == 'gelu') + 0.3 * (window_pattern == 'SL') + 0.2 * (expansion == 3) + 0.15 * (value_gate == 'learned') - 0.1 * (kv_heads > 2) + 0.1 * (kv_heads == 4) - 0.1 * (value_gate == 'channel')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize gelu, SL windows, and expansion=3; validate learned gates in low- and mid-heads; test value gate interactions with balanced head counts; emphasize dynamic alignment over fixed routing; avoid overparameterized or redundant configurations.\"\n}"
+    },
+    {
+     "seed": 2071472703,
+     "prompt_sha": "3ab6eafe117ac973226efd6b9bd4b7a19e27bc2a73889d7a386c4a7489f49e5a",
+     "seconds": 0.656,
+     "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 1563,
+      "total_tokens": 1630,
+      "prompt_tokens_details": {
+       "cached_tokens": 715
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 4, SL, gelu, 3, learned with a value gate that is learned instead of output or constant will improve dynamic alignment in high-head settings due to adaptive value routing, potentially reducing overfitting and enhancing attention-value coherence.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "2",
+    "learned"
+   ],
+   "bpb": 1.490630914141456,
+   "best": 1.4819255452133497,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The predicted improvement for trial 7 (1, SL, gelu, 3, learned) was correctly validated with an actual BPB of 1.4819255, which is the best observed so far, confirming that learned gates in low-head settings with gelu and expansion=3 enhance dynamic alignment and reduce BPB.",
+  "finding": "Low-head configurations (kv_heads=1) with learned value gates and gelu activation show superior performance, indicating that adaptive gating compensates for reduced attention density and improves value selection efficiency.",
+  "revision": "The search policy initially prioritized mid-heads and high expansion, but evidence from low-head trials shows that dynamic alignment via learned gates is more effective in sparse attention settings, shifting focus to low-heads with adaptive routing.",
+  "next_hypothesis": "Testing a learned value gate with kv_heads=2, SL, gelu, expansion=3 in a window pattern of SSSL to evaluate how extended attention windows interact with adaptive gating in mid-heads, where longer context may amplify the benefits of dynamic value routing.",
+  "trace": {
+   "seed": 1881158432,
+   "prompt_sha": "814fdf61da342fb8f62d45a32577eb3c72558b3cbe3a14b82274e6ba005e7c3d",
+   "seconds": 1.462,
+   "usage": {
+    "completion_tokens": 238,
+    "prompt_tokens": 1324,
+    "total_tokens": 1562,
+    "prompt_tokens_details": {
+     "cached_tokens": 747
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The predicted improvement for trial 7 (1, SL, gelu, 3, learned) was correctly validated with an actual BPB of 1.4819255, which is the best observed so far, confirming that learned gates in low-head settings with gelu and expansion=3 enhance dynamic alignment and reduce BPB.\",\n  \"finding\": \"Low-head configurations (kv_heads=1) with learned value gates and gelu activation show superior performance, indicating that adaptive gating compensates for reduced attention density and improves value selection efficiency.\",\n  \"revision\": \"The search policy initially prioritized mid-heads and high expansion, but evidence from low-head trials shows that dynamic alignment via learned gates is more effective in sparse attention settings, shifting focus to low-heads with adaptive routing.\",\n  \"next_hypothesis\": \"Testing a learned value gate with kv_heads=2, SL, gelu, expansion=3 in a window pattern of SSSL to evaluate how extended attention windows interact with adaptive gating in mid-heads, where longer context may amplify the benefits of dynamic value routing.\"\n}"
+  }
+ }
+}

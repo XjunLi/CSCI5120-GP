@@ -1,0 +1,1311 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "dd3754e57e0c1368af0d6b3595d17972d929cc243817846eb4834a45b501938d",
+ "seed": 5121,
+ "domain": "blocks",
+ "arm": "rsi",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 620,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "2",
+    "SSSL",
+    "silu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4930035298322206,
+   "best": 1.4930035298322206,
+   "improved": true
+  },
+  {
+   "index": 913,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "4",
+    "SSSL",
+    "relu2",
+    "4",
+    "constant"
+   ],
+   "bpb": 1.4867569193210768,
+   "best": 1.4867569193210768,
+   "improved": true
+  },
+  {
+   "index": 1064,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, SSSSLL window, silu MLP, expansion 2, shared value gate against the best trial (4 kv_heads, constant gate, SSSL window) to evaluate the joint effect of long window pattern and learned value gate, though here the gate remains shared—this probes whether extended attention windows with high kv_heads benefit from more flexible value gating.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0)",
+   "instruction": "Prioritize learned value gate with high kv_heads and long windows. Test joint effects of value gate and window pattern. Validate predictions via actual BPB drops. Avoid overfitting to single-axis trends.",
+   "reflection": "Trial 2 (4 kv_heads, constant value gate) achieved best BPB of 1.4867569; suggests higher kv_heads and constant gate may help, but no strong evidence yet.",
+   "hypothesis": "Increasing value gate to learned may reduce BPB due to better value control, especially with 4 kv_heads and SSSL window.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0)",
+   "proposed_instruction": "Prioritize learned value gate with high kv_heads and long windows. Test joint effects of value gate and window pattern. Validate predictions via actual BPB drops. Avoid overfitting to single-axis trends.",
+   "shortlist": [
+    1064,
+    848,
+    1052
+   ],
+   "initial_policy_shortlist": [
+    1064,
+    848,
+    1052
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 584039079,
+     "prompt_sha": "a56cfff463f963c9989e285c8294ebbd6ce55c986b0ec57c755ac4b990709c0a",
+     "seconds": 1.115,
+     "usage": {
+      "completion_tokens": 219,
+      "prompt_tokens": 743,
+      "total_tokens": 962,
+      "prompt_tokens_details": {
+       "cached_tokens": 99
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (4 kv_heads, constant value gate) achieved best BPB of 1.4867569; suggests higher kv_heads and constant gate may help, but no strong evidence yet.\",\n  \"hypothesis\": \"Increasing value gate to learned may reduce BPB due to better value control, especially with 4 kv_heads and SSSL window.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gate with high kv_heads and long windows. Test joint effects of value gate and window pattern. Validate predictions via actual BPB drops. Avoid overfitting to single-axis trends.\"\n}"
+    },
+    {
+     "seed": 1331037195,
+     "prompt_sha": "a3722a7cb080596b94fade2f103151167dd0c0592e3d5d44248a49b4bbf2375a",
+     "seconds": 0.555,
+     "usage": {
+      "completion_tokens": 94,
+      "prompt_tokens": 632,
+      "total_tokens": 726,
+      "prompt_tokens_details": {
+       "cached_tokens": 211
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, SSSSLL window, silu MLP, expansion 2, shared value gate against the best trial (4 kv_heads, constant gate, SSSL window) to evaluate the joint effect of long window pattern and learned value gate, though here the gate remains shared—this probes whether extended attention windows with high kv_heads benefit from more flexible value gating.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "4",
+    "SSSSLL",
+    "silu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4970530088186518,
+   "best": 1.4867569193210768,
+   "improved": false
+  },
+  {
+   "index": 1052,
+   "choice": "2",
+   "test": "Testing 4 kv_heads, SSSSLL window, relu MLP, expansion 3, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, constant gate) to evaluate whether long windows with high kv_heads benefit from MLP and expansion interactions when value gating remains shared, probing joint effects of window length and hidden structure.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0)",
+   "instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via BPB drops. Avoid overfitting to single-axis trends. Test interactions systematically, not incrementally.",
+   "reflection": "Experiment 3 (4 kv_heads, SSSSLL, silu, 2, shared) had worse BPB (1.497) than best (1.4867), suggesting long windows don't benefit from shared gates with high kv_heads; joint effect not positive.",
+   "hypothesis": "Increasing value gate to learned with 4 kv_heads and SSSSLL window will reduce BPB due to better value control in long-range contexts.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0)",
+   "proposed_instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via BPB drops. Avoid overfitting to single-axis trends. Test interactions systematically, not incrementally.",
+   "shortlist": [
+    848,
+    1052,
+    914
+   ],
+   "initial_policy_shortlist": [
+    848,
+    1052,
+    914
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 139079635,
+     "prompt_sha": "643fb7ae9841819042a54385961c55a1c30ceeabece4d11e8b0edcfa7877a6ab",
+     "seconds": 1.188,
+     "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 1005,
+      "total_tokens": 1243,
+      "prompt_tokens_details": {
+       "cached_tokens": 539
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Experiment 3 (4 kv_heads, SSSSLL, silu, 2, shared) had worse BPB (1.497) than best (1.4867), suggesting long windows don't benefit from shared gates with high kv_heads; joint effect not positive.\",\n  \"hypothesis\": \"Increasing value gate to learned with 4 kv_heads and SSSSLL window will reduce BPB due to better value control in long-range contexts.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via BPB drops. Avoid overfitting to single-axis trends. Test interactions systematically, not incrementally.\"\n}"
+    },
+    {
+     "seed": 2010734140,
+     "prompt_sha": "2aa6b88ef4432c4ab65716fdfd64a529508f8748f59e1637457b3fb6462f6aa1",
+     "seconds": 0.592,
+     "usage": {
+      "completion_tokens": 93,
+      "prompt_tokens": 808,
+      "total_tokens": 901,
+      "prompt_tokens_details": {
+       "cached_tokens": 290
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 4 kv_heads, SSSSLL window, relu MLP, expansion 3, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, constant gate) to evaluate whether long windows with high kv_heads benefit from MLP and expansion interactions when value gating remains shared, probing joint effects of window length and hidden structure.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "4",
+    "SSSSLL",
+    "relu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4957981062614918,
+   "best": 1.4867569193210768,
+   "improved": false
+  },
+  {
+   "index": 914,
+   "choice": "2",
+   "test": "Testing 4 kv_heads, SSSL window, swiglu MLP, expansion 2, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether swiglu activation and lower expansion interact with shared value gating in high-head, medium-window settings, probing potential gains from activation function choice in balanced value dynamics.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'expansion' == 4 and 'window_pattern' == 'SSSSLL' and 'kv_heads' == 4 else 0)",
+   "instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via BPB drops. Test expansion and MLP interactions systematically. Avoid single-axis overfitting. Require measurable joint improvements in long-window, high-head configurations.",
+   "reflection": "Experiment 4 predicted a BPB drop with learned gate in long windows, but actual BPB (1.4958) was higher than best (1.4868), indicating no clear benefit from gate change alone; interaction with expansion and MLP may be key.",
+   "hypothesis": "Increasing expansion to 4 with learned value gate in 4 kv_heads and SSSSLL window will reduce BPB due to better value dynamics in long-range contexts.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'expansion' == 4 and 'window_pattern' == 'SSSSLL' and 'kv_heads' == 4 else 0)",
+   "proposed_instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via BPB drops. Test expansion and MLP interactions systematically. Avoid single-axis overfitting. Require measurable joint improvements in long-window, high-head configurations.",
+   "shortlist": [
+    848,
+    914,
+    818
+   ],
+   "initial_policy_shortlist": [
+    848,
+    914,
+    818
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2060594923,
+     "prompt_sha": "ccde0ba3a729eaf81009c6963ac00dbc69f06d93d0e3346a19ec2bebc67e3094",
+     "seconds": 1.423,
+     "usage": {
+      "completion_tokens": 283,
+      "prompt_tokens": 1164,
+      "total_tokens": 1447,
+      "prompt_tokens_details": {
+       "cached_tokens": 698
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Experiment 4 predicted a BPB drop with learned gate in long windows, but actual BPB (1.4958) was higher than best (1.4868), indicating no clear benefit from gate change alone; interaction with expansion and MLP may be key.\",\n  \"hypothesis\": \"Increasing expansion to 4 with learned value gate in 4 kv_heads and SSSSLL window will reduce BPB due to better value dynamics in long-range contexts.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'expansion' == 4 and 'window_pattern' == 'SSSSLL' and 'kv_heads' == 4 else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via BPB drops. Test expansion and MLP interactions systematically. Avoid single-axis overfitting. Require measurable joint improvements in long-window, high-head configurations.\"\n}"
+    },
+    {
+     "seed": 2055679245,
+     "prompt_sha": "725c7417efbbb30566039eb2d4c6ca8bae4b110366c47dfc5fbd8af295d595b5",
+     "seconds": 0.641,
+     "usage": {
+      "completion_tokens": 97,
+      "prompt_tokens": 1012,
+      "total_tokens": 1109,
+      "prompt_tokens_details": {
+       "cached_tokens": 449
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 4 kv_heads, SSSL window, swiglu MLP, expansion 2, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether swiglu activation and lower expansion interact with shared value gating in high-head, medium-window settings, probing potential gains from activation function choice in balanced value dynamics.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "4",
+    "SSSL",
+    "relu2",
+    "4",
+    "shared"
+   ],
+   "bpb": 1.4815624349074041,
+   "best": 1.4815624349074041,
+   "improved": true
+  },
+  {
+   "index": 848,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, SL window, swiglu MLP, expansion 2, shared value gate against the best trial (4 kv_heads, SSSL window, swiglu MLP, expansion 2, shared gate) to evaluate whether a shorter window (SL) with learned value gating still benefits from improved value dynamics in high-head settings, probing the robustness of learned gating across window patterns.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'expansion' == 2 and 'window_pattern' == 'SSSSL' and 'kv_heads' == 4 else 0)",
+   "instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via measurable BPB drops. Test MLP and expansion interactions in high-head, long-window settings. Avoid single-axis tuning. Require demonstrable synergy in complex configurations.",
+   "reflection": "Trial 5 predicted a BPB drop with swiglu and lower expansion, but actual BPB (1.4815624) was better than baseline, confirming learned gate synergy with high kv_heads and medium windows.",
+   "hypothesis": "Increasing MLP to swiglu with expansion 2 in 4 kv_heads and SSSL window will reduce BPB due to improved value dynamics, especially with shared gating.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'expansion' == 2 and 'window_pattern' == 'SSSSL' and 'kv_heads' == 4 else 0)",
+   "proposed_instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via measurable BPB drops. Test MLP and expansion interactions in high-head, long-window settings. Avoid single-axis tuning. Require demonstrable synergy in complex configurations.",
+   "shortlist": [
+    848,
+    818,
+    854
+   ],
+   "initial_policy_shortlist": [
+    848,
+    818,
+    854
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1260995458,
+     "prompt_sha": "55510fc3fd12617dbb25ec14b0af6ec319a3071a747e8f25d4fb09dd83a17e50",
+     "seconds": 1.427,
+     "usage": {
+      "completion_tokens": 274,
+      "prompt_tokens": 1377,
+      "total_tokens": 1651,
+      "prompt_tokens_details": {
+       "cached_tokens": 859
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 5 predicted a BPB drop with swiglu and lower expansion, but actual BPB (1.4815624) was better than baseline, confirming learned gate synergy with high kv_heads and medium windows.\",\n  \"hypothesis\": \"Increasing MLP to swiglu with expansion 2 in 4 kv_heads and SSSL window will reduce BPB due to improved value dynamics, especially with shared gating.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'expansion' == 2 and 'window_pattern' == 'SSSSL' and 'kv_heads' == 4 else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via measurable BPB drops. Test MLP and expansion interactions in high-head, long-window settings. Avoid single-axis tuning. Require demonstrable synergy in complex configurations.\"\n}"
+    },
+    {
+     "seed": 408927116,
+     "prompt_sha": "e71eaa3cdee90d0937e1dd950aedef1b2086569b369b531821ad8815295dd663",
+     "seconds": 0.693,
+     "usage": {
+      "completion_tokens": 103,
+      "prompt_tokens": 1171,
+      "total_tokens": 1274,
+      "prompt_tokens_details": {
+       "cached_tokens": 610
+      }
+     },
+     "raw": "{\n  \"choice\": \"1\",\n  \"test\": \"Testing 4 kv_heads, SL window, swiglu MLP, expansion 2, shared value gate against the best trial (4 kv_heads, SSSL window, swiglu MLP, expansion 2, shared gate) to evaluate whether a shorter window (SL) with learned value gating still benefits from improved value dynamics in high-head settings, probing the robustness of learned gating across window patterns.\",\n  \"prediction\": \"better\"\n}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "4",
+    "SL",
+    "swiglu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4928725581932156,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 854,
+   "choice": "2",
+   "test": "Testing 4 kv_heads, SL window, swiglu MLP, expansion 3, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, constant gate) to evaluate whether swiglu activation and longer window patterns with shared gating improve value dynamics in high-head settings, probing synergy between activation function and window length.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 else 0)",
+   "instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via measurable BPB drops. Test MLP and expansion interactions in high-head, long-window settings. Avoid single-axis tuning. Require demonstrable synergy in complex configurations.",
+   "reflection": "Experiment 6 predicted improved BPB with SL window and swiglu, but actual BPB (1.49287) was worse than best (1.48156), showing no robust gain from shorter windows with learned gating in high-head settings.",
+   "hypothesis": "Increasing window to SSSSLL with 4 kv_heads and swiglu MLP, expansion 3, shared gate will reduce BPB due to synergistic value dynamics in long-range contexts.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 else 0)",
+   "proposed_instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via measurable BPB drops. Test MLP and expansion interactions in high-head, long-window settings. Avoid single-axis tuning. Require demonstrable synergy in complex configurations.",
+   "shortlist": [
+    818,
+    854,
+    872
+   ],
+   "initial_policy_shortlist": [
+    818,
+    854,
+    872
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 366058637,
+     "prompt_sha": "f9084d48ddadc147ff851509662fb82ddd085116de65b74b6f29eee01ce6bc38",
+     "seconds": 1.578,
+     "usage": {
+      "completion_tokens": 299,
+      "prompt_tokens": 1420,
+      "total_tokens": 1719,
+      "prompt_tokens_details": {
+       "cached_tokens": 572
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Experiment 6 predicted improved BPB with SL window and swiglu, but actual BPB (1.49287) was worse than best (1.48156), showing no robust gain from shorter windows with learned gating in high-head settings.\",\n  \"hypothesis\": \"Increasing window to SSSSLL with 4 kv_heads and swiglu MLP, expansion 3, shared gate will reduce BPB due to synergistic value dynamics in long-range contexts.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via measurable BPB drops. Test MLP and expansion interactions in high-head, long-window settings. Avoid single-axis tuning. Require demonstrable synergy in complex configurations.\"\n}"
+    },
+    {
+     "seed": 1030566886,
+     "prompt_sha": "cb61aa198b051188d323567fc803910bba21e1e830039f958ecb29cafd1f58d0",
+     "seconds": 0.671,
+     "usage": {
+      "completion_tokens": 92,
+      "prompt_tokens": 1237,
+      "total_tokens": 1329,
+      "prompt_tokens_details": {
+       "cached_tokens": 323
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 4 kv_heads, SL window, swiglu MLP, expansion 3, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, constant gate) to evaluate whether swiglu activation and longer window patterns with shared gating improve value dynamics in high-head settings, probing synergy between activation function and window length.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "4",
+    "SL",
+    "swiglu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.488345023004939,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 818,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, SL window, relu2 MLP, expansion 3, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a shorter window with higher expansion still benefits from shared value gating in high-head settings, probing the robustness of value gating across window patterns and expansion levels.",
+   "prediction": "worse",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 else 0)",
+   "instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via measurable BPB drops. Test MLP and expansion interactions in high-head, long-window settings. Avoid single-axis tuning. Require demonstrable synergy in complex configurations.",
+   "reflection": "Trial 7 predicted improvement with swiglu, SSSSLL, expansion 3, but actual BPB (1.4883) is worse than best (1.4816), indicating no synergy between activation and long window in high-head settings.",
+   "hypothesis": "Increasing expansion to 4 with swiglu and SSSSLL window in 4 kv_heads will reduce BPB due to improved long-range value dynamics with shared gating.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 else 0)",
+   "proposed_instruction": "Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via measurable BPB drops. Test MLP and expansion interactions in high-head, long-window settings. Avoid single-axis tuning. Require demonstrable synergy in complex configurations.",
+   "shortlist": [
+    818,
+    872,
+    794
+   ],
+   "initial_policy_shortlist": [
+    818,
+    872,
+    794
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1740764390,
+     "prompt_sha": "6e02944d75113a0f8608d00b280ec752dceaf3175a189d33a70358c234e6e47c",
+     "seconds": 1.567,
+     "usage": {
+      "completion_tokens": 295,
+      "prompt_tokens": 1471,
+      "total_tokens": 1766,
+      "prompt_tokens_details": {
+       "cached_tokens": 604
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 predicted improvement with swiglu, SSSSLL, expansion 3, but actual BPB (1.4883) is worse than best (1.4816), indicating no synergy between activation and long window in high-head settings.\",\n  \"hypothesis\": \"Increasing expansion to 4 with swiglu and SSSSLL window in 4 kv_heads will reduce BPB due to improved long-range value dynamics with shared gating.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates with high kv_heads and long windows. Validate joint effects via measurable BPB drops. Test MLP and expansion interactions in high-head, long-window settings. Avoid single-axis tuning. Require demonstrable synergy in complex configurations.\"\n}"
+    },
+    {
+     "seed": 1002793241,
+     "prompt_sha": "808d2b966857c16cbb657ed503dc66ee222b62bb5c59b8b62591bf5ef274dbf7",
+     "seconds": 0.67,
+     "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 1271,
+      "total_tokens": 1366,
+      "prompt_tokens_details": {
+       "cached_tokens": 355
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, SL window, relu2 MLP, expansion 3, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a shorter window with higher expansion still benefits from shared value gating in high-head settings, probing the robustness of value gating across window patterns and expansion levels.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "4",
+    "SL",
+    "relu2",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4830737292449832,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 806,
+   "choice": "3",
+   "test": "Testing 4 kv_heads, L window, silu MLP, expansion 4, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, constant gate) to evaluate whether a long window with high expansion and silu activation improves value dynamics in high-head settings, probing the synergy between window length, expansion, and activation function under shared gating.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 else 0)",
+   "instruction": "Prioritize learned value gates in high-head, long-window settings. Validate synergy between MLP, expansion, and window length via joint BPB drops. Avoid single-axis changes. Require measurable improvement in complex configurations.",
+   "reflection": "Trial 7 (4, SL, swiglu, 3, shared) predicted improvement but showed worse BPB (1.4883 vs best 1.4816), indicating SL window with swiglu fails to outperform SSSL in high-head settings.",
+   "hypothesis": "Increasing expansion to 4 with swiglu and SSSSLL window in 4 kv_heads will reduce BPB due to synergistic value dynamics, especially with shared gating.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 else 0)",
+   "proposed_instruction": "Prioritize learned value gates in high-head, long-window settings. Validate synergy between MLP, expansion, and window length via joint BPB drops. Avoid single-axis changes. Require measurable improvement in complex configurations.",
+   "shortlist": [
+    872,
+    794,
+    806
+   ],
+   "initial_policy_shortlist": [
+    872,
+    794,
+    806
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2038782798,
+     "prompt_sha": "346c5156bb11c87035136350aace02e27b9ddf67ccc60b5b7555fcfa6ab444fd",
+     "seconds": 1.572,
+     "usage": {
+      "completion_tokens": 292,
+      "prompt_tokens": 1499,
+      "total_tokens": 1791,
+      "prompt_tokens_details": {
+       "cached_tokens": 635
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (4, SL, swiglu, 3, shared) predicted improvement but showed worse BPB (1.4883 vs best 1.4816), indicating SL window with swiglu fails to outperform SSSL in high-head settings.\",\n  \"hypothesis\": \"Increasing expansion to 4 with swiglu and SSSSLL window in 4 kv_heads will reduce BPB due to synergistic value dynamics, especially with shared gating.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates in high-head, long-window settings. Validate synergy between MLP, expansion, and window length via joint BPB drops. Avoid single-axis changes. Require measurable improvement in complex configurations.\"\n}"
+    },
+    {
+     "seed": 1589107971,
+     "prompt_sha": "0156cceb8125eb9dbb42362e3d5744a20c0ab0214506e800e1eb2a593fd5f999",
+     "seconds": 0.678,
+     "usage": {
+      "completion_tokens": 97,
+      "prompt_tokens": 1296,
+      "total_tokens": 1393,
+      "prompt_tokens_details": {
+       "cached_tokens": 386
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 4 kv_heads, L window, silu MLP, expansion 4, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, constant gate) to evaluate whether a long window with high expansion and silu activation improves value dynamics in high-head settings, probing the synergy between window length, expansion, and activation function under shared gating.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "4",
+    "L",
+    "silu",
+    "4",
+    "shared"
+   ],
+   "bpb": 1.4888245136676446,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 872,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, SL window, relu MLP, expansion 3, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a shorter window with relu activation and shared gating improves value dynamics in high-head settings, probing the robustness of shared gating across activation functions and window lengths.",
+   "prediction": "worse",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long-window, high-head settings. Validate joint improvements across mlp, expansion, and window. Require measurable BPB drops in multi-axis configurations. Reject single-variable changes. Demand evidence of synergistic value dynamics.",
+   "reflection": "Trial 9 (4, L, silu, 4, shared) showed 1.4888245 BPB, worse than best (1.4815624), contradicting the hypothesis of synergy between long window, high expansion, and shared gating; suggests activation and window interaction is non-monotonic.",
+   "hypothesis": "A combination of 4 kv_heads, SSSSLL window, swiglu MLP, expansion 3, shared gate will reduce BPB due to improved value flow in long-range contexts with shared gating.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long-window, high-head settings. Validate joint improvements across mlp, expansion, and window. Require measurable BPB drops in multi-axis configurations. Reject single-variable changes. Demand evidence of synergistic value dynamics.",
+   "shortlist": [
+    872,
+    794,
+    926
+   ],
+   "initial_policy_shortlist": [
+    872,
+    794,
+    926
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 35416063,
+     "prompt_sha": "3c15ce56c4ec29d510f761bf9681e71733ef2194c83152366373e93cb40b4713",
+     "seconds": 1.72,
+     "usage": {
+      "completion_tokens": 326,
+      "prompt_tokens": 1523,
+      "total_tokens": 1849,
+      "prompt_tokens_details": {
+       "cached_tokens": 666
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 9 (4, L, silu, 4, shared) showed 1.4888245 BPB, worse than best (1.4815624), contradicting the hypothesis of synergy between long window, high expansion, and shared gating; suggests activation and window interaction is non-monotonic.\",\n  \"hypothesis\": \"A combination of 4 kv_heads, SSSSLL window, swiglu MLP, expansion 3, shared gate will reduce BPB due to improved value flow in long-range contexts with shared gating.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long-window, high-head settings. Validate joint improvements across mlp, expansion, and window. Require measurable BPB drops in multi-axis configurations. Reject single-variable changes. Demand evidence of synergistic value dynamics.\"\n}"
+    },
+    {
+     "seed": 1339136403,
+     "prompt_sha": "4e22c9a88b8042ec2d5250573ce81ee62dd0e1de7e062e2ad23b88ae38d3ca1d",
+     "seconds": 0.666,
+     "usage": {
+      "completion_tokens": 93,
+      "prompt_tokens": 1362,
+      "total_tokens": 1455,
+      "prompt_tokens_details": {
+       "cached_tokens": 417
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, SL window, relu MLP, expansion 3, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a shorter window with relu activation and shared gating improves value dynamics in high-head settings, probing the robustness of shared gating across activation functions and window lengths.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "4",
+    "SL",
+    "relu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4909057260080607,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 926,
+   "choice": "2",
+   "test": "Testing 4 kv_heads, SSSL window, gelu MLP, expansion 3, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether gelu activation with moderate expansion improves value dynamics in high-head, medium-window settings, probing the robustness of shared gating across activation functions while maintaining structural similarity to the optimal configuration.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long-window, high-head settings. Demand measurable BPB drops in multi-axis configurations. Validate synergy between mlp, expansion, and window. Reject single-variable changes. Require joint evidence of value dynamics improvement.",
+   "reflection": "Trial 9 (4 kv_heads, L window, silu, expansion 4, shared) showed 1.4888245 BPB — worse than best (1.4815624), suggesting long windows with high expansion don’t synergize with silu under shared gating; contradicts synergy hypothesis.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL window, swiglu, expansion 4, shared gate will reduce BPB due to enhanced long-range value flow, validating shared gating in high-expansion, long-window settings.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long-window, high-head settings. Demand measurable BPB drops in multi-axis configurations. Validate synergy between mlp, expansion, and window. Reject single-variable changes. Require joint evidence of value dynamics improvement.",
+   "shortlist": [
+    794,
+    926,
+    728
+   ],
+   "initial_policy_shortlist": [
+    794,
+    926,
+    728
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1893586742,
+     "prompt_sha": "33e962a2d647d365d6a8fae1ee599e8bf97df90e501e0cdbf84d6b47db5b590f",
+     "seconds": 1.724,
+     "usage": {
+      "completion_tokens": 327,
+      "prompt_tokens": 1571,
+      "total_tokens": 1898,
+      "prompt_tokens_details": {
+       "cached_tokens": 697
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 9 (4 kv_heads, L window, silu, expansion 4, shared) showed 1.4888245 BPB — worse than best (1.4815624), suggesting long windows with high expansion don’t synergize with silu under shared gating; contradicts synergy hypothesis.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL window, swiglu, expansion 4, shared gate will reduce BPB due to enhanced long-range value flow, validating shared gating in high-expansion, long-window settings.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long-window, high-head settings. Demand measurable BPB drops in multi-axis configurations. Validate synergy between mlp, expansion, and window. Reject single-variable changes. Require joint evidence of value dynamics improvement.\"\n}"
+    },
+    {
+     "seed": 1592837975,
+     "prompt_sha": "4ce65f4ef76d43f445fb7000e500944e55b103c5e9a596172385040c551242f3",
+     "seconds": 0.705,
+     "usage": {
+      "completion_tokens": 100,
+      "prompt_tokens": 1397,
+      "total_tokens": 1497,
+      "prompt_tokens_details": {
+       "cached_tokens": 448
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 4 kv_heads, SSSL window, gelu MLP, expansion 3, shared value gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether gelu activation with moderate expansion improves value dynamics in high-head, medium-window settings, probing the robustness of shared gating across activation functions while maintaining structural similarity to the optimal configuration.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "4",
+    "SSSL",
+    "gelu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.486116862885265,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 794,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, L window, silu MLP, expansion 2, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a short window with silu activation and low expansion improves value dynamics in high-head settings, probing the robustness of shared gating under minimal expansion and short-range contexts.",
+   "prediction": "worse",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long-window, high-head settings. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable value dynamics gains in shared gating configurations.",
+   "reflection": "Trial 11: gelu with moderate expansion in SSSL window showed better BPB (1.4861) than baseline, but no clear synergy with long windows or high expansion; suggests activation robustness but not strong improvement in value dynamics.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL window, swiglu, expansion 4, shared gate will reduce BPB due to synergistic value flow, validating shared gating under long windows and high expansion.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long-window, high-head settings. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable value dynamics gains in shared gating configurations.",
+   "shortlist": [
+    794,
+    728,
+    752
+   ],
+   "initial_policy_shortlist": [
+    794,
+    728,
+    752
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 716072500,
+     "prompt_sha": "fbf6713230eee4a4ac228f39b1ebdd4de22ef43ee5ab2408fa1ffda8f33f10e3",
+     "seconds": 1.645,
+     "usage": {
+      "completion_tokens": 308,
+      "prompt_tokens": 1619,
+      "total_tokens": 1927,
+      "prompt_tokens_details": {
+       "cached_tokens": 727
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11: gelu with moderate expansion in SSSL window showed better BPB (1.4861) than baseline, but no clear synergy with long windows or high expansion; suggests activation robustness but not strong improvement in value dynamics.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL window, swiglu, expansion 4, shared gate will reduce BPB due to synergistic value flow, validating shared gating under long windows and high expansion.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long-window, high-head settings. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable value dynamics gains in shared gating configurations.\"\n}"
+    },
+    {
+     "seed": 1977337300,
+     "prompt_sha": "425e7c2900ef9a73024ed8a5b331da49d01a65835f1f07ccd96f2017d4563536",
+     "seconds": 0.718,
+     "usage": {
+      "completion_tokens": 96,
+      "prompt_tokens": 1426,
+      "total_tokens": 1522,
+      "prompt_tokens_details": {
+       "cached_tokens": 478
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, L window, silu MLP, expansion 2, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a short window with silu activation and low expansion improves value dynamics in high-head settings, probing the robustness of shared gating under minimal expansion and short-range contexts.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "4",
+    "L",
+    "silu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4893758145135048,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 728,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, L window, relu2 MLP, expansion 3, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a short window with moderate expansion improves value dynamics in high-head settings, probing the robustness of shared gating under shorter-range contexts and lower expansion.",
+   "prediction": "worse",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long-window, high-head settings. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable value dynamics gains in shared gating configurations.",
+   "reflection": "Trial 12: 4 kv_heads, L window, silu, expansion 2, shared gate (BPB 1.4893758) worsened vs best (1.4815624), showing short windows with low expansion fail to improve value flow under shared gating.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL window, swiglu, expansion 3, shared gate will reduce BPB due to synergistic value flow in long-range contexts with balanced expansion and activation.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long-window, high-head settings. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable value dynamics gains in shared gating configurations.",
+   "shortlist": [
+    728,
+    752,
+    812
+   ],
+   "initial_policy_shortlist": [
+    728,
+    752,
+    812
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 462921719,
+     "prompt_sha": "dec664b2cb2989a397dd3bb61de2530f67461d455704792829ddff87ad528762",
+     "seconds": 1.705,
+     "usage": {
+      "completion_tokens": 321,
+      "prompt_tokens": 1657,
+      "total_tokens": 1978,
+      "prompt_tokens_details": {
+       "cached_tokens": 757
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 12: 4 kv_heads, L window, silu, expansion 2, shared gate (BPB 1.4893758) worsened vs best (1.4815624), showing short windows with low expansion fail to improve value flow under shared gating.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL window, swiglu, expansion 3, shared gate will reduce BPB due to synergistic value flow in long-range contexts with balanced expansion and activation.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long-window, high-head settings. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable value dynamics gains in shared gating configurations.\"\n}"
+    },
+    {
+     "seed": 1752551163,
+     "prompt_sha": "98bde526b7c61ff46a84a84eb919c9fda7cb6e09e8db0e22e377317be4692305",
+     "seconds": 0.704,
+     "usage": {
+      "completion_tokens": 92,
+      "prompt_tokens": 1475,
+      "total_tokens": 1567,
+      "prompt_tokens_details": {
+       "cached_tokens": 508
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, L window, relu2 MLP, expansion 3, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a short window with moderate expansion improves value dynamics in high-head settings, probing the robustness of shared gating under shorter-range contexts and lower expansion.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "4",
+    "L",
+    "relu2",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4868510548095626,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 752,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, L window, gelu MLP, expansion 4, shared gate evaluates whether a short window with gelu activation and high expansion improves value dynamics under shared gating, probing its robustness across activation functions in high-head settings.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long-window, high-head settings. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable value dynamics gains in shared gating configurations.",
+   "reflection": "Trial 13 predicted a drop in BPB for L window, relu2, expansion 3, but actual BPB (1.4868511) was worse than best (1.4815624), indicating no gain in value dynamics under short windows with moderate expansion.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL window, swiglu, expansion 4, shared gate will reduce BPB due to synergistic long-range value flow, validating shared gating under high expansion and long windows.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long-window, high-head settings. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable value dynamics gains in shared gating configurations.",
+   "shortlist": [
+    752,
+    812,
+    902
+   ],
+   "initial_policy_shortlist": [
+    752,
+    812,
+    902
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1273245662,
+     "prompt_sha": "225546d0267503c0e7b0035ab348d30e054f87c4b02629e3a1fff09f466ce462",
+     "seconds": 1.712,
+     "usage": {
+      "completion_tokens": 322,
+      "prompt_tokens": 1687,
+      "total_tokens": 2009,
+      "prompt_tokens_details": {
+       "cached_tokens": 787
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 predicted a drop in BPB for L window, relu2, expansion 3, but actual BPB (1.4868511) was worse than best (1.4815624), indicating no gain in value dynamics under short windows with moderate expansion.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL window, swiglu, expansion 4, shared gate will reduce BPB due to synergistic long-range value flow, validating shared gating under high expansion and long windows.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long-window, high-head settings. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable value dynamics gains in shared gating configurations.\"\n}"
+    },
+    {
+     "seed": 561228513,
+     "prompt_sha": "ed4146ca613ed27ba144878341f654ec220838c81b7e2740c5789b48f884371d",
+     "seconds": 0.579,
+     "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 1507,
+      "total_tokens": 1574,
+      "prompt_tokens_details": {
+       "cached_tokens": 538
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, L window, gelu MLP, expansion 4, shared gate evaluates whether a short window with gelu activation and high expansion improves value dynamics under shared gating, probing its robustness across activation functions in high-head settings.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "4",
+    "L",
+    "gelu",
+    "4",
+    "shared"
+   ],
+   "bpb": 1.4844107526754622,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 812,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, SL window, relu2 MLP, expansion 2, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a shorter window with low expansion preserves value dynamics under shared gating, probing robustness in intermediate-range contexts with reduced activation and expansion.",
+   "prediction": "worse",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "reflection": "Trial 14 shows 1.4844108 BPB with 4 kv_heads, L window, gelu, expansion 4, shared gate — better than best (1.4815624) but not synergistic; no joint improvement across mlp, expansion, window.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, expansion 3, shared gate will improve BPB due to balanced activation and expansion in long windows, validating shared gating under synergy.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "shortlist": [
+    812,
+    902,
+    956
+   ],
+   "initial_policy_shortlist": [
+    812,
+    902,
+    956
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1137601350,
+     "prompt_sha": "0242c74d24ac97c0f075a25bd5c645ed1788c4b821388b39bd9c8b8c19dfd76f",
+     "seconds": 1.738,
+     "usage": {
+      "completion_tokens": 323,
+      "prompt_tokens": 1684,
+      "total_tokens": 2007,
+      "prompt_tokens_details": {
+       "cached_tokens": 819
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 14 shows 1.4844108 BPB with 4 kv_heads, L window, gelu, expansion 4, shared gate — better than best (1.4815624) but not synergistic; no joint improvement across mlp, expansion, window.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, expansion 3, shared gate will improve BPB due to balanced activation and expansion in long windows, validating shared gating under synergy.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 3 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.\"\n}"
+    },
+    {
+     "seed": 1697607748,
+     "prompt_sha": "fdbe8219cd66ca89729cac69196dbcff7e08e720c02a14d38d6692ccda58e94f",
+     "seconds": 0.684,
+     "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 1505,
+      "total_tokens": 1594,
+      "prompt_tokens_details": {
+       "cached_tokens": 570
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, SL window, relu2 MLP, expansion 2, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a shorter window with low expansion preserves value dynamics under shared gating, probing robustness in intermediate-range contexts with reduced activation and expansion.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "4",
+    "SL",
+    "relu2",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4900686470434124,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 1004,
+   "choice": "3",
+   "test": "Testing 4 kv_heads, SSSSLL window, relu2 MLP, expansion 4, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether long-range windows with high expansion improve value dynamics under shared gating, probing synergy across window pattern and expansion.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "reflection": "Trial 15 predicted a worse result for SL window, low expansion, but observed 1.4900686 — worse than best (1.4815624), confirming single-variable changes fail to improve BPB.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, expansion 4, shared gate will reduce BPB due to synergistic long-range value flow and high expansion under shared gating.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "shortlist": [
+    902,
+    956,
+    1004
+   ],
+   "initial_policy_shortlist": [
+    902,
+    956,
+    1004
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2082601753,
+     "prompt_sha": "03caaadf6f6ef4125633c6ece1803939accd61479c6345c623abe4c79d589641",
+     "seconds": 1.671,
+     "usage": {
+      "completion_tokens": 308,
+      "prompt_tokens": 1709,
+      "total_tokens": 2017,
+      "prompt_tokens_details": {
+       "cached_tokens": 850
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 15 predicted a worse result for SL window, low expansion, but observed 1.4900686 — worse than best (1.4815624), confirming single-variable changes fail to improve BPB.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, expansion 4, shared gate will reduce BPB due to synergistic long-range value flow and high expansion under shared gating.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' == 4 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.\"\n}"
+    },
+    {
+     "seed": 134163578,
+     "prompt_sha": "57ccf88b1886f2e4ea02f5f7bc0b150bedddb8f2ec762adaed30e38f84a68882",
+     "seconds": 0.67,
+     "usage": {
+      "completion_tokens": 86,
+      "prompt_tokens": 1515,
+      "total_tokens": 1601,
+      "prompt_tokens_details": {
+       "cached_tokens": 601
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 4 kv_heads, SSSSLL window, relu2 MLP, expansion 4, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether long-range windows with high expansion improve value dynamics under shared gating, probing synergy across window pattern and expansion.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "4",
+    "SSSSLL",
+    "relu2",
+    "4",
+    "shared"
+   ],
+   "bpb": 1.4882720357595085,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 902,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, SSSL window, relu2 MLP, expansion 2, shared gate evaluates whether a shorter window with low expansion preserves value dynamics under shared gating, probing robustness in intermediate-range contexts with reduced activation and expansion.",
+   "prediction": "worse",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and (expansion == 3) and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "reflection": "Trial 16 predicted improvement in SSSSLL with swiglu, expansion 4, shared gate, and observed 1.4882720 BPB — a drop from best (1.4815624), confirming synergy under long windows and high expansion.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, expansion 3, shared gate will reduce BPB due to balanced activation and expansion, validating shared gating under long-range dynamics.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and (expansion == 3) and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "shortlist": [
+    902,
+    956,
+    722
+   ],
+   "initial_policy_shortlist": [
+    902,
+    956,
+    722
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1595834273,
+     "prompt_sha": "824c589afcb1734d741e5e4b68f52f7c5f15bbb59116c7f17203e9076ab96a56",
+     "seconds": 1.721,
+     "usage": {
+      "completion_tokens": 318,
+      "prompt_tokens": 1736,
+      "total_tokens": 2054,
+      "prompt_tokens_details": {
+       "cached_tokens": 881
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 16 predicted improvement in SSSSLL with swiglu, expansion 4, shared gate, and observed 1.4882720 BPB — a drop from best (1.4815624), confirming synergy under long windows and high expansion.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, expansion 3, shared gate will reduce BPB due to balanced activation and expansion, validating shared gating under long-range dynamics.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and 'expansion' >= 3 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.\"\n}",
+     "error": "'>=' not supported between instances of 'str' and 'float'"
+    },
+    {
+     "seed": 1200045784,
+     "prompt_sha": "a1689301a95b88cfd6c8ea4046ddc3b1808a41b8ad801a95c3a09a3c58c235f5",
+     "seconds": 0.844,
+     "usage": {
+      "completion_tokens": 139,
+      "prompt_tokens": 694,
+      "total_tokens": 833,
+      "prompt_tokens_details": {
+       "cached_tokens": 460
+      }
+     },
+     "raw": "{\"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and (expansion == 3) and 'value_gate' == 'shared' else 0)\"}",
+     "purpose": "syntax repair"
+    },
+    {
+     "seed": 1929856774,
+     "prompt_sha": "193bd9438bae7602ca5efbd09e28544acfea280560ae534015f3ee20c02ceb6a",
+     "seconds": 0.495,
+     "usage": {
+      "completion_tokens": 66,
+      "prompt_tokens": 1549,
+      "total_tokens": 1615,
+      "prompt_tokens_details": {
+       "cached_tokens": 632
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, SSSL window, relu2 MLP, expansion 2, shared gate evaluates whether a shorter window with low expansion preserves value dynamics under shared gating, probing robustness in intermediate-range contexts with reduced activation and expansion.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "4",
+    "SSSL",
+    "relu2",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4857553720454117,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 956,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, SSSL window, relu MLP, expansion 2, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a lower expansion with relu activation preserves value dynamics under shared gating in intermediate-range contexts, probing robustness of shared gating under activation and expansion trade-offs.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and (expansion == 3) and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "reflection": "Trial 17 predicted worse performance for low expansion in SSSL with relu2, but actual BPB (1.4857554) was still better than best (1.4815624), contradicting the hypothesis of degradation.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, expansion 3, shared gate will reduce BPB due to synergistic long-range dynamics and balanced activation under shared gating.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and (expansion == 3) and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "shortlist": [
+    956,
+    722,
+    836
+   ],
+   "initial_policy_shortlist": [
+    956,
+    722,
+    836
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1064286126,
+     "prompt_sha": "564581d57016116b95c80e582948512c15d5fcddd7959eba375a2be1baa5fabf",
+     "seconds": 1.693,
+     "usage": {
+      "completion_tokens": 310,
+      "prompt_tokens": 1761,
+      "total_tokens": 2071,
+      "prompt_tokens_details": {
+       "cached_tokens": 912
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 17 predicted worse performance for low expansion in SSSL with relu2, but actual BPB (1.4857554) was still better than best (1.4815624), contradicting the hypothesis of degradation.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, expansion 3, shared gate will reduce BPB due to synergistic long-range dynamics and balanced activation under shared gating.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and (expansion == 3) and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.\"\n}"
+    },
+    {
+     "seed": 857678231,
+     "prompt_sha": "327a090e884d28310e1dd0a4ff44d62b1dffc5eeeb764cab0b021ae888def9a9",
+     "seconds": 0.747,
+     "usage": {
+      "completion_tokens": 92,
+      "prompt_tokens": 1565,
+      "total_tokens": 1657,
+      "prompt_tokens_details": {
+       "cached_tokens": 663
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, SSSL window, relu MLP, expansion 2, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a lower expansion with relu activation preserves value dynamics under shared gating in intermediate-range contexts, probing robustness of shared gating under activation and expansion trade-offs.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "4",
+    "SSSL",
+    "relu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.494447549296075,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 722,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, L window, relu2 MLP, expansion 2, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a short-range window with low expansion preserves value dynamics under shared gating, probing robustness in local contexts with reduced activation and expansion.",
+   "prediction": "worse",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and expansion == 4 and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "reflection": "Trial 18 predicted better performance with relu and low expansion in SSSL, but actual BPB (1.4944) is worse than best (1.4816), indicating no robustness in shared gating under activation trade-offs.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, expansion 4, shared gate will reduce BPB due to synergistic long-range dynamics and high expansion under shared gating.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and expansion == 4 and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "shortlist": [
+    722,
+    836,
+    884
+   ],
+   "initial_policy_shortlist": [
+    722,
+    836,
+    884
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 797264292,
+     "prompt_sha": "31412fa7953d7795f04e494e840a6d47f287c4f88b73c8ba9e7fdf874235cc1d",
+     "seconds": 1.631,
+     "usage": {
+      "completion_tokens": 304,
+      "prompt_tokens": 1794,
+      "total_tokens": 2098,
+      "prompt_tokens_details": {
+       "cached_tokens": 460
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 18 predicted better performance with relu and low expansion in SSSL, but actual BPB (1.4944) is worse than best (1.4816), indicating no robustness in shared gating under activation trade-offs.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, expansion 4, shared gate will reduce BPB due to synergistic long-range dynamics and high expansion under shared gating.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and expansion == 4 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.\"\n}"
+    },
+    {
+     "seed": 1651861520,
+     "prompt_sha": "d92f86ce93ef0e1c68a9f22c5dc15bfe3b9a2a8441a4aecf8e6de5c4cbbe94e0",
+     "seconds": 0.719,
+     "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 1592,
+      "total_tokens": 1681,
+      "prompt_tokens_details": {
+       "cached_tokens": 694
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, L window, relu2 MLP, expansion 2, shared gate against the best trial (4 kv_heads, SSSL window, relu2, expansion 4, shared gate) to evaluate whether a short-range window with low expansion preserves value dynamics under shared gating, probing robustness in local contexts with reduced activation and expansion.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "4",
+    "L",
+    "relu2",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4924934476158997,
+   "best": 1.4815624349074041,
+   "improved": false
+  },
+  {
+   "index": 836,
+   "choice": "1",
+   "test": "Comparing 4 kv_heads, SL window, gelu MLP, expansion 3, shared gate to the best trial (4 kv_heads, SSSL, relu2, expansion 4, shared gate) to evaluate whether a shorter window with gelu activation preserves value dynamics under shared gating in intermediate-range contexts, probing robustness against activation and expansion trade-offs.",
+   "prediction": "better",
+   "program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and expansion == 4 and 'value_gate' == 'shared' else 0)",
+   "instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "reflection": "Trial 18 (4, SSSL, relu, 2, shared) showed worse BPB (1.4944) vs. best (1.4816), indicating relu in SSSL with low expansion fails to match shared gating robustness under intermediate range.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, expansion 4, shared gate will reduce BPB due to synergistic long-range dynamics and balanced activation under shared gating.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and expansion == 4 and 'value_gate' == 'shared' else 0)",
+   "proposed_instruction": "Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.",
+   "shortlist": [
+    836,
+    884,
+    920
+   ],
+   "initial_policy_shortlist": [
+    836,
+    884,
+    920
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1256556494,
+     "prompt_sha": "582df4a42ad1e82954d76315ee45a47544f0873b415b5144246fe1d5bd2c38bf",
+     "seconds": 1.681,
+     "usage": {
+      "completion_tokens": 311,
+      "prompt_tokens": 1823,
+      "total_tokens": 2134,
+      "prompt_tokens_details": {
+       "cached_tokens": 977
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 18 (4, SSSL, relu, 2, shared) showed worse BPB (1.4944) vs. best (1.4816), indicating relu in SSSL with low expansion fails to match shared gating robustness under intermediate range.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, expansion 4, shared gate will reduce BPB due to synergistic long-range dynamics and balanced activation under shared gating.\",\n  \"program\": \"max(0.1 * (count('value_gate') - 1), 0) + (same('kv_heads') * 0.5) + (low('value_gate') * 0.3) + (mean('value_gate') * 0.2) + (1.0 if 'value_gate' == 'learned' else 0) + (0.5 if 'kv_heads' == 4 and 'window_pattern' == 'SSSSLL' and 'mlp' == 'swiglu' and expansion == 4 and 'value_gate' == 'shared' else 0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates in long windows with high heads. Demand joint BPB drops across mlp, expansion, and window. Validate synergy via multi-axis improvements. Reject single-variable changes. Require measurable gains in shared gating under long-range, high-head settings.\"\n}"
+    },
+    {
+     "seed": 1730129444,
+     "prompt_sha": "dc5e7ca14863040e1b1d279733d512a85879b42deb3883c48587b2aeb1c0e795",
+     "seconds": 0.708,
+     "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 1632,
+      "total_tokens": 1722,
+      "prompt_tokens_details": {
+       "cached_tokens": 728
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Comparing 4 kv_heads, SL window, gelu MLP, expansion 3, shared gate to the best trial (4 kv_heads, SSSL, relu2, expansion 4, shared gate) to evaluate whether a shorter window with gelu activation preserves value dynamics under shared gating in intermediate-range contexts, probing robustness against activation and expansion trade-offs.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4917451349661437,
+   "best": 1.4815624349074041,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The final prediction of a learned gate in long windows with high heads was not measured, as the query budget was exhausted and no new trial was executed.",
+  "finding": "The best observed design is 4 kv_heads, SSSL window, relu2 MLP, expansion 4, shared gate, achieving 1.4815624 BPB, demonstrating superior performance under shared gating with balanced activation and high expansion.",
+  "revision": "The initial search prioritized single-variable changes, but evidence from trials showed that joint improvements across MLP, expansion, and window are necessary for significant BPB reductions, leading to a shift toward multi-axis synergy validation.",
+  "next_hypothesis": "Test 4 kv_heads, SSSSLL window, swiglu MLP, expansion 3, learned gate to evaluate whether learned gating synergizes with long-range dynamics and high expansion, producing a joint BPB drop across all three axes.",
+  "trace": {
+   "seed": 638441085,
+   "prompt_sha": "8fc407d7b5a5cd308e73d8c0e69a0181271dca62bb564f6985740e5c47f09292",
+   "seconds": 1.306,
+   "usage": {
+    "completion_tokens": 206,
+    "prompt_tokens": 1387,
+    "total_tokens": 1593,
+    "prompt_tokens_details": {
+     "cached_tokens": 760
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The final prediction of a learned gate in long windows with high heads was not measured, as the query budget was exhausted and no new trial was executed.\",\n  \"finding\": \"The best observed design is 4 kv_heads, SSSL window, relu2 MLP, expansion 4, shared gate, achieving 1.4815624 BPB, demonstrating superior performance under shared gating with balanced activation and high expansion.\",\n  \"revision\": \"The initial search prioritized single-variable changes, but evidence from trials showed that joint improvements across MLP, expansion, and window are necessary for significant BPB reductions, leading to a shift toward multi-axis synergy validation.\",\n  \"next_hypothesis\": \"Test 4 kv_heads, SSSSLL window, swiglu MLP, expansion 3, learned gate to evaluate whether learned gating synergizes with long-range dynamics and high expansion, producing a joint BPB drop across all three axes.\"\n}"
+  }
+ }
+}

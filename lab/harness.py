@@ -1,5 +1,6 @@
 from collections import defaultdict
 
+from . import sharing
 from .protocol import PROFILES, ROUNDS, allowed, identity
 
 
@@ -39,7 +40,13 @@ def options(spec, base, records):
     seen = {identity(r["config"]) for r in [base, *records] if r.get("config")}
     available = {}
     for key, levels in space.items():
-        choices = [v for v in levels if identity(parent["config"] | {key: v}) not in seen]
+        choices = []
+        for value in levels:
+            config = parent["config"] | {key: value}
+            if spec["track"] == "depth_plus" and not sharing.canonical(config):
+                continue
+            if identity(config) not in seen:
+                choices.append(value)
         if choices:
             available[key] = choices
     policy = records[-1]["next_policy"] if records else initial_policy()
@@ -83,6 +90,8 @@ def brief(spec, base, records):
         "history": [{k: r.get(k) for k in ("round", "proposal", "status", "kept", "val_bpb",
                                          "artifact_bytes", "tokens", "reason")} for r in records],
     }
+    if spec["track"] == "depth_plus":
+        state["sharing"] = sharing.context(parent["config"], budget["width"])
     if len(records) == 1:
         state["rule_choices"] = ["broaden", *("focus:" + key for key in choices)]
     for row in state["history"]:

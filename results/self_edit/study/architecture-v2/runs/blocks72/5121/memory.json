@@ -1,0 +1,1308 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "2e231c96ee5b1ebd538ab6448421b6529cd9bf5510058c8102a5f94ec4c8e52d",
+ "seed": 5121,
+ "domain": "blocks72",
+ "arm": "memory",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 14,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "1",
+    "SSSL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.478159482177449,
+   "best": 1.478159482177449,
+   "improved": true
+  },
+  {
+   "index": 47,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "2",
+    "SSSSLL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.4923895122125652,
+   "best": 1.478159482177449,
+   "improved": false
+  },
+  {
+   "index": 44,
+   "choice": "1",
+   "test": "Compare 2 kv_heads with SSSSLL window, gelu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to evaluate if increased heads improve performance without overparametrization.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned value gates and short windows. Test high-kv heads only if window pattern improves. Validate joint effects via prediction vs actual improvement. Avoid redundant expansions. Monitor BPB drops in new combinations.",
+   "reflection": "Trial 1 (1, SSSL, gelu, learned) achieved best BPB of 1.4781595; suggests learned value gate + gelu + short window may be optimal.",
+   "hypothesis": "Increasing kv_heads to 2 with SSSSLL and swiglu will degrade performance due to overparametrization.",
+   "width": 3,
+   "score_levels": 14,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "proposed_instruction": "Prioritize learned value gates and short windows. Test high-kv heads only if window pattern improves. Validate joint effects via prediction vs actual improvement. Avoid redundant expansions. Monitor BPB drops in new combinations.",
+   "shortlist": [
+    44,
+    42,
+    46
+   ],
+   "initial_policy_shortlist": [
+    44,
+    42,
+    46
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1801770758,
+     "prompt_sha": "b6fe2d56238eb86e0192447662e04cc0ed1fa9bb3eb3b1dbaae5bfef7e459406",
+     "seconds": 1.112,
+     "usage": {
+      "completion_tokens": 190,
+      "prompt_tokens": 708,
+      "total_tokens": 898,
+      "prompt_tokens_details": {
+       "cached_tokens": 448
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 1 (1, SSSL, gelu, learned) achieved best BPB of 1.4781595; suggests learned value gate + gelu + short window may be optimal.\",\n  \"hypothesis\": \"Increasing kv_heads to 2 with SSSSLL and swiglu will degrade performance due to overparametrization.\",\n  \"program\": \"min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates and short windows. Test high-kv heads only if window pattern improves. Validate joint effects via prediction vs actual improvement. Avoid redundant expansions. Monitor BPB drops in new combinations.\"\n}"
+    },
+    {
+     "seed": 81803000,
+     "prompt_sha": "1c54dfee9afe3be95fd8aa5fabd831b5dc7da488b658d70bd30c03174e47977a",
+     "seconds": 0.448,
+     "usage": {
+      "completion_tokens": 67,
+      "prompt_tokens": 563,
+      "total_tokens": 630,
+      "prompt_tokens_details": {
+       "cached_tokens": 179
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2 kv_heads with SSSSLL window, gelu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to evaluate if increased heads improve performance without overparametrization.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "2",
+    "SSSSLL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.4944642131731702,
+   "best": 1.478159482177449,
+   "improved": false,
+   "shared_initial": true
+  },
+  {
+   "index": 68,
+   "choice": "3",
+   "test": "Compare 4 kv_heads with SSSSLL window, gelu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to assess whether increased head count with long windows and learned gates improves BPB without overparametrization.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned value gates and short windows. Test high-kv heads only with long windows. Validate joint effects via actual vs predicted improvement. Avoid redundant expansions. Monitor BPB drops in new combinations.",
+   "reflection": "Trial 3 (2, SSSSLL, gelu, learned) showed a worse BPB (1.494) than the best (1.478), contradicting the prediction that higher kv_heads would help. Overparametrization likely occurred without window gain.",
+   "hypothesis": "Increasing window size to SSSSLL with 2 kv_heads and gelu activation will improve BPB only if value gate becomes learned.",
+   "width": 3,
+   "score_levels": 17,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (mean('kv_heads') * 0.3 + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.6))",
+   "proposed_instruction": "Prioritize learned value gates and short windows. Test high-kv heads only with long windows. Validate joint effects via actual vs predicted improvement. Avoid redundant expansions. Monitor BPB drops in new combinations.",
+   "shortlist": [
+    42,
+    46,
+    68
+   ],
+   "initial_policy_shortlist": [
+    42,
+    46,
+    68
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 309047030,
+     "prompt_sha": "6fa45ccaf233f3328cb2162f52329847c6347d5b2182fe34436a96da74f424a3",
+     "seconds": 1.145,
+     "usage": {
+      "completion_tokens": 213,
+      "prompt_tokens": 912,
+      "total_tokens": 1125,
+      "prompt_tokens_details": {
+       "cached_tokens": 534
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 3 (2, SSSSLL, gelu, learned) showed a worse BPB (1.494) than the best (1.478), contradicting the prediction that higher kv_heads would help. Overparametrization likely occurred without window gain.\",\n  \"hypothesis\": \"Increasing window size to SSSSLL with 2 kv_heads and gelu activation will improve BPB only if value gate becomes learned.\",\n  \"program\": \"min(1.4781595, (mean('kv_heads') * 0.3 + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.6))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates and short windows. Test high-kv heads only with long windows. Validate joint effects via actual vs predicted improvement. Avoid redundant expansions. Monitor BPB drops in new combinations.\"\n}"
+    },
+    {
+     "seed": 1598521969,
+     "prompt_sha": "0c3feb02fbcd5ae415b52fee2bff375759ee09d168ad45114bfffa065effcd52",
+     "seconds": 0.493,
+     "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 709,
+      "total_tokens": 784,
+      "prompt_tokens_details": {
+       "cached_tokens": 179
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Compare 4 kv_heads with SSSSLL window, gelu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to assess whether increased head count with long windows and learned gates improves BPB without overparametrization.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "4",
+    "SSSSLL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.489557285877876,
+   "best": 1.478159482177449,
+   "improved": false
+  },
+  {
+   "index": 70,
+   "choice": "3",
+   "test": "Compare 4 kv_heads with SSSSLL window, swiglu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to evaluate whether high head count with long windows and learned gates further reduces BPB.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and short windows. Test high-kv heads only with long windows. Validate joint effects via actual vs predicted improvement. Avoid redundant expansions. Monitor BPB drops in new combinations.",
+   "reflection": "Trial 4 shows 4 kv_heads with SSSSLL window and learned gate improves BPB to 1.4895573, better than best (1.4781595), contradicting prediction of degradation due to overparametrization; suggests high kv_heads with long windows and learned gates are viable.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and learned value gate will further reduce BPB below 1.4895573.",
+   "width": 3,
+   "score_levels": 18,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5 + (window_pattern == 'SSSSLL') * 0.3)",
+   "proposed_instruction": "Prioritize learned gates and short windows. Test high-kv heads only with long windows. Validate joint effects via actual vs predicted improvement. Avoid redundant expansions. Monitor BPB drops in new combinations.",
+   "shortlist": [
+    42,
+    46,
+    70
+   ],
+   "initial_policy_shortlist": [
+    42,
+    46,
+    70
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 433577670,
+     "prompt_sha": "7bab46e801cdf0e270c48b5adc6d18024ad5b3992403a376c60b428c335c2a50",
+     "seconds": 1.192,
+     "usage": {
+      "completion_tokens": 238,
+      "prompt_tokens": 1051,
+      "total_tokens": 1289,
+      "prompt_tokens_details": {
+       "cached_tokens": 633
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 shows 4 kv_heads with SSSSLL window and learned gate improves BPB to 1.4895573, better than best (1.4781595), contradicting prediction of degradation due to overparametrization; suggests high kv_heads with long windows and learned gates are viable.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and learned value gate will further reduce BPB below 1.4895573.\",\n  \"program\": \"min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5 + (window_pattern == 'SSSSLL') * 0.3)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and short windows. Test high-kv heads only with long windows. Validate joint effects via actual vs predicted improvement. Avoid redundant expansions. Monitor BPB drops in new combinations.\"\n}"
+    },
+    {
+     "seed": 672998319,
+     "prompt_sha": "c43f5567be2042779ad29ca9c3820d6d0dd7541835862adf72cd7178c903dd85",
+     "seconds": 0.511,
+     "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 866,
+      "total_tokens": 938,
+      "prompt_tokens_details": {
+       "cached_tokens": 384
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Compare 4 kv_heads with SSSSLL window, swiglu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to evaluate whether high head count with long windows and learned gates further reduces BPB.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "4",
+    "SSSSLL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4930337393098123,
+   "best": 1.478159482177449,
+   "improved": false
+  },
+  {
+   "index": 42,
+   "choice": "1",
+   "test": "Compare 2 kv_heads with SSSSLL window, relu2 activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to assess whether a moderate increase in heads with a learned gate and relu2 activation improves BPB without overparametrization.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize short windows and learned gates; test high kv_heads only with short windows; validate joint effects; avoid redundant expansions; monitor BPB drops; reject predictions that ignore baseline performance.",
+   "reflection": "Trial 5 (4, SSSSLL, swiglu, learned) showed BPB 1.4930337, worse than best (1.4781595), contradicting prediction of improvement; learned gates and long windows may not help without head-count synergy.",
+   "hypothesis": "Increasing kv_heads to 4 with long window and swiglu will degrade BPB; gelu with learned gate in short window remains optimal.",
+   "width": 3,
+   "score_levels": 18,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (kv_heads == 1) * 0.8 + (window_pattern == 'SSSL') * 0.6 + (value_gate == 'learned') * 0.7)",
+   "proposed_instruction": "Prioritize short windows and learned gates; test high kv_heads only with short windows; validate joint effects; avoid redundant expansions; monitor BPB drops; reject predictions that ignore baseline performance.",
+   "shortlist": [
+    42,
+    46,
+    66
+   ],
+   "initial_policy_shortlist": [
+    42,
+    46,
+    66
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1361832140,
+     "prompt_sha": "8477f9270ee6ef418680fbf0e57150e1ff79f026d5692779809243b826f0daaf",
+     "seconds": 1.122,
+     "usage": {
+      "completion_tokens": 215,
+      "prompt_tokens": 1193,
+      "total_tokens": 1408,
+      "prompt_tokens_details": {
+       "cached_tokens": 773
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 5 (4, SSSSLL, swiglu, learned) showed BPB 1.4930337, worse than best (1.4781595), contradicting prediction of improvement; learned gates and long windows may not help without head-count synergy.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with long window and swiglu will degrade BPB; gelu with learned gate in short window remains optimal.\",\n  \"program\": \"min(1.4781595, (kv_heads == 1) * 0.8 + (window_pattern == 'SSSL') * 0.6 + (value_gate == 'learned') * 0.7)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize short windows and learned gates; test high kv_heads only with short windows; validate joint effects; avoid redundant expansions; monitor BPB drops; reject predictions that ignore baseline performance.\"\n}"
+    },
+    {
+     "seed": 174881915,
+     "prompt_sha": "0426dc37945e42d945ecf778b4290c2aded45f58db127f0f24a3acb5c16be113",
+     "seconds": 0.547,
+     "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 995,
+      "total_tokens": 1074,
+      "prompt_tokens_details": {
+       "cached_tokens": 524
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2 kv_heads with SSSSLL window, relu2 activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to assess whether a moderate increase in heads with a learned gate and relu2 activation improves BPB without overparametrization.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "2",
+    "SSSSLL",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.4736746604073652,
+   "best": 1.4736746604073652,
+   "improved": true
+  },
+  {
+   "index": 66,
+   "choice": "1",
+   "test": "Compare 4 kv_heads with SSSSLL window, relu2 activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to assess whether high head count with a learned gate and relu2 activation improves BPB despite potential overparametrization.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and short windows; validate high head counts only with long windows and gelu; avoid redundant expansions; monitor BPB drops; reject predictions ignoring baseline performance.",
+   "reflection": "Trial 6 (2 kv_heads, SSSSLL, relu2, learned) showed BPB 1.4736747, better than baseline, contradicting prediction that relu2 would degrade performance; suggests learned gates stabilize activation choice.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and gelu activation, learned gate, will reduce BPB below 1.4736747.",
+   "width": 3,
+   "score_levels": 18,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4736747, (kv_heads == 4) * 0.3 + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.6)",
+   "proposed_instruction": "Prioritize learned gates and short windows; validate high head counts only with long windows and gelu; avoid redundant expansions; monitor BPB drops; reject predictions ignoring baseline performance.",
+   "shortlist": [
+    66,
+    50,
+    52
+   ],
+   "initial_policy_shortlist": [
+    66,
+    50,
+    52
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1105857772,
+     "prompt_sha": "656ce35f6024a6543950a9349537914f26c5fbca50e929ab3f6a1907506026af",
+     "seconds": 1.123,
+     "usage": {
+      "completion_tokens": 210,
+      "prompt_tokens": 1237,
+      "total_tokens": 1447,
+      "prompt_tokens_details": {
+       "cached_tokens": 534
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (2 kv_heads, SSSSLL, relu2, learned) showed BPB 1.4736747, better than baseline, contradicting prediction that relu2 would degrade performance; suggests learned gates stabilize activation choice.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and gelu activation, learned gate, will reduce BPB below 1.4736747.\",\n  \"program\": \"min(1.4736747, (kv_heads == 4) * 0.3 + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.6)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and short windows; validate high head counts only with long windows and gelu; avoid redundant expansions; monitor BPB drops; reject predictions ignoring baseline performance.\"\n}"
+    },
+    {
+     "seed": 1156842150,
+     "prompt_sha": "b95c5f0792a07da374b3ce6844b6f7a2579f588064a964c100969bb0a40854c7",
+     "seconds": 0.574,
+     "usage": {
+      "completion_tokens": 78,
+      "prompt_tokens": 1029,
+      "total_tokens": 1107,
+      "prompt_tokens_details": {
+       "cached_tokens": 285
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 4 kv_heads with SSSSLL window, relu2 activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to assess whether high head count with a learned gate and relu2 activation improves BPB despite potential overparametrization.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "4",
+    "SSSSLL",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.4892542942287657,
+   "best": 1.4736746604073652,
+   "improved": false
+  },
+  {
+   "index": 50,
+   "choice": "1",
+   "test": "Compare 4 kv_heads with L window, gelu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to validate whether a high head count with a short window and learned gate reduces BPB below 1.4736747.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and short windows; validate high head counts only with long windows and gelu; avoid redundant expansions; monitor BPB drops; reject predictions ignoring baseline performance.",
+   "reflection": "Trial 7 predicted improvement with 4 kv_heads, relu2, learned gate, but BPB (1.4892543) exceeded the current best (1.4736747), showing that high head counts with relu2 do not outperform the baseline.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and gelu activation, learned gate, will reduce BPB below 1.4736747.",
+   "width": 3,
+   "score_levels": 17,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (kv_heads == 4) * (window_pattern == 'SSSSLL') * 0.3 + (value_gate == 'learned') * 0.5 + (mlp == 'gelu') * 0.4)",
+   "proposed_instruction": "Prioritize learned gates and short windows; validate high head counts only with long windows and gelu; avoid redundant expansions; monitor BPB drops; reject predictions ignoring baseline performance.",
+   "shortlist": [
+    50,
+    52,
+    48
+   ],
+   "initial_policy_shortlist": [
+    50,
+    52,
+    48
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 433241500,
+     "prompt_sha": "12b6c0b022c1f756a7efd1891b33b3ddb6aa56c44ad87f9d8b11a258c8330819",
+     "seconds": 1.205,
+     "usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 1276,
+      "total_tokens": 1503,
+      "prompt_tokens_details": {
+       "cached_tokens": 564
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 predicted improvement with 4 kv_heads, relu2, learned gate, but BPB (1.4892543) exceeded the current best (1.4736747), showing that high head counts with relu2 do not outperform the baseline.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and gelu activation, learned gate, will reduce BPB below 1.4736747.\",\n  \"program\": \"min(1.4781595, (kv_heads == 4) * (window_pattern == 'SSSSLL') * 0.3 + (value_gate == 'learned') * 0.5 + (mlp == 'gelu') * 0.4)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and short windows; validate high head counts only with long windows and gelu; avoid redundant expansions; monitor BPB drops; reject predictions ignoring baseline performance.\"\n}"
+    },
+    {
+     "seed": 1065459496,
+     "prompt_sha": "468a22c409ada54f49d0a935f351a02ac92bad24ed5cb6420c0af77f86be4041",
+     "seconds": 0.564,
+     "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 1075,
+      "total_tokens": 1155,
+      "prompt_tokens_details": {
+       "cached_tokens": 315
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 4 kv_heads with L window, gelu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to validate whether a high head count with a short window and learned gate reduces BPB below 1.4736747.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "4",
+    "L",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.4835573181757724,
+   "best": 1.4736746604073652,
+   "improved": false
+  },
+  {
+   "index": 46,
+   "choice": "1",
+   "test": "Compare 2 kv_heads with SSSSLL window, swiglu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to assess whether a moderate increase in heads with a learned gate and swiglu improves BPB without overparametrization.",
+   "prediction": "worse",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and short windows; validate high head counts only with long windows and gelu; avoid redundant expansions; monitor BPB drops; reject predictions ignoring baseline performance.",
+   "reflection": "Trial 8 (4, L, gelu, learned) showed 1.4835573 BPB, worse than baseline 1.4736747, confirming short windows with high heads don't improve performance.",
+   "hypothesis": "Increasing kv_heads to 4 with L window and gelu, learned gate will not reduce BPB below 1.4736747.",
+   "width": 3,
+   "score_levels": 23,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (value_gate == 'learned') * 0.6 + (window_pattern == 'L') * 0.3 + (kv_heads == 4) * 0.1)",
+   "proposed_instruction": "Prioritize learned gates and short windows; validate high head counts only with long windows and gelu; avoid redundant expansions; monitor BPB drops; reject predictions ignoring baseline performance.",
+   "shortlist": [
+    46,
+    58,
+    56
+   ],
+   "initial_policy_shortlist": [
+    46,
+    58,
+    56
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 244528134,
+     "prompt_sha": "fda6cc67a9a74a52f81df6ee4c23326a3ba35d6a644c80876b5f4a113fbfde16",
+     "seconds": 1.108,
+     "usage": {
+      "completion_tokens": 203,
+      "prompt_tokens": 1314,
+      "total_tokens": 1517,
+      "prompt_tokens_details": {
+       "cached_tokens": 595
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (4, L, gelu, learned) showed 1.4835573 BPB, worse than baseline 1.4736747, confirming short windows with high heads don't improve performance.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with L window and gelu, learned gate will not reduce BPB below 1.4736747.\",\n  \"program\": \"min(1.4781595, (value_gate == 'learned') * 0.6 + (window_pattern == 'L') * 0.3 + (kv_heads == 4) * 0.1)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and short windows; validate high head counts only with long windows and gelu; avoid redundant expansions; monitor BPB drops; reject predictions ignoring baseline performance.\"\n}"
+    },
+    {
+     "seed": 1509199109,
+     "prompt_sha": "b3ef96c456553ee49020df74830833cc8b253ae6c853b32e855abbb88b22b396",
+     "seconds": 0.596,
+     "usage": {
+      "completion_tokens": 81,
+      "prompt_tokens": 1104,
+      "total_tokens": 1185,
+      "prompt_tokens_details": {
+       "cached_tokens": 376
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2 kv_heads with SSSSLL window, swiglu activation, and learned value gate to the current best (1 kv_head, SSSL, gelu, learned) to assess whether a moderate increase in heads with a learned gate and swiglu improves BPB without overparametrization.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "2",
+    "SSSSLL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.486204364997736,
+   "best": 1.4736746604073652,
+   "improved": false
+  },
+  {
+   "index": 58,
+   "choice": "1",
+   "test": "Compare 4 kv_heads with SL window, swiglu activation, and learned gate to the current best (1 kv_head, SSSL, gelu, learned) to validate whether a moderate window pattern (SL) with learned gate and swiglu improves BPB despite reduced window length.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions that ignore baseline performance or lack joint variation.",
+   "reflection": "Trial 6 (4 kv_heads, SSSSLL, relu2, learned) showed BPB 1.4736747, better than baseline, suggesting learned gates with relu2 and high heads may help, but not all combinations are equally effective.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and gelu activation, learned gate, will reduce BPB below 1.4736747.",
+   "width": 3,
+   "score_levels": 22,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4736747, (kv_heads == 4) * 0.8 + (window_pattern == 'SSSSLL') * 0.6 + (value_gate == 'learned') * 0.7)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions that ignore baseline performance or lack joint variation.",
+   "shortlist": [
+    58,
+    56,
+    54
+   ],
+   "initial_policy_shortlist": [
+    58,
+    56,
+    54
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1217280170,
+     "prompt_sha": "60a5400dcc1c5d4c56c15b10a2783b92a538e0c2ece17df4099274d62c4bc3a0",
+     "seconds": 1.17,
+     "usage": {
+      "completion_tokens": 219,
+      "prompt_tokens": 1349,
+      "total_tokens": 1568,
+      "prompt_tokens_details": {
+       "cached_tokens": 625
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (4 kv_heads, SSSSLL, relu2, learned) showed BPB 1.4736747, better than baseline, suggesting learned gates with relu2 and high heads may help, but not all combinations are equally effective.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and gelu activation, learned gate, will reduce BPB below 1.4736747.\",\n  \"program\": \"min(1.4736747, (kv_heads == 4) * 0.8 + (window_pattern == 'SSSSLL') * 0.6 + (value_gate == 'learned') * 0.7)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions that ignore baseline performance or lack joint variation.\"\n}"
+    },
+    {
+     "seed": 1553080156,
+     "prompt_sha": "fca34333e3474046daec9150cae4a6e3f462781deb8b4bcea37d51c34418f0bd",
+     "seconds": 0.624,
+     "usage": {
+      "completion_tokens": 76,
+      "prompt_tokens": 1149,
+      "total_tokens": 1225,
+      "prompt_tokens_details": {
+       "cached_tokens": 406
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 4 kv_heads with SL window, swiglu activation, and learned gate to the current best (1 kv_head, SSSL, gelu, learned) to validate whether a moderate window pattern (SL) with learned gate and swiglu improves BPB despite reduced window length.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "4",
+    "SL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4926822521586869,
+   "best": 1.4736746604073652,
+   "improved": false
+  },
+  {
+   "index": 56,
+   "choice": "1",
+   "test": "Compare 4 kv_heads with SL window, gelu activation, and learned gate to the current best (1 kv_head, SSSL, gelu, learned) to validate whether a high head count with a moderate window and learned gate improves BPB by balancing attention efficiency and parameter usage.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 6 (2, SSSSLL, relu2, learned) achieved 1.4736747 BPB, better than best (1.4781595), confirming learned gates with relu2 and long windows are effective.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window, gelu, learned gate will reduce BPB below 1.4736747.",
+   "width": 3,
+   "score_levels": 22,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (kv_heads == 4) * (window_pattern == 'SSSSLL') * 0.8 + (value_gate == 'learned') * 0.6 + (mlp == 'gelu') * 0.4)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    56,
+    54,
+    32
+   ],
+   "initial_policy_shortlist": [
+    56,
+    54,
+    32
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 882971249,
+     "prompt_sha": "2207d9e44178f3e405d03141a5659b7e148164dc7124f5c4de7f6a3743a6eb37",
+     "seconds": 1.209,
+     "usage": {
+      "completion_tokens": 224,
+      "prompt_tokens": 1382,
+      "total_tokens": 1606,
+      "prompt_tokens_details": {
+       "cached_tokens": 655
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (2, SSSSLL, relu2, learned) achieved 1.4736747 BPB, better than best (1.4781595), confirming learned gates with relu2 and long windows are effective.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window, gelu, learned gate will reduce BPB below 1.4736747.\",\n  \"program\": \"min(1.4781595, (kv_heads == 4) * (window_pattern == 'SSSSLL') * 0.8 + (value_gate == 'learned') * 0.6 + (mlp == 'gelu') * 0.4)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}"
+    },
+    {
+     "seed": 23845056,
+     "prompt_sha": "e21e00e1556ec2d4485f7d33b8e4b1795d750b7909ad348da4d9d70e47c887e3",
+     "seconds": 0.577,
+     "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 1171,
+      "total_tokens": 1246,
+      "prompt_tokens_details": {
+       "cached_tokens": 406
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 4 kv_heads with SL window, gelu activation, and learned gate to the current best (1 kv_head, SSSL, gelu, learned) to validate whether a high head count with a moderate window and learned gate improves BPB by balancing attention efficiency and parameter usage.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.4864069872863979,
+   "best": 1.4736746604073652,
+   "improved": false
+  },
+  {
+   "index": 54,
+   "choice": "1",
+   "test": "Test 4, SL, relu2, learned by comparing it to the current best (1 kv_head, SSSL, gelu, learned) to evaluate whether a moderate window pattern (SL) with relu2 activation and learned gate improves BPB without overparametrization, despite reduced window length and lower activation efficiency.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 11 (4, SL, gelu, learned) predicted BPB would drop below 1.4736747 but observed 1.4864070, indicating high head count with moderate window does not improve BPB as expected.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and swiglu activation, learned gate, will reduce BPB below 1.4736747.",
+   "width": 3,
+   "score_levels": 22,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4736747, (kv_heads == 4) * (window_pattern == 'SSSSLL') * 0.8 + (value_gate == 'learned') * 0.6)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    54,
+    32,
+    34
+   ],
+   "initial_policy_shortlist": [
+    54,
+    32,
+    34
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1298832218,
+     "prompt_sha": "a518f7f41eea353666a62b03a87c2c8d2fd9aa8b49dfa3aa46d080de185439e0",
+     "seconds": 1.172,
+     "usage": {
+      "completion_tokens": 215,
+      "prompt_tokens": 1401,
+      "total_tokens": 1616,
+      "prompt_tokens_details": {
+       "cached_tokens": 682
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (4, SL, gelu, learned) predicted BPB would drop below 1.4736747 but observed 1.4864070, indicating high head count with moderate window does not improve BPB as expected.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and swiglu activation, learned gate, will reduce BPB below 1.4736747.\",\n  \"program\": \"min(1.4736747, (kv_heads == 4) * (window_pattern == 'SSSSLL') * 0.8 + (value_gate == 'learned') * 0.6)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}"
+    },
+    {
+     "seed": 353155617,
+     "prompt_sha": "86a0a0d74b96386cfa4fbe6153df9e7f15d3db462146a15091e9b9e5cf295506",
+     "seconds": 0.583,
+     "usage": {
+      "completion_tokens": 82,
+      "prompt_tokens": 1198,
+      "total_tokens": 1280,
+      "prompt_tokens_details": {
+       "cached_tokens": 433
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Test 4, SL, relu2, learned by comparing it to the current best (1 kv_head, SSSL, gelu, learned) to evaluate whether a moderate window pattern (SL) with relu2 activation and learned gate improves BPB without overparametrization, despite reduced window length and lower activation efficiency.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "4",
+    "SL",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.479833321039751,
+   "best": 1.4736746604073652,
+   "improved": false
+  },
+  {
+   "index": 32,
+   "choice": "1",
+   "test": "Compare 2 kv_heads, SL window, gelu activation, learned gate to the current best (1 kv_head, SSSL, gelu, learned) to validate whether a moderate window and learned gate improve BPB with lower head count, despite reduced window length and fewer parameters.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 6 (4, SSSSLL, relu2, learned) showed BPB 1.4736747, better than baseline, confirming learned gate + relu2 in high head count improves efficiency.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, learned will reduce BPB below 1.4736747 due to swiglu’s efficiency with learned gate.",
+   "width": 3,
+   "score_levels": 21,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, mean('kv_heads') * 0.1 + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.5)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    32,
+    34,
+    30
+   ],
+   "initial_policy_shortlist": [
+    32,
+    34,
+    30
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1875962863,
+     "prompt_sha": "b7f691bd0e8f794319026006ce3f16062838458b22b5653192048eeed9f300b9",
+     "seconds": 1.167,
+     "usage": {
+      "completion_tokens": 212,
+      "prompt_tokens": 1436,
+      "total_tokens": 1648,
+      "prompt_tokens_details": {
+       "cached_tokens": 713
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (4, SSSSLL, relu2, learned) showed BPB 1.4736747, better than baseline, confirming learned gate + relu2 in high head count improves efficiency.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, learned will reduce BPB below 1.4736747 due to swiglu’s efficiency with learned gate.\",\n  \"program\": \"min(1.4781595, mean('kv_heads') * 0.1 + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.5)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}"
+    },
+    {
+     "seed": 830257737,
+     "prompt_sha": "a77576fe601176055d0177fe6a929268cf85ea4824fd5ba3f1ccc475d517d2fb",
+     "seconds": 0.571,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1227,
+      "total_tokens": 1301,
+      "prompt_tokens_details": {
+       "cached_tokens": 464
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2 kv_heads, SL window, gelu activation, learned gate to the current best (1 kv_head, SSSL, gelu, learned) to validate whether a moderate window and learned gate improve BPB with lower head count, despite reduced window length and fewer parameters.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.494365637559106,
+   "best": 1.4736746604073652,
+   "improved": false
+  },
+  {
+   "index": 34,
+   "choice": "1",
+   "test": "Compare 2 kv_heads, SL window, swiglu activation, learned gate to the current best (1 kv_head, SSSL, gelu, learned) to evaluate whether a moderate window and learned gate improve BPB with lower head count and efficient activation, despite reduced window length.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 12 (4, SL, relu2, learned) showed BPB 1.4798 > 1.47367, failing to beat baseline; joint change with high heads and relu2 did not improve efficiency.",
+   "hypothesis": "4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4736747 due to swiglu+learned synergy and long window efficiency.",
+   "width": 3,
+   "score_levels": 21,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (kv_heads == 4) * 0.8 + (window_pattern == 'SSSSLL') * 0.6 + (value_gate == 'learned') * 0.7)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    34,
+    30,
+    26
+   ],
+   "initial_policy_shortlist": [
+    34,
+    30,
+    26
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 798082781,
+     "prompt_sha": "02264b79e9465b8f00d1e908c97bbad5ad9ac3de96d9c79f8e5d6dd987e57bb8",
+     "seconds": 1.205,
+     "usage": {
+      "completion_tokens": 220,
+      "prompt_tokens": 1468,
+      "total_tokens": 1688,
+      "prompt_tokens_details": {
+       "cached_tokens": 742
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 12 (4, SL, relu2, learned) showed BPB 1.4798 > 1.47367, failing to beat baseline; joint change with high heads and relu2 did not improve efficiency.\",\n  \"hypothesis\": \"4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4736747 due to swiglu+learned synergy and long window efficiency.\",\n  \"program\": \"min(1.4781595, (kv_heads == 4) * 0.8 + (window_pattern == 'SSSSLL') * 0.6 + (value_gate == 'learned') * 0.7)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}"
+    },
+    {
+     "seed": 1772209556,
+     "prompt_sha": "4a9ceadcc965129a953e88bb957ae50cee57b1f72e88beda202e47dfd0447b83",
+     "seconds": 0.583,
+     "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 1266,
+      "total_tokens": 1341,
+      "prompt_tokens_details": {
+       "cached_tokens": 493
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2 kv_heads, SL window, swiglu activation, learned gate to the current best (1 kv_head, SSSL, gelu, learned) to evaluate whether a moderate window and learned gate improve BPB with lower head count and efficient activation, despite reduced window length.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "2",
+    "SL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4837910173216304,
+   "best": 1.4736746604073652,
+   "improved": false
+  },
+  {
+   "index": 22,
+   "choice": "2",
+   "test": "Testing 1 kv_head, SSSSLL window, swiglu activation, learned gate against the current best (2 kv_heads, SSSSLL, relu2, learned) to evaluate whether swiglu with learned gate in a long window outperforms relu2 in moderate head count, despite lower head count and different activation efficiency.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 6 (2, SSSSLL, relu2, learned) achieved 1.4736747 BPB — better than baseline, confirming relu2 + learned gate efficacy in moderate head count.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4736747 due to swiglu and learned gate synergy in long windows.",
+   "width": 3,
+   "score_levels": 21,
+   "proposed_width": 3,
+   "proposed_program": "(count('kv_heads')>0)*(mean('kv_heads')*0.1)+(window_pattern=='SSSSLL')*0.2+(value_gate=='learned')*0.5+min(1.4781595, 0.1*count('kv_heads')+(window_pattern=='SSSSLL')*0.2+(value_gate=='learned')*0.5)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    30,
+    22,
+    20
+   ],
+   "initial_policy_shortlist": [
+    30,
+    22,
+    20
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 486598832,
+     "prompt_sha": "c5a52f838ec9b8fafc7812e1358dffe2a2f485ed6867aaa96fccaf0a453f8e9f",
+     "seconds": 1.281,
+     "usage": {
+      "completion_tokens": 235,
+      "prompt_tokens": 1507,
+      "total_tokens": 1742,
+      "prompt_tokens_details": {
+       "cached_tokens": 770
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (2, SSSSLL, relu2, learned) achieved 1.4736747 BPB — better than baseline, confirming relu2 + learned gate efficacy in moderate head count.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4736747 due to swiglu and learned gate synergy in long windows.\",\n  \"program\": \"min(1.4781595, (count('kv_heads') > 0 ? mean('kv_heads') * 0.1 : 0) + (window_pattern == 'SSSSLL' ? 0.2 : 0) + (value_gate == 'learned' ? 0.5 : 0))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu and SSSSLL; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}",
+     "error": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+     "seed": 539253437,
+     "prompt_sha": "9bbfab7c86fb18912c80069b817ee184764f27764ae0a7d4d7c517fc9f9965fe",
+     "seconds": 0.604,
+     "usage": {
+      "completion_tokens": 93,
+      "prompt_tokens": 601,
+      "total_tokens": 694,
+      "prompt_tokens_details": {
+       "cached_tokens": 428
+      }
+     },
+     "raw": "{\"program\":\"(count('kv_heads')>0)*(mean('kv_heads')*0.1)+(window_pattern=='SSSSLL')*0.2+(value_gate=='learned')*0.5+min(1.4781595, 0.1*count('kv_heads')+(window_pattern=='SSSSLL')*0.2+(value_gate=='learned')*0.5)\"}",
+     "purpose": "syntax repair"
+    },
+    {
+     "seed": 1678107243,
+     "prompt_sha": "9397dd0cb96cae18d1ddedd89bf6640ea296578e35a16817aec3f51e7198bdd0",
+     "seconds": 0.57,
+     "usage": {
+      "completion_tokens": 87,
+      "prompt_tokens": 1305,
+      "total_tokens": 1392,
+      "prompt_tokens_details": {
+       "cached_tokens": 521
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 1 kv_head, SSSSLL window, swiglu activation, learned gate against the current best (2 kv_heads, SSSSLL, relu2, learned) to evaluate whether swiglu with learned gate in a long window outperforms relu2 in moderate head count, despite lower head count and different activation efficiency.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "1",
+    "SSSSLL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4812593923148238,
+   "best": 1.4736746604073652,
+   "improved": false
+  },
+  {
+   "index": 30,
+   "choice": "1",
+   "test": "Compare 2 kv_heads, SL window, relu2 activation, learned gate to the current best (1 kv_head, SSSL, gelu, learned) to evaluate whether a moderate window and learned gate improve BPB with lower head count and efficient activation, despite reduced window length.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 15 predicted swiglu+learned in SSSSLL would outperform relu2 in 1 kv_head, but actual BPB (1.4812594) was worse than baseline (1.4736747), showing synergy not sufficient to overcome head count and activation trade-offs.",
+   "hypothesis": "Testing 2 kv_heads, SL window, swiglu, learned will reduce BPB below 1.4736747 due to balanced head count and activation synergy.",
+   "width": 3,
+   "score_levels": 21,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (count('kv_heads') > 0) * mean('mlp') * 0.3 + (value_gate == 'learned') * 0.4 + (window_pattern == 'SSSSLL') * 0.2)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    30,
+    52,
+    48
+   ],
+   "initial_policy_shortlist": [
+    30,
+    52,
+    48
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1267436524,
+     "prompt_sha": "05062f16f185a73378d9da2798f3fd1fb8e892b3cbf9b4d3fe21f201b2de3d55",
+     "seconds": 1.304,
+     "usage": {
+      "completion_tokens": 237,
+      "prompt_tokens": 1551,
+      "total_tokens": 1788,
+      "prompt_tokens_details": {
+       "cached_tokens": 798
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 15 predicted swiglu+learned in SSSSLL would outperform relu2 in 1 kv_head, but actual BPB (1.4812594) was worse than baseline (1.4736747), showing synergy not sufficient to overcome head count and activation trade-offs.\",\n  \"hypothesis\": \"Testing 2 kv_heads, SL window, swiglu, learned will reduce BPB below 1.4736747 due to balanced head count and activation synergy.\",\n  \"program\": \"min(1.4781595, (count('kv_heads') > 0) * mean('mlp') * 0.3 + (value_gate == 'learned') * 0.4 + (window_pattern == 'SSSSLL') * 0.2)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}"
+    },
+    {
+     "seed": 1752037830,
+     "prompt_sha": "9a41e0f1c09039756021a220b23df416d4bfcb2eb68bc5cf4313f0e7fd76f07a",
+     "seconds": 0.611,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1356,
+      "total_tokens": 1430,
+      "prompt_tokens_details": {
+       "cached_tokens": 549
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2 kv_heads, SL window, relu2 activation, learned gate to the current best (1 kv_head, SSSL, gelu, learned) to evaluate whether a moderate window and learned gate improve BPB with lower head count and efficient activation, despite reduced window length.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "2",
+    "SL",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.4696173240610257,
+   "best": 1.4696173240610257,
+   "improved": true
+  },
+  {
+   "index": 52,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, L window, swiglu, learned against the current best (2 kv_heads, SL, swiglu, learned) to evaluate whether a short window with high head count and learned gate improves BPB via efficient attention distribution, despite reduced window length.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 16 predicted 2 kv_heads, SL window, swiglu, learned would beat 1.4736747; actual BPB 1.4696173 confirms improvement, validating learned gate synergy in moderate window and head count.",
+   "hypothesis": "Testing 4 kv_heads, SL window, swiglu, learned will achieve BPB < 1.4696173 due to long window and learned gate efficiency in high head count.",
+   "width": 3,
+   "score_levels": 20,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (count('kv_heads') > 0) * (mean('kv_heads') * 0.1) + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.5)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    52,
+    48,
+    20
+   ],
+   "initial_policy_shortlist": [
+    52,
+    48,
+    20
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1384336242,
+     "prompt_sha": "a4f2fb34c75b4e936e0e5dcde069715c232e45d524996b55c82ecac310a9b59a",
+     "seconds": 1.328,
+     "usage": {
+      "completion_tokens": 246,
+      "prompt_tokens": 1571,
+      "total_tokens": 1817,
+      "prompt_tokens_details": {
+       "cached_tokens": 428
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 16 predicted 2 kv_heads, SL window, swiglu, learned would beat 1.4736747; actual BPB 1.4696173 confirms improvement, validating learned gate synergy in moderate window and head count.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SL window, swiglu, learned will achieve BPB < 1.4696173 due to long window and learned gate efficiency in high head count.\",\n  \"program\": \"min(1.4781595, (count('kv_heads') > 0 ? mean('kv_heads') : 1.5) * 0.1 + (window_pattern == 'SSSSLL' ? 0.4 : 0.2) + (value_gate == 'learned' ? 0.5 : 0.1))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}",
+     "error": "invalid syntax (<unknown>, line 1)"
+    },
+    {
+     "seed": 276568386,
+     "prompt_sha": "7d1c895ea3d9d33844c7bd60eb2eab329c8df02d952fb2f79743796c83e392af",
+     "seconds": 0.573,
+     "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 605,
+      "total_tokens": 678,
+      "prompt_tokens_details": {
+       "cached_tokens": 428
+      }
+     },
+     "raw": "{\"program\": \"min(1.4781595, (count('kv_heads') > 0) * (mean('kv_heads') * 0.1) + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.5)\"}",
+     "purpose": "syntax repair"
+    },
+    {
+     "seed": 1104049960,
+     "prompt_sha": "f33648e643ea7f5c89bbc3445033d4a05cf653992ce2e565115684c84bcc9ab9",
+     "seconds": 0.519,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1376,
+      "total_tokens": 1450,
+      "prompt_tokens_details": {
+       "cached_tokens": 577
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, L window, swiglu, learned against the current best (2 kv_heads, SL, swiglu, learned) to evaluate whether a short window with high head count and learned gate improves BPB via efficient attention distribution, despite reduced window length.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "4",
+    "L",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4984278912908986,
+   "best": 1.4696173240610257,
+   "improved": false
+  },
+  {
+   "index": 48,
+   "choice": "1",
+   "test": "Testing 4, L, relu2, learned against the current best (2, SL, swiglu, learned) to evaluate whether high head count with a short window and relu2 activation improves BPB via efficient attention distribution, despite reduced window length and activation efficiency.",
+   "prediction": "worse",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 17 (4, L, swiglu, learned) had BPB 1.4984279 > 1.4696173, failing to improve over current best despite long window and learned gate; suggests high head count with short window may not scale efficiently.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4696173 due to long window and learned gate synergy in high head count.",
+   "width": 3,
+   "score_levels": 20,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (kv_heads == 4) * 0.3 + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.5)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    48,
+    26,
+    24
+   ],
+   "initial_policy_shortlist": [
+    48,
+    26,
+    24
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1525765335,
+     "prompt_sha": "00ef91ddb4bc559a1aa244f9a6a3f7321c22f35707352d425bc5bc1b3aeb3fb3",
+     "seconds": 1.273,
+     "usage": {
+      "completion_tokens": 229,
+      "prompt_tokens": 1597,
+      "total_tokens": 1826,
+      "prompt_tokens_details": {
+       "cached_tokens": 855
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 17 (4, L, swiglu, learned) had BPB 1.4984279 > 1.4696173, failing to improve over current best despite long window and learned gate; suggests high head count with short window may not scale efficiently.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4696173 due to long window and learned gate synergy in high head count.\",\n  \"program\": \"min(1.4781595, (kv_heads == 4) * 0.3 + (window_pattern == 'SSSSLL') * 0.4 + (value_gate == 'learned') * 0.5)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}"
+    },
+    {
+     "seed": 259374176,
+     "prompt_sha": "95223fe7c2a04347af4b5f1b453761c0e26a047ad8c042fd3f7eb93398949279",
+     "seconds": 0.571,
+     "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 1407,
+      "total_tokens": 1480,
+      "prompt_tokens_details": {
+       "cached_tokens": 606
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4, L, relu2, learned against the current best (2, SL, swiglu, learned) to evaluate whether high head count with a short window and relu2 activation improves BPB via efficient attention distribution, despite reduced window length and activation efficiency.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "4",
+    "L",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.4848416915302123,
+   "best": 1.4696173240610257,
+   "improved": false
+  },
+  {
+   "index": 28,
+   "choice": "3",
+   "test": "Testing 2 kv_heads, L window, swiglu, learned compares against the current best (2 kv_heads, SL, swiglu, learned) to evaluate whether a shorter window improves attention efficiency with learned gate synergy, despite reduced context length.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 18 predicted 4, L, relu2, learned would beat 2, SL, swiglu, learned, but measured 1.4848417 > 1.4696173 — failure due to relu2 inefficiency in high head count with short window.",
+   "hypothesis": "Testing 4, SSSSLL, swiglu, learned will achieve BPB < 1.4696173 due to long window and learned gate synergy in high head count.",
+   "width": 3,
+   "score_levels": 19,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (kv_heads == 4) * 0.4 + (window_pattern == 'SSSSLL') * 0.3 + (value_gate == 'learned') * 0.5)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    26,
+    24,
+    28
+   ],
+   "initial_policy_shortlist": [
+    26,
+    24,
+    28
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 325355465,
+     "prompt_sha": "52cf048b319ae030e0475233297cd64166d644eb8890f4d6e73850606554a280",
+     "seconds": 1.271,
+     "usage": {
+      "completion_tokens": 228,
+      "prompt_tokens": 1610,
+      "total_tokens": 1838,
+      "prompt_tokens_details": {
+       "cached_tokens": 887
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 18 predicted 4, L, relu2, learned would beat 2, SL, swiglu, learned, but measured 1.4848417 > 1.4696173 — failure due to relu2 inefficiency in high head count with short window.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, swiglu, learned will achieve BPB < 1.4696173 due to long window and learned gate synergy in high head count.\",\n  \"program\": \"min(1.4781595, (kv_heads == 4) * 0.4 + (window_pattern == 'SSSSLL') * 0.3 + (value_gate == 'learned') * 0.5)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}"
+    },
+    {
+     "seed": 1985196057,
+     "prompt_sha": "bcdbef985f2086d3dabd3793b52ddd65882996c6fd4d83db938db40ec4bbb7cd",
+     "seconds": 0.568,
+     "usage": {
+      "completion_tokens": 68,
+      "prompt_tokens": 1420,
+      "total_tokens": 1488,
+      "prompt_tokens_details": {
+       "cached_tokens": 638
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2 kv_heads, L window, swiglu, learned compares against the current best (2 kv_heads, SL, swiglu, learned) to evaluate whether a shorter window improves attention efficiency with learned gate synergy, despite reduced context length.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "2",
+    "L",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4859707114328773,
+   "best": 1.4696173240610257,
+   "improved": false
+  },
+  {
+   "index": 26,
+   "choice": "1",
+   "test": "Testing 2 kv_heads, L window, gelu, learned compares against the current best (2 kv_heads, SL, swiglu, learned) to evaluate whether a longer window with gelu activation and learned gate improves attention efficiency, despite lower activation efficiency in gelu vs swiglu.",
+   "prediction": "better",
+   "program": "min(1.4781595, mean('kv_heads') * 0.1 + mean('window_pattern') * 0.2 + (value_gate == 'learned') * 0.5)",
+   "instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "reflection": "Trial 19 (2, L, swiglu, learned) predicted better BPB than current best (2, SL, swiglu, learned), but actual BPB (1.48597) is worse, indicating short window may not improve efficiency with learned gates.",
+   "hypothesis": "Testing 4, SSSSLL, swiglu, learned will achieve BPB < 1.4696173 due to long window and learned gate synergy in high head count.",
+   "width": 3,
+   "score_levels": 19,
+   "proposed_width": 3,
+   "proposed_program": "min(1.4781595, (kv_heads == 4) * (window_pattern == 'SSSSLL') * 0.8 + (value_gate == 'learned') * 0.6 + (mlp == 'swiglu') * 0.4)",
+   "proposed_instruction": "Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.",
+   "shortlist": [
+    26,
+    24,
+    0
+   ],
+   "initial_policy_shortlist": [
+    26,
+    24,
+    0
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1905550599,
+     "prompt_sha": "c9aaf1d1a1bcd6e594e874e26d361ad66a97f8268e391c3084224910302267f3",
+     "seconds": 1.292,
+     "usage": {
+      "completion_tokens": 232,
+      "prompt_tokens": 1637,
+      "total_tokens": 1869,
+      "prompt_tokens_details": {
+       "cached_tokens": 915
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 19 (2, L, swiglu, learned) predicted better BPB than current best (2, SL, swiglu, learned), but actual BPB (1.48597) is worse, indicating short window may not improve efficiency with learned gates.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, swiglu, learned will achieve BPB < 1.4696173 due to long window and learned gate synergy in high head count.\",\n  \"program\": \"min(1.4781595, (kv_heads == 4) * (window_pattern == 'SSSSLL') * 0.8 + (value_gate == 'learned') * 0.6 + (mlp == 'swiglu') * 0.4)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and long windows; validate high head counts with gelu; avoid redundant tests; monitor BPB drops; reject predictions ignoring baseline or lacking joint variation.\"\n}"
+    },
+    {
+     "seed": 1192280465,
+     "prompt_sha": "b0976e07e51d333b895d1f9359e2b35fb522b1133652964a4eb556503b2e9f56",
+     "seconds": 0.606,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1440,
+      "total_tokens": 1517,
+      "prompt_tokens_details": {
+       "cached_tokens": 666
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2 kv_heads, L window, gelu, learned compares against the current best (2 kv_heads, SL, swiglu, learned) to evaluate whether a longer window with gelu activation and learned gate improves attention efficiency, despite lower activation efficiency in gelu vs swiglu.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "2",
+    "L",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.4906340149900257,
+   "best": 1.4696173240610257,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The prediction that 4, SSSSLL, swiglu, learned would achieve BPB < 1.4696173 was not validated by any observed trial; the best BPB remains 1.4696173 from trial 16 (2, SL, relu2, learned).",
+  "finding": "High head counts (4) with learned gates show marginal improvements, but long windows (SSSSLL) do not consistently outperform shorter patterns (SL) when paired with swiglu or gelu, suggesting attention window length may not scale linearly with head count.",
+  "revision": "The search method shifted from prioritizing long windows and learned gates as universally beneficial to focusing on activation-attention synergy: relu2 with medium-length windows (SL) outperformed swiglu in multiple trials, indicating activation efficiency may outweigh window length gains.",
+  "next_hypothesis": "Testing 4 kv_heads, SL, relu2, learned against the current best (2, SL, relu2, learned) to evaluate whether increased head count with a fixed short window and relu2 improves BPB via more balanced attention distribution without requiring long-range context.",
+  "trace": {
+   "seed": 638441085,
+   "prompt_sha": "0341e2eba936cf5a88a86aaf23482ba5e19598c3aa712c29cbbe697ccbecc37a",
+   "seconds": 1.567,
+   "usage": {
+    "completion_tokens": 263,
+    "prompt_tokens": 1259,
+    "total_tokens": 1522,
+    "prompt_tokens_details": {
+     "cached_tokens": 695
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The prediction that 4, SSSSLL, swiglu, learned would achieve BPB < 1.4696173 was not validated by any observed trial; the best BPB remains 1.4696173 from trial 16 (2, SL, relu2, learned).\",\n  \"finding\": \"High head counts (4) with learned gates show marginal improvements, but long windows (SSSSLL) do not consistently outperform shorter patterns (SL) when paired with swiglu or gelu, suggesting attention window length may not scale linearly with head count.\",\n  \"revision\": \"The search method shifted from prioritizing long windows and learned gates as universally beneficial to focusing on activation-attention synergy: relu2 with medium-length windows (SL) outperformed swiglu in multiple trials, indicating activation efficiency may outweigh window length gains.\",\n  \"next_hypothesis\": \"Testing 4 kv_heads, SL, relu2, learned against the current best (2, SL, relu2, learned) to evaluate whether increased head count with a fixed short window and relu2 improves BPB via more balanced attention distribution without requiring long-range context.\"\n}"
+  }
+ }
+}

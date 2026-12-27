@@ -1,0 +1,10 @@
+{
+  "axes": {
+    "unique_layers": [2, 4, 6, 8, 10, 12],
+    "repeats": [1, 2, 3]
+  },
+  "sample": {
+    "unique_layers": 4,
+    "repeats": 2
+  }
+}

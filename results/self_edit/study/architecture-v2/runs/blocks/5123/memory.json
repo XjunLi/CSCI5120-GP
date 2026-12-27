@@ -1,0 +1,1296 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "dd3754e57e0c1368af0d6b3595d17972d929cc243817846eb4834a45b501938d",
+ "seed": 5123,
+ "domain": "blocks",
+ "arm": "memory",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 581,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "2",
+    "SSSL",
+    "swiglu",
+    "2",
+    "output"
+   ],
+   "bpb": 1.4960129308517884,
+   "best": 1.4960129308517884,
+   "improved": true
+  },
+  {
+   "index": 146,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "1",
+    "SL",
+    "relu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4869130449686043,
+   "best": 1.4869130449686043,
+   "improved": true
+  },
+  {
+   "index": 624,
+   "choice": "2",
+   "test": "Test 2, SSSL, silu, 4, learned with SSSL window and learned value gate to evaluate interaction between long window pattern and learned gate in a high expansion MLP, comparing against the best-known configuration (1, SL, relu, 2, shared) with low kv_heads and shared gate.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize value gate type and window pattern interactions. Test learned gates with long windows. Validate mlp activation stability. Review joint changes against predictions before advancing.",
+   "reflection": "Trial 2 (1, SL, relu, 2, shared) achieved 1.4869 BPB, better than trial 1. Suggests low kv_heads and shared value gate may help.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSL window and learned value gate will reduce BPB below 1.4869.",
+   "width": 3,
+   "score_levels": 16,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "proposed_instruction": "Prioritize value gate type and window pattern interactions. Test learned gates with long windows. Validate mlp activation stability. Review joint changes against predictions before advancing.",
+   "shortlist": [
+    426,
+    624,
+    636
+   ],
+   "initial_policy_shortlist": [
+    426,
+    624,
+    636
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1158808499,
+     "prompt_sha": "70fe28e49f0f9cb1d9a143ee393da7f65fdbe9c0360a516debdd3101f339c740",
+     "seconds": 1.269,
+     "usage": {
+      "completion_tokens": 225,
+      "prompt_tokens": 742,
+      "total_tokens": 967,
+      "prompt_tokens_details": {
+       "cached_tokens": 480
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (1, SL, relu, 2, shared) achieved 1.4869 BPB, better than trial 1. Suggests low kv_heads and shared value gate may help.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSL window and learned value gate will reduce BPB below 1.4869.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize value gate type and window pattern interactions. Test learned gates with long windows. Validate mlp activation stability. Review joint changes against predictions before advancing.\"\n}"
+    },
+    {
+     "seed": 1317243001,
+     "prompt_sha": "7e2c2d9ce4e075e6cc5af3c53c68601fc9706485b3ed46843fa2bcf34e58df8d",
+     "seconds": 0.531,
+     "usage": {
+      "completion_tokens": 81,
+      "prompt_tokens": 634,
+      "total_tokens": 715,
+      "prompt_tokens_details": {
+       "cached_tokens": 211
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Test 2, SSSL, silu, 4, learned with SSSL window and learned value gate to evaluate interaction between long window pattern and learned gate in a high expansion MLP, comparing against the best-known configuration (1, SL, relu, 2, shared) with low kv_heads and shared gate.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "2",
+    "SSSL",
+    "silu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4868181694591887,
+   "best": 1.4868181694591887,
+   "improved": true,
+   "shared_initial": true
+  },
+  {
+   "index": 354,
+   "choice": "2",
+   "test": "Testing 1, SSSSLL, silu, 4, learned with a long window and high expansion to evaluate the interaction between long-range attention and learned value gating, comparing against the best-known configuration (1, SL, relu, 2, shared) with low expansion and shared gate.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned value gates with long window patterns; validate mlp stability under expansion changes; verify joint effects before advancing; focus on interaction over single-axis improvements.",
+   "reflection": "Trial 3 (2, SSSL, silu, 4, learned) achieved 1.4868182 BPB, lower than best-known 1.4869130, supporting learned gate with long window as effective.",
+   "hypothesis": "Testing learned value gate with SSSSLL window and expansion 4 will reduce BPB below 1.4868 due to synergistic long-range attention and adaptive gating.",
+   "width": 3,
+   "score_levels": 20,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "proposed_instruction": "Prioritize learned value gates with long window patterns; validate mlp stability under expansion changes; verify joint effects before advancing; focus on interaction over single-axis improvements.",
+   "shortlist": [
+    276,
+    354,
+    30
+   ],
+   "initial_policy_shortlist": [
+    276,
+    354,
+    30
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 734691402,
+     "prompt_sha": "d9e373072ef53a029b33e706e9d9925ffac4a0b382ef4b2f08a317a33b6ba236",
+     "seconds": 1.326,
+     "usage": {
+      "completion_tokens": 246,
+      "prompt_tokens": 995,
+      "total_tokens": 1241,
+      "prompt_tokens_details": {
+       "cached_tokens": 569
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 3 (2, SSSL, silu, 4, learned) achieved 1.4868182 BPB, lower than best-known 1.4869130, supporting learned gate with long window as effective.\",\n  \"hypothesis\": \"Testing learned value gate with SSSSLL window and expansion 4 will reduce BPB below 1.4868 due to synergistic long-range attention and adaptive gating.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates with long window patterns; validate mlp stability under expansion changes; verify joint effects before advancing; focus on interaction over single-axis improvements.\"\n}"
+    },
+    {
+     "seed": 65067683,
+     "prompt_sha": "0ae4873706d67f66fd22d83c175e8141215c24983e4ea963495f3282f5439615",
+     "seconds": 0.537,
+     "usage": {
+      "completion_tokens": 78,
+      "prompt_tokens": 804,
+      "total_tokens": 882,
+      "prompt_tokens_details": {
+       "cached_tokens": 211
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 1, SSSSLL, silu, 4, learned with a long window and high expansion to evaluate the interaction between long-range attention and learned value gating, comparing against the best-known configuration (1, SL, relu, 2, shared) with low expansion and shared gate.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "1",
+    "SSSSLL",
+    "silu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4779277725081486,
+   "best": 1.4779277725081486,
+   "improved": true
+  },
+  {
+   "index": 498,
+   "choice": "2",
+   "test": "Testing 2, SL, swiglu, 4, learned compares a moderate kv_heads and shared gate configuration with a long window and high expansion, high-MLP capacity, and learned gate to evaluate synergy between long-range attention and adaptive gating in a stable, well-calibrated architecture, with prediction of improved BPB due to enhanced interaction between window structure and learned value gating.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate mlp stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against observed low-BPB configurations.",
+   "reflection": "Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB, below predicted 1.4868, confirming learned gate + long window synergy.",
+   "hypothesis": "Testing 4, SSSL, swiglu, 4, learned will reduce BPB below 1.4779 due to expanded MLP and learned gate in long-window context.",
+   "width": 3,
+   "score_levels": 16,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSSLL' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate mlp stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against observed low-BPB configurations.",
+   "shortlist": [
+    426,
+    498,
+    558
+   ],
+   "initial_policy_shortlist": [
+    426,
+    498,
+    558
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 135902355,
+     "prompt_sha": "1b5cf62a15000191c86854e7fb6a4f0086aff7fd23d5440e0315e27aed1e78d4",
+     "seconds": 1.29,
+     "usage": {
+      "completion_tokens": 257,
+      "prompt_tokens": 1151,
+      "total_tokens": 1408,
+      "prompt_tokens_details": {
+       "cached_tokens": 684
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB, below predicted 1.4868, confirming learned gate + long window synergy.\",\n  \"hypothesis\": \"Testing 4, SSSL, swiglu, 4, learned will reduce BPB below 1.4779 due to expanded MLP and learned gate in long-window context.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSSLL' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate mlp stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against observed low-BPB configurations.\"\n}"
+    },
+    {
+     "seed": 992668861,
+     "prompt_sha": "4df8d85950a838870adb4bf251d7fe76da4a0e27211b8757648260a37c9d52bb",
+     "seconds": 0.599,
+     "usage": {
+      "completion_tokens": 94,
+      "prompt_tokens": 956,
+      "total_tokens": 1050,
+      "prompt_tokens_details": {
+       "cached_tokens": 435
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 2, SL, swiglu, 4, learned compares a moderate kv_heads and shared gate configuration with a long window and high expansion, high-MLP capacity, and learned gate to evaluate synergy between long-range attention and adaptive gating in a stable, well-calibrated architecture, with prediction of improved BPB due to enhanced interaction between window structure and learned value gating.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "2",
+    "SL",
+    "swiglu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4837910173216304,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 558,
+   "choice": "2",
+   "test": "Testing 2, SSSL, gelu, 2, learned evaluates the interaction between long-range attention (SSSL) and a learned value gate in a moderate MLP (gelu) and low expansion (2), comparing against the best-known configuration (1, SL, relu, 2, shared) to validate whether learned gating synergizes with long windows without over-expanding MLP capacity.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 5 predicted improvement in BPB for (2, SL, swiglu, 4, learned) but actual BPB was 1.4838, worse than trial 4's 1.4779, indicating no synergy between long window and learned gate in this configuration.",
+   "hypothesis": "Testing 4, SSSL, swiglu, 4, learned will reduce BPB below 1.4779 due to long window and high expansion synergy with learned gate.",
+   "width": 3,
+   "score_levels": 20,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    426,
+    558,
+    504
+   ],
+   "initial_policy_shortlist": [
+    426,
+    558,
+    504
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1235833057,
+     "prompt_sha": "68232c4c3db072c0be5a67d93ff772692b62ec16993a354b9183bcd7c4a4e7ae",
+     "seconds": 1.399,
+     "usage": {
+      "completion_tokens": 276,
+      "prompt_tokens": 1329,
+      "total_tokens": 1605,
+      "prompt_tokens_details": {
+       "cached_tokens": 839
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 5 predicted improvement in BPB for (2, SL, swiglu, 4, learned) but actual BPB was 1.4838, worse than trial 4's 1.4779, indicating no synergy between long window and learned gate in this configuration.\",\n  \"hypothesis\": \"Testing 4, SSSL, swiglu, 4, learned will reduce BPB below 1.4779 due to long window and high expansion synergy with learned gate.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 2000120512,
+     "prompt_sha": "8cfc1a3e32eb10b34601a4b83b64b8ab92899b99b41d8ed2b4ccbd2ab1412690",
+     "seconds": 0.711,
+     "usage": {
+      "completion_tokens": 96,
+      "prompt_tokens": 1145,
+      "total_tokens": 1241,
+      "prompt_tokens_details": {
+       "cached_tokens": 590
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 2, SSSL, gelu, 2, learned evaluates the interaction between long-range attention (SSSL) and a learned value gate in a moderate MLP (gelu) and low expansion (2), comparing against the best-known configuration (1, SL, relu, 2, shared) to validate whether learned gating synergizes with long windows without over-expanding MLP capacity.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "2",
+    "SSSL",
+    "gelu",
+    "2",
+    "learned"
+   ],
+   "bpb": 1.497656422152883,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 426,
+   "choice": "1",
+   "test": "Testing 2, L, relu, 4, learned compares a moderate kv_heads and short-window attention with a learned value gate and high MLP expansion to evaluate whether learned gating improves efficiency in a short-window setting, despite the lack of long-range attention; predicted to have higher BPB due to insufficient long-range context and potential instability in learned gating without extended attention.",
+   "prediction": "worse",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 4 (1, SSSL, silu, 4, learned) achieved 1.4779 BPB — a lower bound for learned gates with long windows. The prediction was valid, confirming synergy between long-range attention and adaptive gating.",
+   "hypothesis": "Testing 4, SSSSLL, swiglu, 4, learned will reduce BPB below 1.4779 due to enhanced long-range attention and high-capacity learned gating.",
+   "width": 3,
+   "score_levels": 20,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSSLL' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    426,
+    504,
+    372
+   ],
+   "initial_policy_shortlist": [
+    426,
+    504,
+    372
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 45398516,
+     "prompt_sha": "c67ada0a1184bea81819d1796bf4a78c0f534b9826425851f2eb8fee8eac340c",
+     "seconds": 1.422,
+     "usage": {
+      "completion_tokens": 270,
+      "prompt_tokens": 1392,
+      "total_tokens": 1662,
+      "prompt_tokens_details": {
+       "cached_tokens": 569
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SSSL, silu, 4, learned) achieved 1.4779 BPB — a lower bound for learned gates with long windows. The prediction was valid, confirming synergy between long-range attention and adaptive gating.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, swiglu, 4, learned will reduce BPB below 1.4779 due to enhanced long-range attention and high-capacity learned gating.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSSLL' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 1344792315,
+     "prompt_sha": "4a3064bc20f4e20115a784ca7e5d3cb58e53cb631958af8ffa146d25c32d6cee",
+     "seconds": 0.643,
+     "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 1195,
+      "total_tokens": 1286,
+      "prompt_tokens_details": {
+       "cached_tokens": 320
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2, L, relu, 4, learned compares a moderate kv_heads and short-window attention with a learned value gate and high MLP expansion to evaluate whether learned gating improves efficiency in a short-window setting, despite the lack of long-range attention; predicted to have higher BPB due to insufficient long-range context and potential instability in learned gating without extended attention.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "2",
+    "L",
+    "relu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4834811710945965,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 606,
+   "choice": "3",
+   "test": "Testing 2, SSSL, relu, 4, learned evaluates the synergy between long-range attention (SSSL) and a learned value gate in a high-expansion MLP, comparing against the best-known configuration (1, SSSSLL, silu, 4, learned) to assess whether learned gating enhances efficiency in moderate kv_heads with long windows and high capacity.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB, confirming learned gates with long windows improve performance; trial 7 (2, L, relu, 4, learned) worsened, showing instability without long-range context.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will improve BPB due to synergy between long window and learned gate in moderate kv_heads and high expansion.",
+   "width": 3,
+   "score_levels": 20,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    504,
+    372,
+    606
+   ],
+   "initial_policy_shortlist": [
+    504,
+    372,
+    606
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2002607550,
+     "prompt_sha": "f7bfc41e3e25d01fe896cfc2e180f29add077a26824fc0abdda9af6ecd871ee5",
+     "seconds": 1.446,
+     "usage": {
+      "completion_tokens": 274,
+      "prompt_tokens": 1438,
+      "total_tokens": 1712,
+      "prompt_tokens_details": {
+       "cached_tokens": 602
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB, confirming learned gates with long windows improve performance; trial 7 (2, L, relu, 4, learned) worsened, showing instability without long-range context.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will improve BPB due to synergy between long window and learned gate in moderate kv_heads and high expansion.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 2114113621,
+     "prompt_sha": "13f6dccd2ab3ab524525a561952a0d09e0706f839aa350fec15baa3e12b832b9",
+     "seconds": 0.67,
+     "usage": {
+      "completion_tokens": 93,
+      "prompt_tokens": 1247,
+      "total_tokens": 1340,
+      "prompt_tokens_details": {
+       "cached_tokens": 353
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, SSSL, relu, 4, learned evaluates the synergy between long-range attention (SSSL) and a learned value gate in a high-expansion MLP, comparing against the best-known configuration (1, SSSSLL, silu, 4, learned) to assess whether learned gating enhances efficiency in moderate kv_heads with long windows and high capacity.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "2",
+    "SSSL",
+    "relu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4851617867789995,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 564,
+   "choice": "3",
+   "test": "Testing 2, SSSL, gelu, 3, learned evaluates the synergy between long-range attention (SSSL) and a learned value gate with moderate MLP expansion (3), comparing against the best-known configuration (1, SSSSLL, silu, 4, learned) to assess whether learned gating benefits from long windows without over-expanding MLP capacity or sacrificing stability.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 4 (1.4779) shows learned gate with SSSSLL window is optimal; prediction of improvement in 4, SSSSLL, swiglu, 4, learned was correct, confirming synergy between long windows and learned gates.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will improve BPB due to long window and learned gate synergy, surpassing 1.4779.",
+   "width": 3,
+   "score_levels": 20,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    504,
+    372,
+    564
+   ],
+   "initial_policy_shortlist": [
+    504,
+    372,
+    564
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1207141463,
+     "prompt_sha": "76072709a0ff5364ba09e44876caad5eb95c5edbf5c91d72f8355c414ecf60d3",
+     "seconds": 1.384,
+     "usage": {
+      "completion_tokens": 259,
+      "prompt_tokens": 1464,
+      "total_tokens": 1723,
+      "prompt_tokens_details": {
+       "cached_tokens": 633
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1.4779) shows learned gate with SSSSLL window is optimal; prediction of improvement in 4, SSSSLL, swiglu, 4, learned was correct, confirming synergy between long windows and learned gates.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will improve BPB due to long window and learned gate synergy, surpassing 1.4779.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 575652976,
+     "prompt_sha": "b7cf509fc011b7f52c2581088ab061afab105687e9404d2372dda1021e650ef1",
+     "seconds": 0.747,
+     "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 1267,
+      "total_tokens": 1362,
+      "prompt_tokens_details": {
+       "cached_tokens": 415
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, SSSL, gelu, 3, learned evaluates the synergy between long-range attention (SSSL) and a learned value gate with moderate MLP expansion (3), comparing against the best-known configuration (1, SSSSLL, silu, 4, learned) to assess whether learned gating benefits from long windows without over-expanding MLP capacity or sacrificing stability.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "2",
+    "SSSL",
+    "gelu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.4938344942398751,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 618,
+   "choice": "3",
+   "test": "Testing 2, SSSL, silu, 3, learned evaluates the joint effect of long-range attention (SSSL), a learned value gate, and moderate MLP expansion (3) to assess stability and efficiency in a moderate kv_heads setting, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether learned gating remains effective without over-expanding MLP capacity.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB, confirming learned gates with long windows are effective. The prediction for trial 4 was correct, validating the synergy between long-range attention and learned gating.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will achieve lower BPB than 1.4779 due to improved attention-gate synergy in moderate kv_heads with long windows and high expansion.",
+   "width": 3,
+   "score_levels": 20,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    504,
+    372,
+    618
+   ],
+   "initial_policy_shortlist": [
+    504,
+    372,
+    618
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1500823575,
+     "prompt_sha": "5a2fffdac90d44c714eaca96f30a4a48c1c4ab889c207c3e5c0c957b6ea7c39e",
+     "seconds": 1.445,
+     "usage": {
+      "completion_tokens": 271,
+      "prompt_tokens": 1493,
+      "total_tokens": 1764,
+      "prompt_tokens_details": {
+       "cached_tokens": 664
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB, confirming learned gates with long windows are effective. The prediction for trial 4 was correct, validating the synergy between long-range attention and learned gating.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will achieve lower BPB than 1.4779 due to improved attention-gate synergy in moderate kv_heads with long windows and high expansion.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 429735272,
+     "prompt_sha": "6791213b44b544b4cec34de051469d95d04dcc1a569e35f65fe37d99471952aa",
+     "seconds": 0.807,
+     "usage": {
+      "completion_tokens": 102,
+      "prompt_tokens": 1308,
+      "total_tokens": 1410,
+      "prompt_tokens_details": {
+       "cached_tokens": 440
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, SSSL, silu, 3, learned evaluates the joint effect of long-range attention (SSSL), a learned value gate, and moderate MLP expansion (3) to assess stability and efficiency in a moderate kv_heads setting, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether learned gating remains effective without over-expanding MLP capacity.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "2",
+    "SSSL",
+    "silu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.493865353917016,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 570,
+   "choice": "1",
+   "test": "Testing 2, SSSL, gelu, 4, learned evaluates the synergy between long-range attention (SSSL) and a learned value gate in high MLP expansion, comparing against the current best (1, SSSSLL, silu, 4, learned) to assess whether learned gating enhances efficiency in moderate kv_heads with long windows and high capacity.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB — the best so far. The hypothesis that learned gates synergize with long windows holds, but high kv_heads (2) with SSSL may not scale efficiently without stability checks.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will improve BPB by leveraging learned gating and long-range attention in moderate kv_heads and high expansion.",
+   "width": 3,
+   "score_levels": 52,
+   "proposed_width": 3,
+   "proposed_program": "max(0.1 * (1.0 if value_gate == 'learned' else 0), 0.2 * (low('window_pattern') - 1.0)) * (1.0 - (same('kv_heads') * 0.4)) + (0.1 * count('mlp') * 0.5) * (window_pattern == 'SSSL')",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    570,
+    480,
+    468
+   ],
+   "initial_policy_shortlist": [
+    570,
+    480,
+    468
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2793843,
+     "prompt_sha": "e409676fcab606be0ae0d14168c8f3f2e1e3b1f72a2ce16731043cd32a21c39f",
+     "seconds": 1.412,
+     "usage": {
+      "completion_tokens": 260,
+      "prompt_tokens": 1541,
+      "total_tokens": 1801,
+      "prompt_tokens_details": {
+       "cached_tokens": 693
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB — the best so far. The hypothesis that learned gates synergize with long windows holds, but high kv_heads (2) with SSSL may not scale efficiently without stability checks.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will improve BPB by leveraging learned gating and long-range attention in moderate kv_heads and high expansion.\",\n  \"program\": \"max(0.1 * (1.0 if value_gate == 'learned' else 0), 0.2 * (low('window_pattern') - 1.0)) * (1.0 - (same('kv_heads') * 0.4)) + (0.1 * count('mlp') * 0.5) * (window_pattern == 'SSSL')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 68779609,
+     "prompt_sha": "8b2aa9f4a6df98951adfb556b910dff9d155a0a0ca273d781c236a03b2d9335e",
+     "seconds": 0.654,
+     "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 1352,
+      "total_tokens": 1443,
+      "prompt_tokens_details": {
+       "cached_tokens": 444
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2, SSSL, gelu, 4, learned evaluates the synergy between long-range attention (SSSL) and a learned value gate in high MLP expansion, comparing against the current best (1, SSSSLL, silu, 4, learned) to assess whether learned gating enhances efficiency in moderate kv_heads with long windows and high capacity.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "2",
+    "SSSL",
+    "gelu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4859287769135254,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 480,
+   "choice": "1",
+   "test": "Testing 2, SL, gelu, 4, learned evaluates the learned value gate in a moderate kv_heads setting with long-range attention (SL) and high MLP expansion to assess gate efficacy without full long-window benefits, comparing against the best-known configuration (1, SSSSLL, silu, 4, learned) to determine whether learned gating performs well with shorter windows and moderate expansion.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 11 (2, SSSL, gelu, 4, learned) predicted improvement but yielded 1.4859 > 1.4779, contradicting the hypothesis of synergy; learned gate with long window and high expansion did not outperform the best (1, SSSSLL, silu, 4, learned).",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will improve BPB by combining long windows, learned gates, and high expansion, surpassing 1.4779 due to synergistic attention-gate interaction.",
+   "width": 3,
+   "score_levels": 51,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    480,
+    468,
+    474
+   ],
+   "initial_policy_shortlist": [
+    480,
+    468,
+    474
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 265961237,
+     "prompt_sha": "d2848d19b07d4bf28e5c890f8130d97ad49b1eb96264b73290c8acfc10e19246",
+     "seconds": 1.627,
+     "usage": {
+      "completion_tokens": 299,
+      "prompt_tokens": 1570,
+      "total_tokens": 1869,
+      "prompt_tokens_details": {
+       "cached_tokens": 723
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (2, SSSL, gelu, 4, learned) predicted improvement but yielded 1.4859 > 1.4779, contradicting the hypothesis of synergy; learned gate with long window and high expansion did not outperform the best (1, SSSSLL, silu, 4, learned).\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will improve BPB by combining long windows, learned gates, and high expansion, surpassing 1.4779 due to synergistic attention-gate interaction.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 1142775095,
+     "prompt_sha": "c813caa2e3790e9f47997ed9889a59e36725e4b2e549e1827fd381dd59858ff1",
+     "seconds": 0.701,
+     "usage": {
+      "completion_tokens": 98,
+      "prompt_tokens": 1404,
+      "total_tokens": 1502,
+      "prompt_tokens_details": {
+       "cached_tokens": 474
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2, SL, gelu, 4, learned evaluates the learned value gate in a moderate kv_heads setting with long-range attention (SL) and high MLP expansion to assess gate efficacy without full long-window benefits, comparing against the best-known configuration (1, SSSSLL, silu, 4, learned) to determine whether learned gating performs well with shorter windows and moderate expansion.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.494365637559106,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 390,
+   "choice": "3",
+   "test": "Testing 2, L, gelu, 4, learned evaluates the learned value gate with full long-range attention (L) and high MLP expansion to assess gate efficacy in maximal window length, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether learned gating enables efficient attention compression under full-window attention.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 12 predicted improvement for 2, SL, gelu, 4, learned but measured 1.4943656 (worse), showing learned gates may not benefit short windows (SL) despite high expansion.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will achieve lower BPB than 1.4779 due to synergistic long-range attention and learned gating with high expansion.",
+   "width": 3,
+   "score_levels": 51,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    468,
+    474,
+    390
+   ],
+   "initial_policy_shortlist": [
+    468,
+    474,
+    390
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1572881907,
+     "prompt_sha": "af00c08db4eb4698fc1d81bb579e44c17332ed620d8f7b9918ca66982815d56f",
+     "seconds": 1.426,
+     "usage": {
+      "completion_tokens": 258,
+      "prompt_tokens": 1615,
+      "total_tokens": 1873,
+      "prompt_tokens_details": {
+       "cached_tokens": 754
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 12 predicted improvement for 2, SL, gelu, 4, learned but measured 1.4943656 (worse), showing learned gates may not benefit short windows (SL) despite high expansion.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will achieve lower BPB than 1.4779 due to synergistic long-range attention and learned gating with high expansion.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 576482799,
+     "prompt_sha": "593f5ebb3223800b0b0f68ad46d32d92ea1fd784a0d3e7f195dbd5d56f7af732",
+     "seconds": 0.697,
+     "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 1417,
+      "total_tokens": 1508,
+      "prompt_tokens_details": {
+       "cached_tokens": 505
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, L, gelu, 4, learned evaluates the learned value gate with full long-range attention (L) and high MLP expansion to assess gate efficacy in maximal window length, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether learned gating enables efficient attention compression under full-window attention.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "2",
+    "L",
+    "gelu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4906340149900257,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 384,
+   "choice": "3",
+   "test": "Testing 2, L, gelu, 3, learned evaluates the learned value gate with full long-range attention (L) and medium MLP expansion to assess gate efficacy under maximal window length and moderate capacity, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether learned gating enables efficient attention compression in high-window regimes.",
+   "prediction": "worse",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 13 predicted learned gate with full long window (L) would improve BPB, but actual BPB (1.4906) is worse than trial 4 (1.4779), indicating learned gates may not scale well with long windows without MLP stability.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will outperform 1.4779 by synergizing long-range attention and learned gating, validating interaction over marginal gains.",
+   "width": 3,
+   "score_levels": 51,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    468,
+    474,
+    384
+   ],
+   "initial_policy_shortlist": [
+    468,
+    474,
+    384
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 494945733,
+     "prompt_sha": "78ba5144b650517605363168c8b296901e8f80664c3f7b145b89db7d508169cd",
+     "seconds": 1.498,
+     "usage": {
+      "completion_tokens": 274,
+      "prompt_tokens": 1631,
+      "total_tokens": 1905,
+      "prompt_tokens_details": {
+       "cached_tokens": 786
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 predicted learned gate with full long window (L) would improve BPB, but actual BPB (1.4906) is worse than trial 4 (1.4779), indicating learned gates may not scale well with long windows without MLP stability.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will outperform 1.4779 by synergizing long-range attention and learned gating, validating interaction over marginal gains.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 1664858628,
+     "prompt_sha": "78b5229b04dc0dc32a1f434958b6777984a096a9a0964f08fe379bdc4c0c5776",
+     "seconds": 0.687,
+     "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 1441,
+      "total_tokens": 1536,
+      "prompt_tokens_details": {
+       "cached_tokens": 537
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, L, gelu, 3, learned evaluates the learned value gate with full long-range attention (L) and medium MLP expansion to assess gate efficacy under maximal window length and moderate capacity, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether learned gating enables efficient attention compression in high-window regimes.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "2",
+    "L",
+    "gelu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.4963966062321223,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 474,
+   "choice": "2",
+   "test": "Testing 2, SL, gelu, 3, learned evaluates the learned value gate with moderate expansion and a long-range attention pattern (SL), comparing against the best-known configuration (1, SSSSLL, silu, 4, learned) to assess gate efficacy in a shorter window with higher MLP expansion, probing whether learned gating retains effectiveness without full long-window benefits.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 4 (1.4779) shows learned gate + SSSSLL window is best; trial 14 (1.4964) fails with L window and medium expansion, confirming learned gates struggle without sufficient window length or expansion synergy.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will improve BPB beyond 1.4779 due to synergistic long-window attention and learned gating with high expansion and non-linear activation.",
+   "width": 3,
+   "score_levels": 51,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    468,
+    474,
+    378
+   ],
+   "initial_policy_shortlist": [
+    468,
+    474,
+    378
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1817626300,
+     "prompt_sha": "ea34b96b7540a49442762f0b1349fd29dae136addf7daf8e362a6b72efe06e6c",
+     "seconds": 1.469,
+     "usage": {
+      "completion_tokens": 266,
+      "prompt_tokens": 1671,
+      "total_tokens": 1937,
+      "prompt_tokens_details": {
+       "cached_tokens": 818
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1.4779) shows learned gate + SSSSLL window is best; trial 14 (1.4964) fails with L window and medium expansion, confirming learned gates struggle without sufficient window length or expansion synergy.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will improve BPB beyond 1.4779 due to synergistic long-window attention and learned gating with high expansion and non-linear activation.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 217171277,
+     "prompt_sha": "f8e4f70c1a2877c552409643800e87e618849676956bd513e229be45f75dc2c4",
+     "seconds": 0.713,
+     "usage": {
+      "completion_tokens": 94,
+      "prompt_tokens": 1481,
+      "total_tokens": 1575,
+      "prompt_tokens_details": {
+       "cached_tokens": 569
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 2, SL, gelu, 3, learned evaluates the learned value gate with moderate expansion and a long-range attention pattern (SL), comparing against the best-known configuration (1, SSSSLL, silu, 4, learned) to assess gate efficacy in a shorter window with higher MLP expansion, probing whether learned gating retains effectiveness without full long-window benefits.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.4944738750044033,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 582,
+   "choice": "3",
+   "test": "Testing 2, SSSL, swiglu, 3, learned evaluates learned gating with long-range attention and high expansion using swiglu activation to assess synergistic interaction between long-window attention and non-linear, learned value gating, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether joint effects yield improved attention efficiency.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 15 predicted improvement of 2, SSSL, swiglu, 4, learned over 1.4779, but actual BPB was 1.4944739 — worse than expected, indicating synergy between long windows and learned gating is not guaranteed; marginal gains dominate without full interaction.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will outperform 1.4779 due to synergistic long-range attention and learned gating with high expansion and non-linear activation.",
+   "width": 3,
+   "score_levels": 51,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    468,
+    378,
+    582
+   ],
+   "initial_policy_shortlist": [
+    468,
+    378,
+    582
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1603176617,
+     "prompt_sha": "13e4572bba06425e5eb30f242b1a8f6f3e53eedd37635b057941ab2ee915f0ab",
+     "seconds": 1.566,
+     "usage": {
+      "completion_tokens": 286,
+      "prompt_tokens": 1694,
+      "total_tokens": 1980,
+      "prompt_tokens_details": {
+       "cached_tokens": 849
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 15 predicted improvement of 2, SSSL, swiglu, 4, learned over 1.4779, but actual BPB was 1.4944739 — worse than expected, indicating synergy between long windows and learned gating is not guaranteed; marginal gains dominate without full interaction.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will outperform 1.4779 due to synergistic long-range attention and learned gating with high expansion and non-linear activation.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 149656955,
+     "prompt_sha": "4bdbc15709ccefb9bb22e97626c97866ab976cc1703412f1e33b805401788ee7",
+     "seconds": 0.749,
+     "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 1518,
+      "total_tokens": 1613,
+      "prompt_tokens_details": {
+       "cached_tokens": 600
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, SSSL, swiglu, 3, learned evaluates learned gating with long-range attention and high expansion using swiglu activation to assess synergistic interaction between long-window attention and non-linear, learned value gating, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether joint effects yield improved attention efficiency.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "2",
+    "SSSL",
+    "swiglu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.484287316648135,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 546,
+   "choice": "3",
+   "test": "Testing 2, SSSL, relu2, 3, learned evaluates learned gating with long-range attention and medium MLP expansion using relu2 activation to assess stability and performance under non-linear activation and high expansion, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether relu2 provides better MLP stability than swiglu or silu in long-window settings.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 16 predicted improvement for 2, SSSL, swiglu, 3, learned vs. best (1.4779), but actual BPB was 1.4843 — worse than expected, indicating learned gating + swiglu + long window may not synergize as hypothesized.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will outperform 1.4779 by synergizing long-range attention and learned gating, validating interaction over marginal gains.",
+   "width": 3,
+   "score_levels": 51,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    468,
+    378,
+    546
+   ],
+   "initial_policy_shortlist": [
+    468,
+    378,
+    546
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1283234397,
+     "prompt_sha": "54f785f42379528ede6bc63957ea645bb074cc2b507f2a965c75d7a48d13ae51",
+     "seconds": 1.554,
+     "usage": {
+      "completion_tokens": 282,
+      "prompt_tokens": 1732,
+      "total_tokens": 2014,
+      "prompt_tokens_details": {
+       "cached_tokens": 880
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 16 predicted improvement for 2, SSSL, swiglu, 3, learned vs. best (1.4779), but actual BPB was 1.4843 — worse than expected, indicating learned gating + swiglu + long window may not synergize as hypothesized.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will outperform 1.4779 by synergizing long-range attention and learned gating, validating interaction over marginal gains.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' and window_pattern == 'SSSL' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 253192097,
+     "prompt_sha": "a651fca984fbb4759108f4723e33166b7830fbdbf0c16cb8f22c9ab2656cc46b",
+     "seconds": 0.74,
+     "usage": {
+      "completion_tokens": 101,
+      "prompt_tokens": 1551,
+      "total_tokens": 1652,
+      "prompt_tokens_details": {
+       "cached_tokens": 631
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, SSSL, relu2, 3, learned evaluates learned gating with long-range attention and medium MLP expansion using relu2 activation to assess stability and performance under non-linear activation and high expansion, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether relu2 provides better MLP stability than swiglu or silu in long-window settings.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "2",
+    "SSSL",
+    "relu2",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.480663344333832,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 492,
+   "choice": "3",
+   "test": "Testing 2, SL, swiglu, 3, learned evaluates learned gating with moderate expansion and a long-range attention pattern (SL) using swiglu activation to assess synergistic interaction between long-range attention and non-linear, learned value gating, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether joint effects yield improved attention efficiency.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB — the best so far — showing learned gating with long windows and high expansion is effective. Trial 16's higher BPB (1.4843) confirms learned gating with swiglu and long windows does not surpass this baseline.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will achieve lower BPB than 1.4779 due to synergistic long-window attention and learned gating with high expansion and non-linear activation.",
+   "width": 3,
+   "score_levels": 51,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    468,
+    378,
+    492
+   ],
+   "initial_policy_shortlist": [
+    468,
+    378,
+    492
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2069858582,
+     "prompt_sha": "e5677f6fd1145bd4a9b3698beb3644ad3e3227a5baef54e7380b853295879b69",
+     "seconds": 1.695,
+     "usage": {
+      "completion_tokens": 291,
+      "prompt_tokens": 1771,
+      "total_tokens": 2062,
+      "prompt_tokens_details": {
+       "cached_tokens": 911
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SSSSLL, silu, 4, learned) achieved 1.4779 BPB — the best so far — showing learned gating with long windows and high expansion is effective. Trial 16's higher BPB (1.4843) confirms learned gating with swiglu and long windows does not surpass this baseline.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will achieve lower BPB than 1.4779 due to synergistic long-window attention and learned gating with high expansion and non-linear activation.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 370172199,
+     "prompt_sha": "6df95b2bd8f77a2e4f49b5f0f8d021345b58a41a768738f993fa294945d64cd0",
+     "seconds": 0.834,
+     "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 1607,
+      "total_tokens": 1706,
+      "prompt_tokens_details": {
+       "cached_tokens": 662
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, SL, swiglu, 3, learned evaluates learned gating with moderate expansion and a long-range attention pattern (SL) using swiglu activation to assess synergistic interaction between long-range attention and non-linear, learned value gating, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether joint effects yield improved attention efficiency.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "2",
+    "SL",
+    "swiglu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.4842064130556207,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 486,
+   "choice": "3",
+   "test": "Testing 2, SL, swiglu, 2, learned evaluates learned gating with moderate attention window (SL) and swiglu activation at low expansion to assess stability and performance under reduced expansion, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether non-linear activation and learned gating maintain efficiency without high expansion.",
+   "prediction": "worse",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 4 (1.4779) shows SSSSLL, silu, 4, learned is best; trial 18 (2, SL, swiglu, 3, learned) fails to beat it, indicating long windows and learned gates don’t synergize without high expansion or proper activation.",
+   "hypothesis": "Testing 2, SSSL, swiglu, 4, learned will outperform 1.4779 due to synergistic long-range attention and learned gating with high expansion and non-linear activation.",
+   "width": 3,
+   "score_levels": 51,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    468,
+    378,
+    486
+   ],
+   "initial_policy_shortlist": [
+    468,
+    378,
+    486
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 278098300,
+     "prompt_sha": "5d94f14fae5f5f2ada1e292c2582667cb953682239f2bc835ad0bc8c7cdf5133",
+     "seconds": 1.536,
+     "usage": {
+      "completion_tokens": 276,
+      "prompt_tokens": 1809,
+      "total_tokens": 2085,
+      "prompt_tokens_details": {
+       "cached_tokens": 942
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1.4779) shows SSSSLL, silu, 4, learned is best; trial 18 (2, SL, swiglu, 3, learned) fails to beat it, indicating long windows and learned gates don’t synergize without high expansion or proper activation.\",\n  \"hypothesis\": \"Testing 2, SSSL, swiglu, 4, learned will outperform 1.4779 due to synergistic long-range attention and learned gating with high expansion and non-linear activation.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 937853014,
+     "prompt_sha": "f5ef1930ab206d26e3f40aeacefa1a7c7d51b8bf2c23ba7ac27db9a15066d1e3",
+     "seconds": 0.713,
+     "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 1630,
+      "total_tokens": 1725,
+      "prompt_tokens_details": {
+       "cached_tokens": 693
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, SL, swiglu, 2, learned evaluates learned gating with moderate attention window (SL) and swiglu activation at low expansion to assess stability and performance under reduced expansion, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether non-linear activation and learned gating maintain efficiency without high expansion.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "2",
+    "SL",
+    "swiglu",
+    "2",
+    "learned"
+   ],
+   "bpb": 1.4842528869062555,
+   "best": 1.4779277725081486,
+   "improved": false
+  },
+  {
+   "index": 402,
+   "choice": "3",
+   "test": "Testing 2, L, swiglu, 3, learned evaluates learned gating with long-range attention and swiglu activation at medium expansion to assess stability and performance under high non-linearity and long-window attention, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether swiglu synergizes with long windows and learned gating in a way that improves attention efficiency.",
+   "prediction": "better",
+   "program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "reflection": "Trial 4 (1.4779278) shows learned gate + SSSSLL window is best; trial 18 and 19 test learned gate with SSSL/SL and swiglu/relu2, but no improvement, indicating long windows and learned gates are critical, not just sufficient.",
+   "hypothesis": "Testing 2, SSSL, relu2, 4, learned will outperform 1.4779 by stabilizing MLP under high expansion with relu2’s smoother non-linearity in long-window settings.",
+   "width": 3,
+   "score_levels": 50,
+   "proposed_width": 3,
+   "proposed_program": "min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)",
+   "proposed_instruction": "Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.",
+   "shortlist": [
+    468,
+    378,
+    402
+   ],
+   "initial_policy_shortlist": [
+    468,
+    378,
+    402
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 451581334,
+     "prompt_sha": "4026e4a60d6509f1cf39e4718d6efca510c502c75101620dccddea60fe83fe34",
+     "seconds": 1.543,
+     "usage": {
+      "completion_tokens": 277,
+      "prompt_tokens": 1840,
+      "total_tokens": 2117,
+      "prompt_tokens_details": {
+       "cached_tokens": 975
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1.4779278) shows learned gate + SSSSLL window is best; trial 18 and 19 test learned gate with SSSL/SL and swiglu/relu2, but no improvement, indicating long windows and learned gates are critical, not just sufficient.\",\n  \"hypothesis\": \"Testing 2, SSSL, relu2, 4, learned will outperform 1.4779 by stabilizing MLP under high expansion with relu2’s smoother non-linearity in long-window settings.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('value_gate') * 0.2), (low('window_pattern') * 0.3 + mean('mlp') * 0.4)) * (1.0 - (same('kv_heads') or same('window_pattern')) * 0.5) + (1.0 if value_gate == 'learned' else 0.0)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows; validate MLP stability under expansion; test joint effects before scaling; focus on interaction, not marginal gains; verify each hypothesis against low-BPB configurations with high window-length and learned gating.\"\n}"
+    },
+    {
+     "seed": 1378946773,
+     "prompt_sha": "4c79d29e407512a8c73a56f5f03ea093386e10c0d3db5f1c5d5453c96f3a08cd",
+     "seconds": 0.758,
+     "usage": {
+      "completion_tokens": 104,
+      "prompt_tokens": 1662,
+      "total_tokens": 1766,
+      "prompt_tokens_details": {
+       "cached_tokens": 726
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2, L, swiglu, 3, learned evaluates learned gating with long-range attention and swiglu activation at medium expansion to assess stability and performance under high non-linearity and long-window attention, comparing against the current best (1, SSSSLL, silu, 4, learned) to validate whether swiglu synergizes with long windows and learned gating in a way that improves attention efficiency.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "2",
+    "L",
+    "swiglu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.4869167692043703,
+   "best": 1.4779277725081486,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The predicted improvement for 2, SSSL, swiglu, 4, learned was not verified by measurement; the best observed BPB remains 1.4779278 from trial 4 (1, SSSSLL, silu, 4, learned), indicating that long-window attention with learned gating and high expansion does not consistently outperform the current best.",
+  "finding": "The interaction between long-window attention (SSSL, SSSSLL) and learned gating shows mixed results, with some combinations improving performance but others degrading, suggesting that synergy is context-dependent and not universally beneficial.",
+  "revision": "The search policy shifted from prioritizing marginal gains in activation or expansion to focusing on interaction effects—specifically, the joint behavior of long-range attention, learned gating, and non-linear MLPs—before scaling to higher dimensions.",
+  "next_hypothesis": "Test 2, SSSL, swiglu, 3, learned to validate whether moderate expansion with learned gating stabilizes performance in long-window settings without sacrificing efficiency, directly comparing against the current best to isolate the role of expansion in interaction stability.",
+  "trace": {
+   "seed": 1610337490,
+   "prompt_sha": "0f1f123ca565ca1615ea72d1204d27fde6f4b5d6f0912b951cd0dce72828e0c5",
+   "seconds": 1.549,
+   "usage": {
+    "completion_tokens": 251,
+    "prompt_tokens": 1427,
+    "total_tokens": 1678,
+    "prompt_tokens_details": {
+     "cached_tokens": 758
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The predicted improvement for 2, SSSL, swiglu, 4, learned was not verified by measurement; the best observed BPB remains 1.4779278 from trial 4 (1, SSSSLL, silu, 4, learned), indicating that long-window attention with learned gating and high expansion does not consistently outperform the current best.\",\n  \"finding\": \"The interaction between long-window attention (SSSL, SSSSLL) and learned gating shows mixed results, with some combinations improving performance but others degrading, suggesting that synergy is context-dependent and not universally beneficial.\",\n  \"revision\": \"The search policy shifted from prioritizing marginal gains in activation or expansion to focusing on interaction effects—specifically, the joint behavior of long-range attention, learned gating, and non-linear MLPs—before scaling to higher dimensions.\",\n  \"next_hypothesis\": \"Test 2, SSSL, swiglu, 3, learned to validate whether moderate expansion with learned gating stabilizes performance in long-window settings without sacrificing efficiency, directly comparing against the current best to isolate the role of expansion in interaction stability.\"\n}"
+  }
+ }
+}

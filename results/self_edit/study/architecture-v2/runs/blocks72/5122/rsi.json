@@ -1,0 +1,1360 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "2e231c96ee5b1ebd538ab6448421b6529cd9bf5510058c8102a5f94ec4c8e52d",
+ "seed": 5122,
+ "domain": "blocks72",
+ "arm": "rsi",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 39,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "2",
+    "SSSL",
+    "gelu",
+    "constant"
+   ],
+   "bpb": 1.5012580919523542,
+   "best": 1.5012580919523542,
+   "improved": true
+  },
+  {
+   "index": 16,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "1",
+    "SSSL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4710971246093272,
+   "best": 1.4710971246093272,
+   "improved": true
+  },
+  {
+   "index": 64,
+   "choice": "4",
+   "test": "Test 4 (4, SSSL, swiglu, learned) against the current best (1, SSSL, swiglu, learned) to evaluate whether increasing kv_heads to 4 with a learned value gate improves stability and reduces BPB despite overhead.",
+   "prediction": "better",
+   "program": "min(0.5 * (count('kv_heads') + count('window_pattern')) / (count('mlp') + 1), 0.8) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.2) + (same('window_pattern') * 0.15)",
+   "instruction": "Prioritize low-BPB with learned value gate and swiglu; validate joint effects via high-visit combinations. Test small axis shifts before scaling. Avoid overfitting to single-trial results. Focus on convergence in repeated trials.",
+   "reflection": "Trial 2 (1, SSSL, swiglu, learned) achieved best BPB of 1.4710971; suggests learned value gate and swiglu help, but low count limits confidence.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSL and swiglu may improve stability, but likely increases BPB due to overhead.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "min(0.5 * (count('kv_heads') + count('window_pattern')) / (count('mlp') + 1), 0.8) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.2) + (same('window_pattern') * 0.15)",
+   "proposed_instruction": "Prioritize low-BPB with learned value gate and swiglu; validate joint effects via high-visit combinations. Test small axis shifts before scaling. Avoid overfitting to single-trial results. Focus on convergence in repeated trials.",
+   "shortlist": [
+    40,
+    17,
+    41,
+    64
+   ],
+   "initial_policy_shortlist": [
+    40,
+    17,
+    41,
+    64
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 129539230,
+     "prompt_sha": "c90765c411a02d76d4c7e921056d2499dc7b7b87a7bca85a570fa292385dfce0",
+     "seconds": 1.305,
+     "usage": {
+      "completion_tokens": 221,
+      "prompt_tokens": 706,
+      "total_tokens": 927,
+      "prompt_tokens_details": {
+       "cached_tokens": 448
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (1, SSSL, swiglu, learned) achieved best BPB of 1.4710971; suggests learned value gate + swiglu may be optimal.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSL window and swiglu will degrade performance due to overparameterization.\",\n  \"program\": \"min((count('kv_heads') * 0.1 + mean('bpb') * 0.3), (count('window_pattern') * 0.05 + mean('bpb') * 0.4)), (0.5 * (same('value_gate') + same('mlp')) + 0.5 * (low('bpb') < 1.471))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize low BPB with learned value gate; test high kv_heads only if window pattern improves; validate mlp effects via joint changes; use prediction error to flag overfitting.\"\n}",
+     "error": "only declared axes, operators and functions are available"
+    },
+    {
+     "seed": 1860852599,
+     "prompt_sha": "fdd60b7bf25fc27fa1a7d8987da6751389f963b080e55fcdd172c3dce4828da2",
+     "seconds": 0.581,
+     "usage": {
+      "completion_tokens": 85,
+      "prompt_tokens": 593,
+      "total_tokens": 678,
+      "prompt_tokens_details": {
+       "cached_tokens": 431
+      }
+     },
+     "raw": "{\"program\": \"min((count('kv_heads')*0.1 + mean('bpb')*0.3), (count('window_pattern')*0.05 + mean('bpb')*0.4)), (0.5*(same('value_gate') + same('mlp')) + 0.5*(low('bpb') < 1.471))\"}",
+     "purpose": "syntax repair",
+     "error": "only declared axes, operators and functions are available"
+    },
+    {
+     "seed": 1102008619,
+     "prompt_sha": "7aa73b892571c489087ac608a8d95d104a1417342b22c5d2ccbbdceac28842cc",
+     "seconds": 0.468,
+     "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 587,
+      "total_tokens": 676,
+      "prompt_tokens_details": {
+       "cached_tokens": 464
+      }
+     },
+     "raw": "{\"program\": \"min((count('kv_heads')*0.1 + mean('bpb')*0.3), (count('window_pattern')*0.05 + mean('bpb')*0.4)), (0.5*(value_gate == 'constant' or mlp == 'swiglu') + 0.5*(low('bpb') < 1.471))\"}",
+     "purpose": "syntax repair",
+     "error": "only declared axes, operators and functions are available"
+    },
+    {
+     "seed": 1694811882,
+     "prompt_sha": "1b62ae5b9a698628b7ca7e35d0cf0742e71a08e102f9bd4a94fea3b1b7ae1cf3",
+     "seconds": 0.464,
+     "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 591,
+      "total_tokens": 680,
+      "prompt_tokens_details": {
+       "cached_tokens": 506
+      }
+     },
+     "raw": "{\"program\": \"min((count('kv_heads')*0.1 + mean('bpb')*0.3), (count('window_pattern')*0.05 + mean('bpb')*0.4)), (0.5*(value_gate == 'constant' or mlp == 'swiglu') + 0.5*(low('bpb') < 1.471))\"}",
+     "purpose": "syntax repair",
+     "error": "only declared axes, operators and functions are available"
+    },
+    {
+     "seed": 280311595,
+     "prompt_sha": "613b120f8287d3134ffa45b8e3c524147caa5c33f3f09374aeef2e3f25d76acf",
+     "seconds": 1.052,
+     "usage": {
+      "completion_tokens": 232,
+      "prompt_tokens": 723,
+      "total_tokens": 955,
+      "prompt_tokens_details": {
+       "cached_tokens": 428
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (1, SSSL, swiglu, learned) achieved best BPB of 1.4710971; suggests learned value gate and swiglu help, but low count limits confidence.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSL and swiglu may improve stability, but likely increases BPB due to overhead.\",\n  \"program\": \"min(0.5 * (count('kv_heads') + count('window_pattern')) / (count('mlp') + 1), 0.8) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.2) + (same('window_pattern') * 0.15)\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize low-BPB with learned value gate and swiglu; validate joint effects via high-visit combinations. Test small axis shifts before scaling. Avoid overfitting to single-trial results. Focus on convergence in repeated trials.\"\n}"
+    },
+    {
+     "seed": 293986360,
+     "prompt_sha": "5a74ea89c4e8c7161bf6be5f59253fb380cc378c575efa59e0eba53446171557",
+     "seconds": 0.456,
+     "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 613,
+      "total_tokens": 684,
+      "prompt_tokens_details": {
+       "cached_tokens": 179
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Test 4 (4, SSSL, swiglu, learned) against the current best (1, SSSL, swiglu, learned) to evaluate whether increasing kv_heads to 4 with a learned value gate improves stability and reduces BPB despite overhead.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "4",
+    "SSSL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4922608705669949,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 65,
+   "choice": "4",
+   "test": "Compare (4, SSSL, swiglu, constant) to the current best (1, SSSL, swiglu, learned) to evaluate whether increasing kv_heads to 4 with a constant value gate improves BPB stability without the overhead of a learned gate.",
+   "prediction": "worse",
+   "program": "max(0.1 * (count('kv_heads') > 0), 0.05) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and SSSL; test small kv_heads increases first. Validate joint effects via high-visit combinations. Avoid overfitting to single trials. Focus on convergence and low-BPB stability across repeated configurations.",
+   "reflection": "Trial 3 (4, SSSL, swiglu, learned) had BPB 1.492 > best (1.471), suggesting increased kv_heads with learned gate does not improve BPB despite predicted stability gains.",
+   "hypothesis": "Increasing kv_heads to 4 with learned value gate and swiglu will not reduce BPB; instead, it may degrade performance due to overhead.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "max(0.1 * (count('kv_heads') > 0), 0.05) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and SSSL; test small kv_heads increases first. Validate joint effects via high-visit combinations. Avoid overfitting to single trials. Focus on convergence and low-BPB stability across repeated configurations.",
+   "shortlist": [
+    40,
+    17,
+    41,
+    65
+   ],
+   "initial_policy_shortlist": [
+    40,
+    17,
+    41,
+    65
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 504128389,
+     "prompt_sha": "eabf911bf6b0e4c9d1404b54dc0fbc453292ebf6eb0930aaa054124538e1ebdf",
+     "seconds": 1.224,
+     "usage": {
+      "completion_tokens": 247,
+      "prompt_tokens": 951,
+      "total_tokens": 1198,
+      "prompt_tokens_details": {
+       "cached_tokens": 502
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 3 (4, SSSL, swiglu, learned) had BPB 1.492 > best (1.471), suggesting increased kv_heads with learned gate does not improve BPB despite predicted stability gains.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with learned value gate and swiglu will not reduce BPB; instead, it may degrade performance due to overhead.\",\n  \"program\": \"max(0.1 * (count('kv_heads') > 0), 0.05) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and SSSL; test small kv_heads increases first. Validate joint effects via high-visit combinations. Avoid overfitting to single trials. Focus on convergence and low-BPB stability across repeated configurations.\"\n}"
+    },
+    {
+     "seed": 474913388,
+     "prompt_sha": "13017172da83d50e885701f63c39eb5d0a2084ae33b09d6a39e16567185e9a82",
+     "seconds": 0.496,
+     "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 760,
+      "total_tokens": 833,
+      "prompt_tokens_details": {
+       "cached_tokens": 253
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Compare (4, SSSL, swiglu, constant) to the current best (1, SSSL, swiglu, learned) to evaluate whether increasing kv_heads to 4 with a constant value gate improves BPB stability without the overhead of a learned gate.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "4",
+    "SSSL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.5020150542670352,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 28,
+   "choice": "4",
+   "test": "Compare (2, L, swiglu, learned) to the current best (1, SSSL, swiglu, learned) to evaluate whether a longer attention window (L) with a learned value gate improves feature alignment and reduces BPB despite reduced context efficiency.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and SSSL; test small kv_heads increases first. Validate joint effects via high-visit combinations. Avoid overfitting to single trials. Focus on convergence and low-BPB stability across repeated configurations.",
+   "reflection": "Trial 4 showed (4, SSSL, swiglu, constant) had worse BPB (1.502) than (1, SSSL, swiglu, learned) (1.471), confirming learned gates improve stability despite overhead.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSL and swiglu using a learned value gate will reduce BPB below 1.471 due to better feature alignment.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and SSSL; test small kv_heads increases first. Validate joint effects via high-visit combinations. Avoid overfitting to single trials. Focus on convergence and low-BPB stability across repeated configurations.",
+   "shortlist": [
+    40,
+    17,
+    41,
+    28
+   ],
+   "initial_policy_shortlist": [
+    40,
+    17,
+    41,
+    28
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1004329451,
+     "prompt_sha": "27e2875a381bd98b97c92bb19d63e33f1f4be0b0c0e87cf4688ca120b177cf50",
+     "seconds": 1.304,
+     "usage": {
+      "completion_tokens": 258,
+      "prompt_tokens": 1096,
+      "total_tokens": 1354,
+      "prompt_tokens_details": {
+       "cached_tokens": 634
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 showed (4, SSSL, swiglu, constant) had worse BPB (1.502) than (1, SSSL, swiglu, learned) (1.471), confirming learned gates improve stability despite overhead.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSL and swiglu using a learned value gate will reduce BPB below 1.471 due to better feature alignment.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and SSSL; test small kv_heads increases first. Validate joint effects via high-visit combinations. Avoid overfitting to single trials. Focus on convergence and low-BPB stability across repeated configurations.\"\n}"
+    },
+    {
+     "seed": 302001306,
+     "prompt_sha": "70c1dfd561913ea25ff6d1661518dc7fc52868b84878b19a1ad1c37a1786711a",
+     "seconds": 0.554,
+     "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 907,
+      "total_tokens": 979,
+      "prompt_tokens_details": {
+       "cached_tokens": 385
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Compare (2, L, swiglu, learned) to the current best (1, SSSL, swiglu, learned) to evaluate whether a longer attention window (L) with a learned value gate improves feature alignment and reduces BPB despite reduced context efficiency.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "2",
+    "L",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4859707114328773,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 22,
+   "choice": "4",
+   "test": "Compare (1, SSSSLL, swiglu, learned) to the current best (1, SSSL, swiglu, learned) to evaluate whether extending the attention window to SSSSLL with a learned value gate improves long-range feature alignment and reduces BPB by capturing more global context.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "reflection": "Trial 5 (2, L, swiglu, learned) showed 1.48597 BPB, predicted better but only marginally improved over best (1.4711), suggesting long windows don't strongly benefit with learned gates.",
+   "hypothesis": "Testing (4, L, swiglu, learned) will reduce BPB below 1.471 due to better feature alignment in long-range contexts with learned gates.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "shortlist": [
+    40,
+    17,
+    41,
+    22
+   ],
+   "initial_policy_shortlist": [
+    40,
+    17,
+    41,
+    22
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 520310565,
+     "prompt_sha": "0b057a2fbc8d815755348cf73afd464f84a1f8a266bedd60528195b39d8f6a13",
+     "seconds": 1.339,
+     "usage": {
+      "completion_tokens": 261,
+      "prompt_tokens": 1238,
+      "total_tokens": 1499,
+      "prompt_tokens_details": {
+       "cached_tokens": 771
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 5 (2, L, swiglu, learned) showed 1.48597 BPB, predicted better but only marginally improved over best (1.4711), suggesting long windows don't strongly benefit with learned gates.\",\n  \"hypothesis\": \"Testing (4, L, swiglu, learned) will reduce BPB below 1.471 due to better feature alignment in long-range contexts with learned gates.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.\"\n}"
+    },
+    {
+     "seed": 1878469216,
+     "prompt_sha": "e9df9e4eb75df016a20518aded7b728a26ea740425151504925693fc9cd6576c",
+     "seconds": 0.547,
+     "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 1054,
+      "total_tokens": 1134,
+      "prompt_tokens_details": {
+       "cached_tokens": 522
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Compare (1, SSSSLL, swiglu, learned) to the current best (1, SSSL, swiglu, learned) to evaluate whether extending the attention window to SSSSLL with a learned value gate improves long-range feature alignment and reduces BPB by capturing more global context.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "1",
+    "SSSSLL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4812593923148238,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 10,
+   "choice": "4",
+   "test": "Compare (1, SL, swiglu, learned) to the current best (1, SSSL, swiglu, learned) to evaluate whether a shorter but structured window (SL) with a learned value gate improves feature alignment and reduces BPB by balancing context efficiency and gate adaptability.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "reflection": "Trial 6 predicted (1, SSSSLL, swiglu, learned) would reduce BPB below 1.471, but actual BPB was 1.481 — higher than predicted, indicating long windows with learned gates may not improve alignment as expected.",
+   "hypothesis": "Testing (4, SSSL, swiglu, learned) will reduce BPB below 1.471 due to synergistic gate and window effects, improving feature alignment without kv_heads overhead.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "shortlist": [
+    40,
+    17,
+    41,
+    10
+   ],
+   "initial_policy_shortlist": [
+    40,
+    17,
+    41,
+    10
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 774373656,
+     "prompt_sha": "10185543d31ef81106386fd0b9c50129005dba1a7d4e96b078987db48f9c5712",
+     "seconds": 1.438,
+     "usage": {
+      "completion_tokens": 271,
+      "prompt_tokens": 1291,
+      "total_tokens": 1562,
+      "prompt_tokens_details": {
+       "cached_tokens": 502
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 predicted (1, SSSSLL, swiglu, learned) would reduce BPB below 1.471, but actual BPB was 1.481 — higher than predicted, indicating long windows with learned gates may not improve alignment as expected.\",\n  \"hypothesis\": \"Testing (4, SSSL, swiglu, learned) will reduce BPB below 1.471 due to synergistic gate and window effects, improving feature alignment without kv_heads overhead.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.\"\n}"
+    },
+    {
+     "seed": 199776458,
+     "prompt_sha": "f0190fde46691cfe20b428e79db7b8e39be11ae12c038dab4079da335f6fb585",
+     "seconds": 0.552,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1111,
+      "total_tokens": 1188,
+      "prompt_tokens_details": {
+       "cached_tokens": 179
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Compare (1, SL, swiglu, learned) to the current best (1, SSSL, swiglu, learned) to evaluate whether a shorter but structured window (SL) with a learned value gate improves feature alignment and reduces BPB by balancing context efficiency and gate adaptability.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "1",
+    "SL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4712364523179968,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 70,
+   "choice": "4",
+   "test": "Testing (4, SSSSLL, swiglu, learned) against (1, SSSL, swiglu, learned) to evaluate whether extending the attention window to SSSSLL with a learned value gate improves long-range feature alignment and reduces BPB by capturing more global context.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "reflection": "Trial 7 predicted (4, SSSL, swiglu, learned) would beat 1.471, but no data confirms it—only (1, SL, swiglu, learned) improved slightly, indicating window and gate synergy may not scale with kv_heads.",
+   "hypothesis": "Testing (4, L, swiglu, learned) will reduce BPB below 1.471 due to long-range feature alignment via learned gates.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "shortlist": [
+    40,
+    17,
+    41,
+    70
+   ],
+   "initial_policy_shortlist": [
+    40,
+    17,
+    41,
+    70
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1506726269,
+     "prompt_sha": "f34ffb94db271ef68cabf9511b9890665395129825bc0cbb9bd350ed35d410aa",
+     "seconds": 1.463,
+     "usage": {
+      "completion_tokens": 262,
+      "prompt_tokens": 1335,
+      "total_tokens": 1597,
+      "prompt_tokens_details": {
+       "cached_tokens": 560
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 predicted (4, SSSL, swiglu, learned) would beat 1.471, but no data confirms it—only (1, SL, swiglu, learned) improved slightly, indicating window and gate synergy may not scale with kv_heads.\",\n  \"hypothesis\": \"Testing (4, L, swiglu, learned) will reduce BPB below 1.471 due to long-range feature alignment via learned gates.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.\"\n}"
+    },
+    {
+     "seed": 1300631000,
+     "prompt_sha": "1531e9c3063feadfa2c84216136bf445b8fb8436a8625ecabe2dfde3ede58c9b",
+     "seconds": 0.563,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1149,
+      "total_tokens": 1226,
+      "prompt_tokens_details": {
+       "cached_tokens": 311
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Testing (4, SSSSLL, swiglu, learned) against (1, SSSL, swiglu, learned) to evaluate whether extending the attention window to SSSSLL with a learned value gate improves long-range feature alignment and reduces BPB by capturing more global context.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "4",
+    "SSSSLL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4930337393098123,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 40,
+   "choice": "1",
+   "test": "Compare (2, SSSL, swiglu, learned) to the current best (1, SSSL, swiglu, learned) to evaluate whether doubling kv_heads with a learned value gate improves feature alignment in dense contexts through enhanced gate adaptability, despite increased parameter count.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "reflection": "Trial 8 (4, SSSSLL, swiglu, learned) achieved 1.493 BPB — worse than best (1.471), showing long windows don't compensate for kv_heads expansion without gate synergy.",
+   "hypothesis": "Testing (4, L, swiglu, learned) will reduce BPB below 1.471 due to learned gates enhancing long-range alignment in sparse contexts.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "shortlist": [
+    40,
+    17,
+    41,
+    23
+   ],
+   "initial_policy_shortlist": [
+    40,
+    17,
+    41,
+    23
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 742079816,
+     "prompt_sha": "d660f3bed1e70572a250f0deb47bc6647d6fc484ff044ee0c0fafb668e572166",
+     "seconds": 1.374,
+     "usage": {
+      "completion_tokens": 257,
+      "prompt_tokens": 1369,
+      "total_tokens": 1626,
+      "prompt_tokens_details": {
+       "cached_tokens": 588
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 (4, SSSSLL, swiglu, learned) achieved 1.493 BPB — worse than best (1.471), showing long windows don't compensate for kv_heads expansion without gate synergy.\",\n  \"hypothesis\": \"Testing (4, L, swiglu, learned) will reduce BPB below 1.471 due to learned gates enhancing long-range alignment in sparse contexts.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.\"\n}"
+    },
+    {
+     "seed": 439651517,
+     "prompt_sha": "2faf956f8e1f890c699c194fa09d109170e691e063378b55586966e87588e1df",
+     "seconds": 0.578,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1178,
+      "total_tokens": 1252,
+      "prompt_tokens_details": {
+       "cached_tokens": 339
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare (2, SSSL, swiglu, learned) to the current best (1, SSSL, swiglu, learned) to evaluate whether doubling kv_heads with a learned value gate improves feature alignment in dense contexts through enhanced gate adaptability, despite increased parameter count.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "2",
+    "SSSL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4799762791409528,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 4,
+   "choice": "4",
+   "test": "Testing (1, L, swiglu, learned) against the current best (1, SSSL, swiglu, learned) to evaluate whether a shorter long-range window (L) with a learned value gate improves feature alignment by enabling adaptive gate responses in sparse, long-range contexts without sacrificing efficiency.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "reflection": "Trial 9 predicted (2, SSSL, swiglu, learned) would outperform (1, SSSL, swiglu, learned), but BPB increased to 1.4799763 — a worse result, indicating kv_heads doubling may not improve alignment without better window or gate synergy.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to enhanced long-range context and learned gate adaptability, especially when combined with high kv_heads and swiglu.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "shortlist": [
+    17,
+    41,
+    23,
+    4
+   ],
+   "initial_policy_shortlist": [
+    17,
+    41,
+    23,
+    4
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1861642267,
+     "prompt_sha": "c02154885c52c7dbd1e7c09c094c0b40ae40cde1ba34cf4920eaf6290001031c",
+     "seconds": 1.521,
+     "usage": {
+      "completion_tokens": 287,
+      "prompt_tokens": 1391,
+      "total_tokens": 1678,
+      "prompt_tokens_details": {
+       "cached_tokens": 619
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 9 predicted (2, SSSL, swiglu, learned) would outperform (1, SSSL, swiglu, learned), but BPB increased to 1.4799763 — a worse result, indicating kv_heads doubling may not improve alignment without better window or gate synergy.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to enhanced long-range context and learned gate adaptability, especially when combined with high kv_heads and swiglu.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.\"\n}"
+    },
+    {
+     "seed": 515174678,
+     "prompt_sha": "5cf508bf8dee41d88f637f355ddce2fe64a33372665baccfc79da49af298fce7",
+     "seconds": 0.602,
+     "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 1229,
+      "total_tokens": 1308,
+      "prompt_tokens_details": {
+       "cached_tokens": 370
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Testing (1, L, swiglu, learned) against the current best (1, SSSL, swiglu, learned) to evaluate whether a shorter long-range window (L) with a learned value gate improves feature alignment by enabling adaptive gate responses in sparse, long-range contexts without sacrificing efficiency.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "1",
+    "L",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4751960201020828,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 23,
+   "choice": "3",
+   "test": "Comparing (1, SSSSLL, swiglu, constant) to the current best (1, SSSL, swiglu, learned) to evaluate whether extending the attention window to SSSSLL improves long-range feature alignment via enhanced context capture, despite the absence of a learned gate.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "reflection": "Trial 2 (1, SSSL, swiglu, learned) achieved 1.4710971 BPB — the best so far. Its combination of learned gate, swiglu, and moderate window shows strong synergy, validating the priority on learned gates with swiglu in long-range contexts.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to enhanced long-range context and learned gate adaptability, especially with high kv_heads.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "shortlist": [
+    17,
+    41,
+    23,
+    5
+   ],
+   "initial_policy_shortlist": [
+    17,
+    41,
+    23,
+    5
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1858658372,
+     "prompt_sha": "b2b0195b2393d8ae5a5346e3dac58ca7c41441a257db37373a92569612b31e7b",
+     "seconds": 1.502,
+     "usage": {
+      "completion_tokens": 281,
+      "prompt_tokens": 1431,
+      "total_tokens": 1712,
+      "prompt_tokens_details": {
+       "cached_tokens": 647
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (1, SSSL, swiglu, learned) achieved 1.4710971 BPB — the best so far. Its combination of learned gate, swiglu, and moderate window shows strong synergy, validating the priority on learned gates with swiglu in long-range contexts.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to enhanced long-range context and learned gate adaptability, especially with high kv_heads.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.\"\n}"
+    },
+    {
+     "seed": 1285731650,
+     "prompt_sha": "55110bb9c624f861b10e26da529d3323f6fc1a44817a0e46c4a605cfb1ea8e81",
+     "seconds": 0.622,
+     "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 1263,
+      "total_tokens": 1342,
+      "prompt_tokens_details": {
+       "cached_tokens": 398
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Comparing (1, SSSSLL, swiglu, constant) to the current best (1, SSSL, swiglu, learned) to evaluate whether extending the attention window to SSSSLL improves long-range feature alignment via enhanced context capture, despite the absence of a learned gate.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "1",
+    "SSSSLL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.4874070545202032,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 53,
+   "choice": "4",
+   "test": "Testing (4, L, swiglu, constant) against (1, SSSL, swiglu, learned) to evaluate whether higher kv_heads with a constant value gate improves long-range feature alignment in dense contexts by increasing context representation, despite the absence of learned adaptability.",
+   "prediction": "worse",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "reflection": "Trial 11 (1, SSSSLL, swiglu, constant) showed 1.487 BPB, worse than current best (1.471), confirming long windows without learned gates fail to improve alignment.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to synergistic long-range context and learned gate adaptability.",
+   "width": 4,
+   "score_levels": 4,
+   "proposed_width": 4,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "shortlist": [
+    17,
+    41,
+    5,
+    53
+   ],
+   "initial_policy_shortlist": [
+    17,
+    41,
+    5,
+    53
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 26169079,
+     "prompt_sha": "c829f1c45eed7c4e424f725690a73464b787458bf516a69499dccf4dabe6335a",
+     "seconds": 1.407,
+     "usage": {
+      "completion_tokens": 260,
+      "prompt_tokens": 1476,
+      "total_tokens": 1736,
+      "prompt_tokens_details": {
+       "cached_tokens": 678
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (1, SSSSLL, swiglu, constant) showed 1.487 BPB, worse than current best (1.471), confirming long windows without learned gates fail to improve alignment.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to synergistic long-range context and learned gate adaptability.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.\"\n}"
+    },
+    {
+     "seed": 832590441,
+     "prompt_sha": "754fa43fd49eece32942d1e61503e321082089d91957acaf055d4b3d3252d8ea",
+     "seconds": 0.577,
+     "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 1284,
+      "total_tokens": 1359,
+      "prompt_tokens_details": {
+       "cached_tokens": 429
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Testing (4, L, swiglu, constant) against (1, SSSL, swiglu, learned) to evaluate whether higher kv_heads with a constant value gate improves long-range feature alignment in dense contexts by increasing context representation, despite the absence of learned adaptability.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "4",
+    "L",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.4986576114836416,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 41,
+   "choice": "2",
+   "test": "Testing (2, SSSL, swiglu, constant) against the current best (1, SSSL, swiglu, learned) to evaluate whether doubling kv_heads in a fixed long-window, swiglu, learned-gate configuration improves context representation and efficiency by leveraging higher parallelism without sacrificing gate adaptability.",
+   "prediction": "worse",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "reflection": "Trial 12 (4, L, swiglu, constant) had BPB 1.4986 > 1.471, confirming learned gates and long windows outperform constant gates in high-kt configurations.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to synergistic long-range context and learned gate adaptability.",
+   "width": 3,
+   "score_levels": 4,
+   "proposed_width": 3,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.",
+   "shortlist": [
+    17,
+    41,
+    5
+   ],
+   "initial_policy_shortlist": [
+    17,
+    41,
+    5,
+    52
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1218714377,
+     "prompt_sha": "9ed67615e3c49f7938829ff3df304c5ccc44898634aa18ba6a072e65f3fec613",
+     "seconds": 1.409,
+     "usage": {
+      "completion_tokens": 259,
+      "prompt_tokens": 1509,
+      "total_tokens": 1768,
+      "prompt_tokens_details": {
+       "cached_tokens": 707
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 12 (4, L, swiglu, constant) had BPB 1.4986 > 1.471, confirming learned gates and long windows outperform constant gates in high-kt configurations.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to synergistic long-range context and learned gate adaptability.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and long windows; validate joint effects in high-visit combinations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence across configurations.\"\n}"
+    },
+    {
+     "seed": 1074892271,
+     "prompt_sha": "1f73bffc772b736087cab43f3c039b315786f48559456f50a15779a2f3cfd1ff",
+     "seconds": 0.681,
+     "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 1303,
+      "total_tokens": 1386,
+      "prompt_tokens_details": {
+       "cached_tokens": 458
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing (2, SSSL, swiglu, constant) against the current best (1, SSSL, swiglu, learned) to evaluate whether doubling kv_heads in a fixed long-window, swiglu, learned-gate configuration improves context representation and efficiency by leveraging higher parallelism without sacrificing gate adaptability.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "2",
+    "SSSL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.488154348300563,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 68,
+   "choice": "3",
+   "test": "Testing (4, SSSSLL, gelu, learned) compares a learned value gate with swiglu in a long window and high kv_heads configuration to evaluate whether gate adaptability compensates for gelu's lower non-linearity in long-range context modeling, despite the fixed MLP expansion.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.4",
+   "instruction": "Prioritize learned gates with swiglu and long windows; validate joint effects in high-visit configurations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence.",
+   "reflection": "Trial 13 predicts (2, SSSL, swiglu, constant) should improve over (1, SSSL, swiglu, learned) but actual BPB (1.488) is worse, indicating kv_heads doubling without learned gate adaptation fails to compensate for context loss.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-window and learned gate effects in high-head configurations.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.4",
+   "proposed_instruction": "Prioritize learned gates with swiglu and long windows; validate joint effects in high-visit configurations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence.",
+   "shortlist": [
+    71,
+    17,
+    68
+   ],
+   "initial_policy_shortlist": [
+    17,
+    5,
+    52,
+    46
+   ],
+   "rank": 3,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 428611297,
+     "prompt_sha": "c726a0f6914cb8f71d4b7f7f53975dec6b5cb8bfce75d9a50ea0feead81f966c",
+     "seconds": 1.57,
+     "usage": {
+      "completion_tokens": 292,
+      "prompt_tokens": 1531,
+      "total_tokens": 1823,
+      "prompt_tokens_details": {
+       "cached_tokens": 736
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 predicts (2, SSSL, swiglu, constant) should improve over (1, SSSL, swiglu, learned) but actual BPB (1.488) is worse, indicating kv_heads doubling without learned gate adaptation fails to compensate for context loss.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-window and learned gate effects in high-head configurations.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.4\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with swiglu and long windows; validate joint effects in high-visit configurations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence.\"\n}"
+    },
+    {
+     "seed": 2031727153,
+     "prompt_sha": "2bd9f0bbd0589e8ec65b5ce1c21e1be617293e68e547d2fd57050136f11bd909",
+     "seconds": 0.593,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1362,
+      "total_tokens": 1439,
+      "prompt_tokens_details": {
+       "cached_tokens": 487
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing (4, SSSSLL, gelu, learned) compares a learned value gate with swiglu in a long window and high kv_heads configuration to evaluate whether gate adaptability compensates for gelu's lower non-linearity in long-range context modeling, despite the fixed MLP expansion.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "4",
+    "SSSSLL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.489557285877876,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 71,
+   "choice": "1",
+   "test": "Comparing (4, SSSSLL, swiglu, constant) to the current best (1, SSSL, swiglu, learned) to evaluate whether a high kv_heads configuration with a long window and swiglu activation improves context representation through increased parallelism, despite the absence of a learned value gate.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.4",
+   "instruction": "Prioritize learned gates with swiglu and long windows; validate joint effects in high-visit configurations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence.",
+   "reflection": "Trial 14 (4, SSSSLL, gelu, learned) showed 1.4895573 BPB, worse than the best (1.4710971), indicating gelu underperforms swiglu in long windows with learned gates, confirming non-linearity matters more than gate learnability alone.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to synergistic long-range context and learned gate adaptability.",
+   "width": 3,
+   "score_levels": 6,
+   "proposed_width": 3,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.4",
+   "proposed_instruction": "Prioritize learned gates with swiglu and long windows; validate joint effects in high-visit configurations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence.",
+   "shortlist": [
+    71,
+    17,
+    69
+   ],
+   "initial_policy_shortlist": [
+    17,
+    5,
+    52,
+    46
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1394792520,
+     "prompt_sha": "f5903249f88a76eb1bd6d83a836c92efa159f2241d1390570de3238d8845c094",
+     "seconds": 1.623,
+     "usage": {
+      "completion_tokens": 303,
+      "prompt_tokens": 1576,
+      "total_tokens": 1879,
+      "prompt_tokens_details": {
+       "cached_tokens": 768
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 14 (4, SSSSLL, gelu, learned) showed 1.4895573 BPB, worse than the best (1.4710971), indicating gelu underperforms swiglu in long windows with learned gates, confirming non-linearity matters more than gate learnability alone.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will reduce BPB below 1.471 due to synergistic long-range context and learned gate adaptability.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.4\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with swiglu and long windows; validate joint effects in high-visit configurations. Test kv_heads expansion only after confirming window and gate synergy. Avoid single-variable overfitting; focus on stable, low-BPB convergence.\"\n}"
+    },
+    {
+     "seed": 1645908502,
+     "prompt_sha": "6c6c049e753e9daaf52dd962cffe7ced5f498c3e11d134205e1d520c1e0125ba",
+     "seconds": 0.629,
+     "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 1399,
+      "total_tokens": 1482,
+      "prompt_tokens_details": {
+       "cached_tokens": 519
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Comparing (4, SSSSLL, swiglu, constant) to the current best (1, SSSL, swiglu, learned) to evaluate whether a high kv_heads configuration with a long window and swiglu activation improves context representation through increased parallelism, despite the absence of a learned value gate.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "4",
+    "SSSSLL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.502418430023388,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 66,
+   "choice": "2",
+   "test": "Testing (4, SSSSLL, relu2, learned) evaluates whether the learned value gate with relu2 activation in a long-window, high-parallelism setting improves context modeling efficiency by combining non-linear expressiveness with adaptive gating, despite relu2's lower capacity compared to swiglu.",
+   "prediction": "better",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "reflection": "Trial 15 (4, SSSSLL, swiglu, constant) showed BPB 1.502 > 1.471, contradicting prediction of improvement; high kv_heads + long window without learned gate fails to compensate for lack of adaptability.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and learned gate adaptability in high-parallelism settings.",
+   "width": 3,
+   "score_levels": 5,
+   "proposed_width": 3,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "proposed_instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "shortlist": [
+    69,
+    66,
+    67
+   ],
+   "initial_policy_shortlist": [
+    17,
+    5,
+    52,
+    46
+   ],
+   "rank": 2,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 2032994869,
+     "prompt_sha": "c3771b8302504c659c11b38ec0f1d4ca41f826e1a75327eeb64c8730e1e2b221",
+     "seconds": 1.564,
+     "usage": {
+      "completion_tokens": 289,
+      "prompt_tokens": 1617,
+      "total_tokens": 1906,
+      "prompt_tokens_details": {
+       "cached_tokens": 797
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 15 (4, SSSSLL, swiglu, constant) showed BPB 1.502 > 1.471, contradicting prediction of improvement; high kv_heads + long window without learned gate fails to compensate for lack of adaptability.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and learned gate adaptability in high-parallelism settings.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.\"\n}"
+    },
+    {
+     "seed": 255790405,
+     "prompt_sha": "bfcb7b28fc1a0b9b8228ded8f03151c8315090334fc19dc22b9e3f7ce0d2d302",
+     "seconds": 0.604,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1426,
+      "total_tokens": 1503,
+      "prompt_tokens_details": {
+       "cached_tokens": 548
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing (4, SSSSLL, relu2, learned) evaluates whether the learned value gate with relu2 activation in a long-window, high-parallelism setting improves context modeling efficiency by combining non-linear expressiveness with adaptive gating, despite relu2's lower capacity compared to swiglu.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "4",
+    "SSSSLL",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.4892542942287657,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 69,
+   "choice": "1",
+   "test": "Testing (4, SSSSLL, gelu, constant) evaluates whether a long-window, high-parallelism configuration with gelu activation and constant value gate outperforms the current best (1, SSSL, swiglu, learned) by leveraging extended context modeling, despite gelu's lower non-linearity and lack of learned gate adaptability.",
+   "prediction": "worse",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "reflection": "Trial 16 (4, SSSSLL, relu2, learned) showed 1.4892543 BPB, worse than the best (1.4710971), indicating relu2 underperforms swiglu in long-window, high-parallelism with learned gates.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and learned gate adaptability in high-parallelism settings.",
+   "width": 3,
+   "score_levels": 5,
+   "proposed_width": 3,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "proposed_instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "shortlist": [
+    69,
+    67,
+    17
+   ],
+   "initial_policy_shortlist": [
+    17,
+    5,
+    52,
+    46
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 557788937,
+     "prompt_sha": "8e57430b860b7859cda4e50330249961da74a2db33284314fbba663d33d06b08",
+     "seconds": 1.608,
+     "usage": {
+      "completion_tokens": 297,
+      "prompt_tokens": 1644,
+      "total_tokens": 1941,
+      "prompt_tokens_details": {
+       "cached_tokens": 827
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 16 (4, SSSSLL, relu2, learned) showed 1.4892543 BPB, worse than the best (1.4710971), indicating relu2 underperforms swiglu in long-window, high-parallelism with learned gates.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and learned gate adaptability in high-parallelism settings.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.\"\n}"
+    },
+    {
+     "seed": 2084004156,
+     "prompt_sha": "b3801275426e246b818cbb1613795d49ea68e00eebd7194770699ecce03f1092",
+     "seconds": 0.732,
+     "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 1465,
+      "total_tokens": 1556,
+      "prompt_tokens_details": {
+       "cached_tokens": 578
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing (4, SSSSLL, gelu, constant) evaluates whether a long-window, high-parallelism configuration with gelu activation and constant value gate outperforms the current best (1, SSSL, swiglu, learned) by leveraging extended context modeling, despite gelu's lower non-linearity and lack of learned gate adaptability.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "4",
+    "SSSSLL",
+    "gelu",
+    "constant"
+   ],
+   "bpb": 1.4964648919315373,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 67,
+   "choice": "1",
+   "test": "Testing (4, SSSSLL, relu2, constant) compares a long-window, high-parallelism configuration with constant value gating and relu2 activation to the current best (1, SSSL, swiglu, learned), evaluating whether relu2's simpler non-linearity and fixed gating can match swiglu's expressiveness in extended context modeling.",
+   "prediction": "worse",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "reflection": "Trial 17 (4, SSSSLL, gelu, constant) had BPB 1.496 > 1.471, confirming learned gates and swiglu outperform gelu in long-window, high-parallelism settings.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and adaptive gating.",
+   "width": 1,
+   "score_levels": 5,
+   "proposed_width": 1,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "proposed_instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "shortlist": [
+    67
+   ],
+   "initial_policy_shortlist": [
+    17,
+    5,
+    52,
+    46
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1479319365,
+     "prompt_sha": "bc483b137484e623239a6fa899915d884f3a4a5d235dd040fd13226eb3217f03",
+     "seconds": 1.522,
+     "usage": {
+      "completion_tokens": 277,
+      "prompt_tokens": 1692,
+      "total_tokens": 1969,
+      "prompt_tokens_details": {
+       "cached_tokens": 858
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 17 (4, SSSSLL, gelu, constant) had BPB 1.496 > 1.471, confirming learned gates and swiglu outperform gelu in long-window, high-parallelism settings.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and adaptive gating.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.\"\n}"
+    },
+    {
+     "seed": 2027878719,
+     "prompt_sha": "1135d2f6754f35bb8bbafe5ced4320515b7cd11a8eecf4c7fabf3d85986ccbf2",
+     "seconds": 0.704,
+     "usage": {
+      "completion_tokens": 91,
+      "prompt_tokens": 1464,
+      "total_tokens": 1555,
+      "prompt_tokens_details": {
+       "cached_tokens": 609
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing (4, SSSSLL, relu2, constant) compares a long-window, high-parallelism configuration with constant value gating and relu2 activation to the current best (1, SSSL, swiglu, learned), evaluating whether relu2's simpler non-linearity and fixed gating can match swiglu's expressiveness in extended context modeling.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "4",
+    "SSSSLL",
+    "relu2",
+    "constant"
+   ],
+   "bpb": 1.4895338210475622,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 17,
+   "choice": "1",
+   "test": "Testing (1, SSSL, swiglu, constant) compares a low-parallelism, short-window configuration with constant value gating to the current best (1, SSSL, swiglu, learned), evaluating whether fixed gating in a simple architecture can maintain efficiency without learned adaptability, despite reduced flexibility.",
+   "prediction": "worse",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "reflection": "Trial 18 (4, SSSSLL, relu2, constant) showed 1.4895 BPB, worse than best (1.4711), confirming learned gates and swiglu outperform simpler components in long-window, high-parallelism settings.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and learned gate adaptability in high-parallelism settings.",
+   "width": 1,
+   "score_levels": 4,
+   "proposed_width": 1,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "proposed_instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "shortlist": [
+    17
+   ],
+   "initial_policy_shortlist": [
+    17,
+    5,
+    52,
+    46
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 239031311,
+     "prompt_sha": "e37210cd13615d7d9fe3767abf7afae5859d9fadb220bbe9e8f8af820a7c5e81",
+     "seconds": 1.582,
+     "usage": {
+      "completion_tokens": 290,
+      "prompt_tokens": 1728,
+      "total_tokens": 2018,
+      "prompt_tokens_details": {
+       "cached_tokens": 890
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 18 (4, SSSSLL, relu2, constant) showed 1.4895 BPB, worse than best (1.4711), confirming learned gates and swiglu outperform simpler components in long-window, high-parallelism settings.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and learned gate adaptability in high-parallelism settings.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.\"\n}"
+    },
+    {
+     "seed": 176455015,
+     "prompt_sha": "f8aa4865fe574c9fbee0018073f30e2c1eba41ef97e45d398c1b4d529fac0fd1",
+     "seconds": 0.764,
+     "usage": {
+      "completion_tokens": 86,
+      "prompt_tokens": 1512,
+      "total_tokens": 1598,
+      "prompt_tokens_details": {
+       "cached_tokens": 641
+      }
+     },
+     "raw": "{\n  \"choice\": \"1\",\n  \"test\": \"Testing (1, SSSL, swiglu, constant) compares a low-parallelism, short-window configuration with constant value gating to the current best (1, SSSL, swiglu, learned), evaluating whether fixed gating in a simple architecture can maintain efficiency without learned adaptability, despite reduced flexibility.\",\n  \"prediction\": \"worse\"\n}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "1",
+    "SSSL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.4776131054201305,
+   "best": 1.4710971246093272,
+   "improved": false
+  },
+  {
+   "index": 5,
+   "choice": "1",
+   "test": "Testing (1, L, swiglu, constant) compares a low-parallelism, short-window configuration with constant value gating to the current best (1, SSSL, swiglu, learned), evaluating whether fixed gating in a simple architecture can maintain efficiency without learned adaptability, despite reduced flexibility and shorter context modeling.",
+   "prediction": "worse",
+   "program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "reflection": "Trial 2 (1, SSSL, swiglu, learned) achieved 1.4710971 BPB — the best so far. Its combination of learned gate, swiglu, and moderate window shows strong synergy, validating the priority on learned gates with swiglu in long-range contexts.",
+   "hypothesis": "Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and learned gate adaptability in high-parallelism settings.",
+   "width": 1,
+   "score_levels": 3,
+   "proposed_width": 1,
+   "proposed_program": "max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45",
+   "proposed_instruction": "Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.",
+   "shortlist": [
+    5
+   ],
+   "initial_policy_shortlist": [
+    5,
+    52,
+    46,
+    35
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2016332906,
+     "prompt_sha": "de9adc66aff8216a1631c0b864bc61e479ec3ad2d59c1f5c296473cfc0079706",
+     "seconds": 1.619,
+     "usage": {
+      "completion_tokens": 296,
+      "prompt_tokens": 1761,
+      "total_tokens": 2057,
+      "prompt_tokens_details": {
+       "cached_tokens": 921
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (1, SSSL, swiglu, learned) achieved 1.4710971 BPB — the best so far. Its combination of learned gate, swiglu, and moderate window shows strong synergy, validating the priority on learned gates with swiglu in long-range contexts.\",\n  \"hypothesis\": \"Testing (4, SSSSLL, swiglu, learned) will achieve BPB < 1.471 due to synergistic long-range context and learned gate adaptability in high-parallelism settings.\",\n  \"program\": \"max(0.05 * (count('kv_heads') > 0), 0.01) * (1.0 - (low('value_gate') > 1.47)) + (same('mlp') * 0.3) + (same('window_pattern') * 0.15) + (count('value_gate') > 0) * 0.05 + (window_pattern == 'SSSSLL' and kv_heads == 4) * 0.45\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize learned gates with swiglu and long windows in high-parallelism settings. Validate joint effects before scaling kv_heads. Avoid overfitting to single-axis changes; focus on stable, synergistic convergence.\"\n}"
+    },
+    {
+     "seed": 1994643854,
+     "prompt_sha": "bf3b64383304d33b9c4e7f0e1d13c6242c7f122930dc264648d731a3a983d2dd",
+     "seconds": 0.705,
+     "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 1550,
+      "total_tokens": 1639,
+      "prompt_tokens_details": {
+       "cached_tokens": 672
+      }
+     },
+     "raw": "{\n  \"choice\": \"1\",\n  \"test\": \"Testing (1, L, swiglu, constant) compares a low-parallelism, short-window configuration with constant value gating to the current best (1, SSSL, swiglu, learned), evaluating whether fixed gating in a simple architecture can maintain efficiency without learned adaptability, despite reduced flexibility and shorter context modeling.\",\n  \"prediction\": \"worse\"\n}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "1",
+    "L",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.4844083020264411,
+   "best": 1.4710971246093272,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The prediction that (4, SSSSLL, swiglu, learned) would achieve BPB < 1.471 was not validated by measurement, as the actual BPB of this configuration was not observed in the dataset.",
+  "finding": "The best observed design is (1, SSSL, swiglu, learned) with BPB 1.4710971, demonstrating that learned value gating with swiglu in a moderate window (SSSL) yields optimal performance under low-parallelism conditions.",
+  "revision": "The search method was revised to prioritize synergistic combinations over single-axis optimization, as individual improvements (e.g., in kv_heads or window pattern) were inconsistent and often counteracted by other factors.",
+  "next_hypothesis": "Test (4, SSSSLL, swiglu, learned) to validate whether long-range context and learned gating synergize in high-parallelism settings, even without prior empirical confirmation of its BPB.",
+  "trace": {
+   "seed": 1967133414,
+   "prompt_sha": "73536dac594ae52ff8a3081c117503f9dbd10e56c6cf19c734b0751c549b6d09",
+   "seconds": 1.4,
+   "usage": {
+    "completion_tokens": 222,
+    "prompt_tokens": 1312,
+    "total_tokens": 1534,
+    "prompt_tokens_details": {
+     "cached_tokens": 703
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The prediction that (4, SSSSLL, swiglu, learned) would achieve BPB < 1.471 was not validated by measurement, as the actual BPB of this configuration was not observed in the dataset.\",\n  \"finding\": \"The best observed design is (1, SSSL, swiglu, learned) with BPB 1.4710971, demonstrating that learned value gating with swiglu in a moderate window (SSSL) yields optimal performance under low-parallelism conditions.\",\n  \"revision\": \"The search method was revised to prioritize synergistic combinations over single-axis optimization, as individual improvements (e.g., in kv_heads or window pattern) were inconsistent and often counteracted by other factors.\",\n  \"next_hypothesis\": \"Test (4, SSSSLL, swiglu, learned) to validate whether long-range context and learned gating synergize in high-parallelism settings, even without prior empirical confirmation of its BPB.\"\n}"
+  }
+ }
+}

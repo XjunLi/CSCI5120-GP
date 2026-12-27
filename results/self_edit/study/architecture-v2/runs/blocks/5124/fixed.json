@@ -1,0 +1,1260 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "dd3754e57e0c1368af0d6b3595d17972d929cc243817846eb4834a45b501938d",
+ "seed": 5124,
+ "domain": "blocks",
+ "arm": "fixed",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 111,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "2",
+    "channel"
+   ],
+   "bpb": 1.4838016578037305,
+   "best": 1.4838016578037305,
+   "improved": true
+  },
+  {
+   "index": 513,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "2",
+    "SL",
+    "relu",
+    "3",
+    "channel"
+   ],
+   "bpb": 1.485116869385429,
+   "best": 1.4838016578037305,
+   "improved": false
+  },
+  {
+   "index": 831,
+   "choice": "1",
+   "test": "Testing kv_heads=4 with SL window, gelu mlp, expansion=2, value_gate=channel to assess whether increased kv_heads beyond 2 degrades BPB despite short-range attention benefits.",
+   "prediction": "worse",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 1 (kv_heads=1, window_pattern=SL, mlp=gelu, expansion=2, value_gate=channel) achieved lowest BPB (1.4838), suggesting gelu + short window + low kv_heads may be optimal.",
+   "hypothesis": "Increasing kv_heads to 2 with SL window and gelu mlp will slightly degrade performance due to reduced efficiency in short-range attention.",
+   "width": 2,
+   "score_levels": 4,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "proposed_instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "shortlist": [
+    831,
+    471
+   ],
+   "initial_policy_shortlist": [
+    831,
+    471
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 632466925,
+     "prompt_sha": "b3a9e3a61a20202d0bb7f674e258f3531c65b196913b26905ca316bc408f230d",
+     "seconds": 1.172,
+     "usage": {
+      "completion_tokens": 226,
+      "prompt_tokens": 740,
+      "total_tokens": 966,
+      "prompt_tokens_details": {
+       "cached_tokens": 99
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 1 (kv_heads=1, window_pattern=SL, mlp=gelu, expansion=2, value_gate=channel) achieved lowest BPB (1.4838), suggesting gelu + short window + low kv_heads may be optimal.\",\n  \"hypothesis\": \"Increasing kv_heads to 2 with SL window and gelu mlp will slightly degrade performance due to reduced efficiency in short-range attention.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.\"\n}"
+    },
+    {
+     "seed": 595799674,
+     "prompt_sha": "ab996effba0a3d8a16e766fd7834a06a52343e8bd2ddec4e6de21b63be612865",
+     "seconds": 0.434,
+     "usage": {
+      "completion_tokens": 59,
+      "prompt_tokens": 614,
+      "total_tokens": 673,
+      "prompt_tokens_details": {
+       "cached_tokens": 211
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing kv_heads=4 with SL window, gelu mlp, expansion=2, value_gate=channel to assess whether increased kv_heads beyond 2 degrades BPB despite short-range attention benefits.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "2",
+    "channel"
+   ],
+   "bpb": 1.4958377697745844,
+   "best": 1.4838016578037305,
+   "improved": false,
+   "shared_initial": true
+  },
+  {
+   "index": 471,
+   "choice": "1",
+   "test": "Testing kv_heads=2 with SL window, gelu MLP, expansion=2, value_gate=channel to validate whether a moderate increase in kv_heads improves efficiency over kv_heads=1 while maintaining short-range attention benefits.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 3 (kv_heads=4, SL, gelu, 2, channel) showed worse BPB (1.4958) vs. trial 1 (1.4838), indicating that increased kv_heads beyond 2 degrades performance despite short-range attention benefits.",
+   "hypothesis": "Increasing kv_heads to 4 with SL window and gelu mlp will further degrade BPB due to inefficient value gating and attention overhead.",
+   "width": 2,
+   "score_levels": 3,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "proposed_instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "shortlist": [
+    471,
+    1022
+   ],
+   "initial_policy_shortlist": [
+    471,
+    1022
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1482601256,
+     "prompt_sha": "b5549e768263ec33ee1c953e45f767f685f09de7500995b485324e991f53f9b7",
+     "seconds": 1.269,
+     "usage": {
+      "completion_tokens": 233,
+      "prompt_tokens": 958,
+      "total_tokens": 1191,
+      "prompt_tokens_details": {
+       "cached_tokens": 566
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 3 (kv_heads=4, SL, gelu, 2, channel) showed worse BPB (1.4958) vs. trial 1 (1.4838), indicating that increased kv_heads beyond 2 degrades performance despite short-range attention benefits.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SL window and gelu mlp will further degrade BPB due to inefficient value gating and attention overhead.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.\"\n}"
+    },
+    {
+     "seed": 1453525662,
+     "prompt_sha": "0923f5edadec8dbe8c34dba2f2d0e27cf2dbd0475e055a27151f648a3e45e30a",
+     "seconds": 0.444,
+     "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 745,
+      "total_tokens": 806,
+      "prompt_tokens_details": {
+       "cached_tokens": 211
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing kv_heads=2 with SL window, gelu MLP, expansion=2, value_gate=channel to validate whether a moderate increase in kv_heads improves efficiency over kv_heads=1 while maintaining short-range attention benefits.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "2",
+    "SL",
+    "gelu",
+    "2",
+    "channel"
+   ],
+   "bpb": 1.5012192006350142,
+   "best": 1.4838016578037305,
+   "improved": false
+  },
+  {
+   "index": 565,
+   "choice": "2",
+   "test": "Testing kv_heads=2, SSSL window, gelu MLP, expansion=3, constant value gate to evaluate if a moderate increase in expansion and short-range attention improves efficiency over the current best with channel gating and expansion=2.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 4 (kv_heads=2, SL, gelu, expansion=2, channel) showed improved BPB (1.5012) over trial 1, suggesting moderate kv_heads gains are viable with gelu and short windows.",
+   "hypothesis": "Increasing kv_heads to 4 with gelu MLP, SL window, expansion=2, and channel value gate will degrade BPB due to attention overhead and inefficient gating.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "proposed_instruction": "Prioritize gelu with short windows and moderate kv_heads; test value gate interactions under expansion changes; validate joint effects via BPB trends and prediction accuracy.",
+   "shortlist": [
+    1022,
+    565
+   ],
+   "initial_policy_shortlist": [
+    1022,
+    565
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1930949842,
+     "prompt_sha": "750d948dbd0f389c7605373b963d4a0cc1ea47b0f3121c97c472b8fd5e35586c",
+     "seconds": 1.166,
+     "usage": {
+      "completion_tokens": 229,
+      "prompt_tokens": 1083,
+      "total_tokens": 1312,
+      "prompt_tokens_details": {
+       "cached_tokens": 657
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (kv_heads=2, SL, gelu, expansion=2, channel) showed improved BPB (1.5012) over trial 1, suggesting moderate kv_heads gains are viable with gelu and short windows.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with gelu MLP, SL window, expansion=2, and channel value gate will degrade BPB due to attention overhead and inefficient gating.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize gelu with short windows and moderate kv_heads; test value gate interactions under expansion changes; validate joint effects via BPB trends and prediction accuracy.\"\n}"
+    },
+    {
+     "seed": 2140366506,
+     "prompt_sha": "4a03c4d77ca3563baf31a72e7f2b35d629a96c4d7da0b87a7f5dfa044cce3262",
+     "seconds": 0.48,
+     "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 867,
+      "total_tokens": 931,
+      "prompt_tokens_details": {
+       "cached_tokens": 408
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing kv_heads=2, SSSL window, gelu MLP, expansion=3, constant value gate to evaluate if a moderate increase in expansion and short-range attention improves efficiency over the current best with channel gating and expansion=2.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "2",
+    "SSSL",
+    "gelu",
+    "3",
+    "constant"
+   ],
+   "bpb": 1.509874518944659,
+   "best": 1.4838016578037305,
+   "improved": false
+  },
+  {
+   "index": 987,
+   "choice": "2",
+   "test": "Testing 4 query heads with SSSL window, silu MLP, expansion=4, and channel value gate to evaluate if a combination of high kv_heads, long short-range attention, and non-linear activation improves efficiency over the current best with gelu and channel gating.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 5 predicted degradation with SSSL window and expansion=3, but actual BPB (1.5098745) improved over baseline, suggesting short windows with higher expansion may benefit gelu efficiency.",
+   "hypothesis": "Increasing expansion to 3 with SSSL window and gelu MLP will reduce BPB due to better attention coverage and value gating efficiency.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "0.4 * (window_pattern == 'SSSL') + 0.3 * (mlp == 'gelu') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'constant') + 0.1 * (same('mlp') or same('window_pattern'))",
+   "proposed_instruction": "Prioritize gelu with short windows and high expansion; validate value gate interactions; focus on joint effects where prediction accuracy aligns with observed BPB trends, especially in expanding attention coverage.",
+   "shortlist": [
+    1022,
+    987
+   ],
+   "initial_policy_shortlist": [
+    1022,
+    987
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 300536374,
+     "prompt_sha": "735702aaf3c16c54cabcb01b78af4ab44f2131736274f8c818b2e051d03078e7",
+     "seconds": 1.124,
+     "usage": {
+      "completion_tokens": 212,
+      "prompt_tokens": 1218,
+      "total_tokens": 1430,
+      "prompt_tokens_details": {
+       "cached_tokens": 782
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 5 predicted degradation with SSSL window and expansion=3, but actual BPB (1.5098745) improved over baseline, suggesting short windows with higher expansion may benefit gelu efficiency.\",\n  \"hypothesis\": \"Increasing expansion to 3 with SSSL window and gelu MLP will reduce BPB due to better attention coverage and value gating efficiency.\",\n  \"program\": \"0.4 * (window_pattern == 'SSSL') + 0.3 * (mlp == 'gelu') + 0.2 * (expansion == 3) + 0.1 * (value_gate == 'constant') + 0.1 * (same('mlp') or same('window_pattern'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize gelu with short windows and high expansion; validate value gate interactions; focus on joint effects where prediction accuracy aligns with observed BPB trends, especially in expanding attention coverage.\"\n}"
+    },
+    {
+     "seed": 848887789,
+     "prompt_sha": "e5548bbc9b830905dfaaa8cb7cfe116d0e40da9aee093aea0fb2d0eabb8f1918",
+     "seconds": 0.519,
+     "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 989,
+      "total_tokens": 1060,
+      "prompt_tokens_details": {
+       "cached_tokens": 533
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 4 query heads with SSSL window, silu MLP, expansion=4, and channel value gate to evaluate if a combination of high kv_heads, long short-range attention, and non-linear activation improves efficiency over the current best with gelu and channel gating.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "4",
+    "SSSL",
+    "silu",
+    "4",
+    "channel"
+   ],
+   "bpb": 1.4804713477804763,
+   "best": 1.4804713477804763,
+   "improved": true
+  },
+  {
+   "index": 1064,
+   "choice": "1",
+   "test": "Testing 4 query heads with SSSSLL window, silu MLP, expansion=2, and shared value gate to evaluate if extended long-range attention and shared gating improve efficiency over the current best with SSSL window and channel gating, particularly in leveraging value gate reuse across heads.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 6 (kv_heads=4, window=SSSL, mlp=silu, expansion=4, value_gate=channel) achieved 1.4804713 BPB, better than prior best, validating that longer windows and silu improve efficiency with high kv_heads.",
+   "hypothesis": "Increasing expansion to 4 with SSSL window and silu MLP will further reduce BPB, especially with value gate efficiency gains.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "max(0.3 * (window_pattern == 'SSSL'), 0.4 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'channel')) + 0.1 * (same('window_pattern') or same('mlp'))",
+   "proposed_instruction": "Prioritize SSSL windows and silu MLP with high expansion; validate joint interactions via BPB trends; emphasize value gate stability and attention window synergy in next iterations.",
+   "shortlist": [
+    1064,
+    445
+   ],
+   "initial_policy_shortlist": [
+    1064,
+    445
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1496091267,
+     "prompt_sha": "d884fe072c687d35f3af905ca57d8243a21a4f67be9c6bcb3e16a1ff5986fb65",
+     "seconds": 1.194,
+     "usage": {
+      "completion_tokens": 223,
+      "prompt_tokens": 1262,
+      "total_tokens": 1485,
+      "prompt_tokens_details": {
+       "cached_tokens": 566
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (kv_heads=4, window=SSSL, mlp=silu, expansion=4, value_gate=channel) achieved 1.4804713 BPB, better than prior best, validating that longer windows and silu improve efficiency with high kv_heads.\",\n  \"hypothesis\": \"Increasing expansion to 4 with SSSL window and silu MLP will further reduce BPB, especially with value gate efficiency gains.\",\n  \"program\": \"max(0.3 * (window_pattern == 'SSSL'), 0.4 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'channel')) + 0.1 * (same('window_pattern') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize SSSL windows and silu MLP with high expansion; validate joint interactions via BPB trends; emphasize value gate stability and attention window synergy in next iterations.\"\n}"
+    },
+    {
+     "seed": 187964610,
+     "prompt_sha": "dec60c87cd563cc6ec1a18db81378f1df12fe15fe1f4408335991ff64fbf2f98",
+     "seconds": 0.543,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1048,
+      "total_tokens": 1122,
+      "prompt_tokens_details": {
+       "cached_tokens": 317
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 query heads with SSSSLL window, silu MLP, expansion=2, and shared value gate to evaluate if extended long-range attention and shared gating improve efficiency over the current best with SSSL window and channel gating, particularly in leveraging value gate reuse across heads.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "4",
+    "SSSSLL",
+    "silu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4970530088186518,
+   "best": 1.4804713477804763,
+   "improved": false
+  },
+  {
+   "index": 445,
+   "choice": "1",
+   "test": "Testing 2 query heads, L window, silu MLP, expansion=4, constant value gate to evaluate if a moderate expansion with a short, fixed-length window and non-linear activation improves efficiency over the current best with 4 heads, SSSL window, silu MLP, expansion=4, channel gate, by balancing attention coverage and computational overhead.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 7 (4, SSSSLL, silu, 2, shared) showed 1.4970530 BPB, worse than trial 6's 1.4804713, contradicting the prediction that extended long-range attention and shared gating would improve efficiency. The gain was marginal, suggesting long-range windows add overhead without sufficient value gate benefit.",
+   "hypothesis": "Increasing expansion to 4 with SSSSLL window and silu MLP, using shared value gate, will reduce BPB due to better attention coverage and gate reuse, especially in long-range interactions.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.3 * (window_pattern == 'SSSSLL'), 0.4 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'shared')) + 0.1 * (same('window_pattern') or same('mlp'))",
+   "proposed_instruction": "Prioritize joint effects of long-range attention and non-linear value gating; validate expansion gains with shared gates in extended windows; test for diminishing returns beyond expansion=4; focus on observed trends over prediction accuracy.",
+   "shortlist": [
+    445,
+    809
+   ],
+   "initial_policy_shortlist": [
+    445,
+    809
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 805590822,
+     "prompt_sha": "f3349fd7fbe42251729c325bc858fe685becfa511b188e026f370130404e3d88",
+     "seconds": 1.49,
+     "usage": {
+      "completion_tokens": 267,
+      "prompt_tokens": 1306,
+      "total_tokens": 1573,
+      "prompt_tokens_details": {
+       "cached_tokens": 596
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (4, SSSSLL, silu, 2, shared) showed 1.4970530 BPB, worse than trial 6's 1.4804713, contradicting the prediction that extended long-range attention and shared gating would improve efficiency. The gain was marginal, suggesting long-range windows add overhead without sufficient value gate benefit.\",\n  \"hypothesis\": \"Increasing expansion to 4 with SSSSLL window and silu MLP, using shared value gate, will reduce BPB due to better attention coverage and gate reuse, especially in long-range interactions.\",\n  \"program\": \"min(0.3 * (window_pattern == 'SSSSLL'), 0.4 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'shared')) + 0.1 * (same('window_pattern') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize joint effects of long-range attention and non-linear value gating; validate expansion gains with shared gates in extended windows; test for diminishing returns beyond expansion=4; focus on observed trends over prediction accuracy.\"\n}"
+    },
+    {
+     "seed": 1760190046,
+     "prompt_sha": "7f305d3d3a0255e760408bf1532397da19120bd7b70cbcae17e7e872480b03b7",
+     "seconds": 0.611,
+     "usage": {
+      "completion_tokens": 88,
+      "prompt_tokens": 1124,
+      "total_tokens": 1212,
+      "prompt_tokens_details": {
+       "cached_tokens": 347
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2 query heads, L window, silu MLP, expansion=4, constant value gate to evaluate if a moderate expansion with a short, fixed-length window and non-linear activation improves efficiency over the current best with 4 heads, SSSL window, silu MLP, expansion=4, channel gate, by balancing attention coverage and computational overhead.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "2",
+    "L",
+    "silu",
+    "4",
+    "constant"
+   ],
+   "bpb": 1.5052527115248984,
+   "best": 1.4804713477804763,
+   "improved": false
+  },
+  {
+   "index": 809,
+   "choice": "1",
+   "test": "Testing 4 query heads with L window, silu MLP, expansion=4, and output value gate to evaluate if a high kv_heads configuration with a short fixed-length window and adaptive output gating improves efficiency by balancing attention coverage and gate adaptability, despite reduced long-range modeling.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 6 (4, SSSL, silu, 4, channel) achieved 1.4804713 BPB, better than previous best, validating gelu + long-range attention + high kv_heads + expansion synergy.",
+   "hypothesis": "Increasing expansion to 4 with SSSSLL window and silu MLP, using learned value gate, will reduce BPB due to enhanced long-range modeling and gate adaptability.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "0.3 * (window_pattern == 'SSSSLL') + 0.4 * (mlp == 'silu') + 0.2 * (expansion == 4) + 0.1 * (value_gate == 'learned') + 0.1 * (same('window_pattern') or same('mlp'))",
+   "proposed_instruction": "Prioritize long-range attention with silu and high expansion; validate value gate adaptability in extended windows; test joint effects of expansion and non-linear activations on BPB stability and improvement.",
+   "shortlist": [
+    809,
+    375
+   ],
+   "initial_policy_shortlist": [
+    809,
+    375
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1363811769,
+     "prompt_sha": "25bb0604bf655187adca6276b450d45bdaf09a4dd8dc5cc24e316ccfdbd16976",
+     "seconds": 1.248,
+     "usage": {
+      "completion_tokens": 229,
+      "prompt_tokens": 1366,
+      "total_tokens": 1595,
+      "prompt_tokens_details": {
+       "cached_tokens": 627
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (4, SSSL, silu, 4, channel) achieved 1.4804713 BPB, better than previous best, validating gelu + long-range attention + high kv_heads + expansion synergy.\",\n  \"hypothesis\": \"Increasing expansion to 4 with SSSSLL window and silu MLP, using learned value gate, will reduce BPB due to enhanced long-range modeling and gate adaptability.\",\n  \"program\": \"0.3 * (window_pattern == 'SSSSLL') + 0.4 * (mlp == 'silu') + 0.2 * (expansion == 4) + 0.1 * (value_gate == 'learned') + 0.1 * (same('window_pattern') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize long-range attention with silu and high expansion; validate value gate adaptability in extended windows; test joint effects of expansion and non-linear activations on BPB stability and improvement.\"\n}"
+    },
+    {
+     "seed": 428671635,
+     "prompt_sha": "617742c19951c32b5aa19cd1bf71bdf3efd5d6177fddffbe37625ba6b67965c3",
+     "seconds": 0.545,
+     "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 1148,
+      "total_tokens": 1221,
+      "prompt_tokens_details": {
+       "cached_tokens": 378
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 query heads with L window, silu MLP, expansion=4, and output value gate to evaluate if a high kv_heads configuration with a short fixed-length window and adaptive output gating improves efficiency by balancing attention coverage and gate adaptability, despite reduced long-range modeling.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "4",
+    "L",
+    "silu",
+    "4",
+    "output"
+   ],
+   "bpb": 1.4969373336267635,
+   "best": 1.4804713477804763,
+   "improved": false
+  },
+  {
+   "index": 977,
+   "choice": "2",
+   "test": "Testing 4, SSSL, silu, 2, output with a shared value gate (not available) — alternative: testing 4, SSSL, silu, 4, shared to evaluate if high expansion with shared value gate enables efficient cross-head gating and improves BPB over the current best (1.4804713) by leveraging long-range attention and gate reuse.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 6 (4, SSSL, silu, 4, channel) achieved 1.4804713 BPB — the best so far, showing that silu + SSSL + high expansion + channel gate synergize well.",
+   "hypothesis": "Increasing value gate to 'shared' with SSSSLL window and silu MLP will reduce BPB further by enabling cross-head gating efficiency.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.3 * (window_pattern == 'SSSL'), 0.4 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'shared'), 0.2 * (kv_heads == 4)) + 0.1 * (same('mlp') or same('window_pattern'))",
+   "proposed_instruction": "Prioritize silu and long windows with shared value gates; validate joint effects of expansion and gating; focus on SSSL/SSSSLL transitions and head count trade-offs in long-range attention.",
+   "shortlist": [
+    375,
+    977
+   ],
+   "initial_policy_shortlist": [
+    375,
+    977
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1810760234,
+     "prompt_sha": "49cdb535cc294498303785f29b4b6ed162e2c53b9b0c413a69b39c772780be84",
+     "seconds": 1.277,
+     "usage": {
+      "completion_tokens": 235,
+      "prompt_tokens": 1407,
+      "total_tokens": 1642,
+      "prompt_tokens_details": {
+       "cached_tokens": 658
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (4, SSSL, silu, 4, channel) achieved 1.4804713 BPB — the best so far, showing that silu + SSSL + high expansion + channel gate synergize well.\",\n  \"hypothesis\": \"Increasing value gate to 'shared' with SSSSLL window and silu MLP will reduce BPB further by enabling cross-head gating efficiency.\",\n  \"program\": \"min(0.3 * (window_pattern == 'SSSL'), 0.4 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'shared'), 0.2 * (kv_heads == 4)) + 0.1 * (same('mlp') or same('window_pattern'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize silu and long windows with shared value gates; validate joint effects of expansion and gating; focus on SSSL/SSSSLL transitions and head count trade-offs in long-range attention.\"\n}"
+    },
+    {
+     "seed": 723210273,
+     "prompt_sha": "2b71ddcb14b33f4cbb570b6f7b76e4354046984ef124b40d80870cbafe864d63",
+     "seconds": 0.669,
+     "usage": {
+      "completion_tokens": 99,
+      "prompt_tokens": 1185,
+      "total_tokens": 1284,
+      "prompt_tokens_details": {
+       "cached_tokens": 409
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 4, SSSL, silu, 2, output with a shared value gate (not available) — alternative: testing 4, SSSL, silu, 4, shared to evaluate if high expansion with shared value gate enables efficient cross-head gating and improves BPB over the current best (1.4804713) by leveraging long-range attention and gate reuse.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "4",
+    "SSSL",
+    "silu",
+    "2",
+    "output"
+   ],
+   "bpb": 1.4909042700973185,
+   "best": 1.4804713477804763,
+   "improved": false
+  },
+  {
+   "index": 213,
+   "choice": "2",
+   "test": "Testing 1 query head, SSSL window, gelu MLP, expansion=4, channel gate to evaluate if a low kv_heads configuration with high expansion and gelu activation improves efficiency by reducing computational overhead while maintaining attention coverage, leveraging the synergy between short windows and non-linear activations.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 6 (4, SSSL, silu, 4, channel) achieved 1.4804713 BPB — a clear improvement, showing that silu with high expansion and SSSL window works well, especially with channel gating.",
+   "hypothesis": "Increasing expansion to 4 with SSSSLL window and silu MLP, using shared value gate, will further reduce BPB by improving long-range attention and gate reuse.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "0.4 * (window_pattern == 'SSSSLL') + 0.3 * (mlp == 'silu') + 0.2 * (expansion == 4) + 0.1 * (value_gate == 'shared') + 0.1 * (same('window_pattern') or same('mlp'))",
+   "proposed_instruction": "Prioritize shared value gates with long windows and silu; validate joint effects of expansion and window patterns; focus on low-BPB combinations with cross-head efficiency and long-range attention.",
+   "shortlist": [
+    375,
+    213
+   ],
+   "initial_policy_shortlist": [
+    375,
+    213
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1618954922,
+     "prompt_sha": "3c5e9256a90a20ebf32fd774c1cfd0de26912de5ec1849bc729fcfce7da9c528",
+     "seconds": 1.267,
+     "usage": {
+      "completion_tokens": 229,
+      "prompt_tokens": 1467,
+      "total_tokens": 1696,
+      "prompt_tokens_details": {
+       "cached_tokens": 691
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (4, SSSL, silu, 4, channel) achieved 1.4804713 BPB — a clear improvement, showing that silu with high expansion and SSSL window works well, especially with channel gating.\",\n  \"hypothesis\": \"Increasing expansion to 4 with SSSSLL window and silu MLP, using shared value gate, will further reduce BPB by improving long-range attention and gate reuse.\",\n  \"program\": \"0.4 * (window_pattern == 'SSSSLL') + 0.3 * (mlp == 'silu') + 0.2 * (expansion == 4) + 0.1 * (value_gate == 'shared') + 0.1 * (same('window_pattern') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize shared value gates with long windows and silu; validate joint effects of expansion and window patterns; focus on low-BPB combinations with cross-head efficiency and long-range attention.\"\n}"
+    },
+    {
+     "seed": 277123994,
+     "prompt_sha": "8cea0d4805a4593ef51ab0f7f227367cfb664573de08f71ef089a93728f8410d",
+     "seconds": 0.581,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1252,
+      "total_tokens": 1326,
+      "prompt_tokens_details": {
+       "cached_tokens": 442
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 1 query head, SSSL window, gelu MLP, expansion=4, channel gate to evaluate if a low kv_heads configuration with high expansion and gelu activation improves efficiency by reducing computational overhead while maintaining attention coverage, leveraging the synergy between short windows and non-linear activations.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "1",
+    "SSSL",
+    "gelu",
+    "4",
+    "channel"
+   ],
+   "bpb": 1.4786203355739134,
+   "best": 1.4786203355739134,
+   "improved": true
+  },
+  {
+   "index": 1022,
+   "choice": "1",
+   "test": "Testing 4, SSSSLL, gelu, 4, shared with a shared value gate and long window pattern to evaluate if high kv_heads, long-range attention, and gate reuse synergize to improve efficiency by reducing redundant computations and enhancing cross-head information flow.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 11 (1.4786203 BPB) shows low BPB with low kv_heads, SSSL window, gelu, expansion=4 — supports synergy between short windows and non-linear activations.",
+   "hypothesis": "Testing 4, SSSSLL, silu, 4, learned value gate will reduce BPB due to adaptive gate learning and enhanced long-range modeling.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "proposed_instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "shortlist": [
+    1022,
+    375
+   ],
+   "initial_policy_shortlist": [
+    1022,
+    375
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1781122447,
+     "prompt_sha": "d366b77b07cee2e8b524f605ee8aee041790775d19a06255e7ef9072e03ab61b",
+     "seconds": 1.248,
+     "usage": {
+      "completion_tokens": 224,
+      "prompt_tokens": 1481,
+      "total_tokens": 1705,
+      "prompt_tokens_details": {
+       "cached_tokens": 721
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (1.4786203 BPB) shows low BPB with low kv_heads, SSSL window, gelu, expansion=4 — supports synergy between short windows and non-linear activations.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, silu, 4, learned value gate will reduce BPB due to adaptive gate learning and enhanced long-range modeling.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.\"\n}"
+    },
+    {
+     "seed": 1696403250,
+     "prompt_sha": "53fed145be0b70f8129a58a7f0211a1f1d1a73247f21f91c993606b8aaecad0b",
+     "seconds": 0.626,
+     "usage": {
+      "completion_tokens": 72,
+      "prompt_tokens": 1259,
+      "total_tokens": 1331,
+      "prompt_tokens_details": {
+       "cached_tokens": 472
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4, SSSSLL, gelu, 4, shared with a shared value gate and long window pattern to evaluate if high kv_heads, long-range attention, and gate reuse synergize to improve efficiency by reducing redundant computations and enhancing cross-head information flow.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "4",
+    "SSSSLL",
+    "gelu",
+    "4",
+    "shared"
+   ],
+   "bpb": 1.4856606198728177,
+   "best": 1.4786203355739134,
+   "improved": false
+  },
+  {
+   "index": 659,
+   "choice": "2",
+   "test": "Testing 2, SSSSLL, gelu, 3, output evaluates whether long-range attention with gelu activation and moderate expansion improves cross-head efficiency via shared gating, leveraging the synergy between long windows and non-linear activations.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 12 (4, SSSSLL, gelu, 4, shared) achieved 1.4856606 BPB — worse than best (1.4786203), suggesting shared gates alone don’t compensate for long windows and high expansion without activation synergy.",
+   "hypothesis": "Testing 4, SSSL, silu, 4, shared will improve BPB by combining long-range attention with high expansion and shared gating, leveraging cross-head efficiency.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "max(0.3 * (window_pattern == 'SSSL'), 0.4 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'shared'), 0.05 * (same('window_pattern') or same('mlp')))",
+   "proposed_instruction": "Prioritize short windows, silu activation, and shared gates; validate joint effects in long-range settings; test expansion scaling with value gate reuse; avoid overfitting to high kv_heads or long windows without activation synergy.",
+   "shortlist": [
+    375,
+    659
+   ],
+   "initial_policy_shortlist": [
+    375,
+    659
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2134908153,
+     "prompt_sha": "200f9eb76cce7e545b1949a4e7126e6cd8792768121b580e77afb1278f094801",
+     "seconds": 1.343,
+     "usage": {
+      "completion_tokens": 246,
+      "prompt_tokens": 1511,
+      "total_tokens": 1757,
+      "prompt_tokens_details": {
+       "cached_tokens": 751
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 12 (4, SSSSLL, gelu, 4, shared) achieved 1.4856606 BPB — worse than best (1.4786203), suggesting shared gates alone don’t compensate for long windows and high expansion without activation synergy.\",\n  \"hypothesis\": \"Testing 4, SSSL, silu, 4, shared will improve BPB by combining long-range attention with high expansion and shared gating, leveraging cross-head efficiency.\",\n  \"program\": \"max(0.3 * (window_pattern == 'SSSL'), 0.4 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'shared'), 0.05 * (same('window_pattern') or same('mlp')))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize short windows, silu activation, and shared gates; validate joint effects in long-range settings; test expansion scaling with value gate reuse; avoid overfitting to high kv_heads or long windows without activation synergy.\"\n}"
+    },
+    {
+     "seed": 551186305,
+     "prompt_sha": "e5f39f6adeb0c125681825ed708c21cfe301b8de9652473d2f1bc4939076f0fc",
+     "seconds": 0.554,
+     "usage": {
+      "completion_tokens": 64,
+      "prompt_tokens": 1309,
+      "total_tokens": 1373,
+      "prompt_tokens_details": {
+       "cached_tokens": 502
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 2, SSSSLL, gelu, 3, output evaluates whether long-range attention with gelu activation and moderate expansion improves cross-head efficiency via shared gating, leveraging the synergy between long windows and non-linear activations.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "2",
+    "SSSSLL",
+    "gelu",
+    "3",
+    "output"
+   ],
+   "bpb": 1.4940750922040384,
+   "best": 1.4786203355739134,
+   "improved": false
+  },
+  {
+   "index": 279,
+   "choice": "2",
+   "test": "Testing 1, SSSSLL, relu2, 3, channel evaluates whether low kv_heads with long-range attention and relu2 activation improves efficiency by reducing computational overhead while maintaining attention coverage, leveraging the synergy between extended windows and non-linear activation.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 11 (1, SSSL, gelu, 4, channel) achieved 1.4786 BPB, the best so far, showing low-kv_heads with gelu and high expansion improves efficiency via reduced overhead and better attention coverage.",
+   "hypothesis": "Increasing expansion to 4 with SSSSLL window and silu MLP, using shared gate, will reduce BPB by enhancing long-range modeling and gate reuse.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.3 * (kv_heads == 1), 0.4 * (window_pattern == 'SSSSLL'), 0.3 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.5 * (value_gate == 'shared')) + 0.1 * (same('window_pattern') or same('mlp'))",
+   "proposed_instruction": "Prioritize low-BPB configurations with short windows, gelu activation, and shared gates; validate joint effects of expansion and window patterns; test value gate synergy in long-range attention setups.",
+   "shortlist": [
+    375,
+    279
+   ],
+   "initial_policy_shortlist": [
+    375,
+    279
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 131534288,
+     "prompt_sha": "591f3f67f7a901752f9e3a00552d6b755b9fd8c2158d6ab50babc77c0868fe00",
+     "seconds": 1.31,
+     "usage": {
+      "completion_tokens": 240,
+      "prompt_tokens": 1516,
+      "total_tokens": 1756,
+      "prompt_tokens_details": {
+       "cached_tokens": 783
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (1, SSSL, gelu, 4, channel) achieved 1.4786 BPB, the best so far, showing low-kv_heads with gelu and high expansion improves efficiency via reduced overhead and better attention coverage.\",\n  \"hypothesis\": \"Increasing expansion to 4 with SSSSLL window and silu MLP, using shared gate, will reduce BPB by enhancing long-range modeling and gate reuse.\",\n  \"program\": \"min(0.3 * (kv_heads == 1), 0.4 * (window_pattern == 'SSSSLL'), 0.3 * (mlp == 'silu'), 0.2 * (expansion == 4), 0.5 * (value_gate == 'shared')) + 0.1 * (same('window_pattern') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize low-BPB configurations with short windows, gelu activation, and shared gates; validate joint effects of expansion and window patterns; test value gate synergy in long-range attention setups.\"\n}"
+    },
+    {
+     "seed": 1232725582,
+     "prompt_sha": "e161aed8866f1dada7993b9e6726b2406e8815470956194d899a0e8a08ee4593",
+     "seconds": 0.56,
+     "usage": {
+      "completion_tokens": 68,
+      "prompt_tokens": 1302,
+      "total_tokens": 1370,
+      "prompt_tokens_details": {
+       "cached_tokens": 534
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 1, SSSSLL, relu2, 3, channel evaluates whether low kv_heads with long-range attention and relu2 activation improves efficiency by reducing computational overhead while maintaining attention coverage, leveraging the synergy between extended windows and non-linear activation.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "1",
+    "SSSSLL",
+    "relu2",
+    "3",
+    "channel"
+   ],
+   "bpb": 1.4789189688751205,
+   "best": 1.4786203355739134,
+   "improved": false
+  },
+  {
+   "index": 1010,
+   "choice": "2",
+   "test": "Testing 4, SSSSLL, gelu, 2, shared with long-range attention, gelu activation, and shared value gate to evaluate synergy between extended windows and gate reuse for improved cross-head information flow and reduced redundancy.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 11 (kv_heads=1, window=SSSSLL, mlp=gelu, expansion=4, gate=channel) achieved 1.4786203 BPB — the best so far, showing that low kv_heads with long windows and gelu work well together.",
+   "hypothesis": "Testing 4, SSSSLL, silu, 4, learned will reduce BPB due to adaptive gating and long-range modeling synergy.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.3 * (mlp == 'gelu'), 0.4 * (window_pattern == 'SSSSLL'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'learned')) + 0.1 * (same('window_pattern') or same('mlp'))",
+   "proposed_instruction": "Prioritize gelu and long windows; test learned value gates with high expansion; validate joint effects via BPB trends and cross-head efficiency; emphasize synergy over isolated improvements.",
+   "shortlist": [
+    375,
+    1010
+   ],
+   "initial_policy_shortlist": [
+    375,
+    1010
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 871248316,
+     "prompt_sha": "0a119aaff11bcab74f35c2848dc66e83ed735f7e7dd4d888827efda7603b13dd",
+     "seconds": 1.267,
+     "usage": {
+      "completion_tokens": 231,
+      "prompt_tokens": 1542,
+      "total_tokens": 1773,
+      "prompt_tokens_details": {
+       "cached_tokens": 815
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (kv_heads=1, window=SSSSLL, mlp=gelu, expansion=4, gate=channel) achieved 1.4786203 BPB — the best so far, showing that low kv_heads with long windows and gelu work well together.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, silu, 4, learned will reduce BPB due to adaptive gating and long-range modeling synergy.\",\n  \"program\": \"min(0.3 * (mlp == 'gelu'), 0.4 * (window_pattern == 'SSSSLL'), 0.2 * (expansion == 4), 0.1 * (value_gate == 'learned')) + 0.1 * (same('window_pattern') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize gelu and long windows; test learned value gates with high expansion; validate joint effects via BPB trends and cross-head efficiency; emphasize synergy over isolated improvements.\"\n}"
+    },
+    {
+     "seed": 662686376,
+     "prompt_sha": "31017df503969ba5a01b5fa072ff821164017ed289bee0de18e9cc229ec53aae",
+     "seconds": 0.57,
+     "usage": {
+      "completion_tokens": 70,
+      "prompt_tokens": 1334,
+      "total_tokens": 1404,
+      "prompt_tokens_details": {
+       "cached_tokens": 566
+      }
+     },
+     "raw": "{\n  \"choice\": \"2\",\n  \"test\": \"Testing 4, SSSSLL, gelu, 2, shared with long-range attention, gelu activation, and shared value gate to evaluate synergy between extended windows and gate reuse for improved cross-head information flow and reduced redundancy.\",\n  \"prediction\": \"better\"\n}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "4",
+    "SSSSLL",
+    "gelu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4956657578081847,
+   "best": 1.4786203355739134,
+   "improved": false
+  },
+  {
+   "index": 24,
+   "choice": "2",
+   "test": "Testing 1, L, gelu, 3, learned evaluates whether low kv_heads with long-range attention, gelu activation, and learned gating improves efficiency by enabling adaptive value selection and reducing redundancy through cross-head information flow.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 11 (1, SSSL, gelu, 4, channel) achieved 1.4786203 BPB — lowest so far, showing low kv_heads with long window and gelu synergize well.",
+   "hypothesis": "Testing 4, SSSSLL, silu, 4, shared will improve BPB due to long-range attention and high expansion with shared gating.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "proposed_instruction": "Prioritize low BPB from long windows and gelu; test high expansion with shared gating; validate joint effects via trend consistency and reduction in redundancy across multiple trials.",
+   "shortlist": [
+    375,
+    24
+   ],
+   "initial_policy_shortlist": [
+    375,
+    24
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1502949114,
+     "prompt_sha": "39f933e830dcfa07d2a61ea31196a02ef87c3e8b9dc1a2a36696b345e6c7485c",
+     "seconds": 1.262,
+     "usage": {
+      "completion_tokens": 228,
+      "prompt_tokens": 1566,
+      "total_tokens": 1794,
+      "prompt_tokens_details": {
+       "cached_tokens": 849
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (1, SSSL, gelu, 4, channel) achieved 1.4786203 BPB — lowest so far, showing low kv_heads with long window and gelu synergize well.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, silu, 4, shared will improve BPB due to long-range attention and high expansion with shared gating.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize low BPB from long windows and gelu; test high expansion with shared gating; validate joint effects via trend consistency and reduction in redundancy across multiple trials.\"\n}"
+    },
+    {
+     "seed": 1523137627,
+     "prompt_sha": "223adbe66b60e1748694cd648c7a4fe4c73af4ffff38bd0d7404da51bd9dd971",
+     "seconds": 0.558,
+     "usage": {
+      "completion_tokens": 68,
+      "prompt_tokens": 1343,
+      "total_tokens": 1411,
+      "prompt_tokens_details": {
+       "cached_tokens": 600
+      }
+     },
+     "raw": "{\n  \"choice\": \"2\",\n  \"test\": \"Testing 1, L, gelu, 3, learned evaluates whether low kv_heads with long-range attention, gelu activation, and learned gating improves efficiency by enabling adaptive value selection and reducing redundancy through cross-head information flow.\",\n  \"prediction\": \"better\"\n}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "1",
+    "L",
+    "gelu",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.4817278362882884,
+   "best": 1.4786203355739134,
+   "improved": false
+  },
+  {
+   "index": 375,
+   "choice": "1",
+   "test": "Testing 2, L, relu2, 4, channel evaluates whether medium kv_heads with long-range attention, relu2 activation, and high expansion improve efficiency by balancing attention coverage and computational cost, leveraging non-linear activation for richer feature representation in extended windows.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 11 (1, SSSL, gelu, 4, channel) achieved 1.4786 BPB — lowest so far, showing low kv_heads with long windows and gelu work well.",
+   "hypothesis": "Testing 4, SSSSLL, silu, 4, shared will reduce BPB due to long-range modeling and gate reuse synergy.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "proposed_instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "shortlist": [
+    375,
+    841
+   ],
+   "initial_policy_shortlist": [
+    375,
+    841
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 873596129,
+     "prompt_sha": "e29c5117b195f28a40f1f55a979b07e00b207880f214ddf4f2454035a5158796",
+     "seconds": 1.229,
+     "usage": {
+      "completion_tokens": 220,
+      "prompt_tokens": 1593,
+      "total_tokens": 1813,
+      "prompt_tokens_details": {
+       "cached_tokens": 883
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (1, SSSL, gelu, 4, channel) achieved 1.4786 BPB — lowest so far, showing low kv_heads with long windows and gelu work well.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, silu, 4, shared will reduce BPB due to long-range modeling and gate reuse synergy.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.\"\n}"
+    },
+    {
+     "seed": 2133394149,
+     "prompt_sha": "d06d342e8d51f72118013822be4a044f4a1e5f2b23c5061a39ffb44120b5d634",
+     "seconds": 0.648,
+     "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 1364,
+      "total_tokens": 1433,
+      "prompt_tokens_details": {
+       "cached_tokens": 634
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2, L, relu2, 4, channel evaluates whether medium kv_heads with long-range attention, relu2 activation, and high expansion improve efficiency by balancing attention coverage and computational cost, leveraging non-linear activation for richer feature representation in extended windows.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "2",
+    "L",
+    "relu2",
+    "4",
+    "channel"
+   ],
+   "bpb": 1.4697925521691113,
+   "best": 1.4697925521691113,
+   "improved": true
+  },
+  {
+   "index": 636,
+   "choice": "2",
+   "test": "Testing 2, SSSSLL, relu2, 3, learned evaluates the synergy between long-range attention, relu2 activation, and learned value gating to improve cross-head information flow and adaptive value selection, potentially reducing BPB through enhanced dynamic modeling.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 17 (kv_heads=2, window_pattern=L, mlp=relu2, expansion=4, value_gate=channel) achieved 1.4697926 BPB — better than previous best, validating medium kv_heads with long-range attention and relu2’s non-linear strength in extended windows.",
+   "hypothesis": "Testing 4, SSSSLL, silu, 4, shared will yield lower BPB due to long-range modeling and gate reuse synergy, improving cross-head flow.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SSSSLL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 4), 0.4 * (value_gate == 'shared')) + 0.1 * (same('window_pattern') or same('mlp'))",
+   "proposed_instruction": "Prioritize long-range windows and shared gates; validate gelu vs. relu2 in extended contexts; test high expansion with value gate reuse; ensure joint effects are distinguished from single-axis changes.",
+   "shortlist": [
+    460,
+    636
+   ],
+   "initial_policy_shortlist": [
+    460,
+    636
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1799715414,
+     "prompt_sha": "1a715188a8cf2304b9946da857412c5cd5dce6c5c767b85bce4332547750b29d",
+     "seconds": 1.404,
+     "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 1622,
+      "total_tokens": 1878,
+      "prompt_tokens_details": {
+       "cached_tokens": 917
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 17 (kv_heads=2, window_pattern=L, mlp=relu2, expansion=4, value_gate=channel) achieved 1.4697926 BPB — better than previous best, validating medium kv_heads with long-range attention and relu2’s non-linear strength in extended windows.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, silu, 4, shared will yield lower BPB due to long-range modeling and gate reuse synergy, improving cross-head flow.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SSSSLL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 4), 0.4 * (value_gate == 'shared')) + 0.1 * (same('window_pattern') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize long-range windows and shared gates; validate gelu vs. relu2 in extended contexts; test high expansion with value gate reuse; ensure joint effects are distinguished from single-axis changes.\"\n}"
+    },
+    {
+     "seed": 1562431109,
+     "prompt_sha": "0b59420f80fc6955b6694ef9bbed5d36498be04f5a8165014928dc367352fd7c",
+     "seconds": 0.559,
+     "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 1424,
+      "total_tokens": 1493,
+      "prompt_tokens_details": {
+       "cached_tokens": 668
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 2, SSSSLL, relu2, 3, learned evaluates the synergy between long-range attention, relu2 activation, and learned value gating to improve cross-head information flow and adaptive value selection, potentially reducing BPB through enhanced dynamic modeling.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "2",
+    "SSSSLL",
+    "relu2",
+    "3",
+    "learned"
+   ],
+   "bpb": 1.479464578799157,
+   "best": 1.4697925521691113,
+   "improved": false
+  },
+  {
+   "index": 1001,
+   "choice": "2",
+   "test": "Testing 4, SSSSLL, relu2, 3, output evaluates the synergy between long-range attention, relu2 activation, and output gating to improve cross-head information flow and adaptive value selection, potentially reducing BPB through enhanced dynamic modeling and efficient gating.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 17 (2, L, relu2, 4, channel) achieved 1.4697926 BPB, better than previous best, confirming that medium kv_heads, long-range attention, and relu2 with high expansion improve efficiency via balanced attention and activation richness.",
+   "hypothesis": "Testing 4, SSSSLL, silu, 4, shared will further reduce BPB due to long-range modeling and shared gating synergy, improving cross-head value flow.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SSSSLL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 4), 0.4 * (value_gate == 'shared')) + 0.1 * (same('window_pattern') or same('expansion'))",
+   "proposed_instruction": "Prioritize long-range attention and shared gating; validate synergy between expansion, activation, and window pattern; emphasize joint effects over single-axis changes; refine based on actual BPB trends in high-expansion, long-window configurations.",
+   "shortlist": [
+    460,
+    1001
+   ],
+   "initial_policy_shortlist": [
+    460,
+    1001
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 995812928,
+     "prompt_sha": "a851ff6c01f175e52853f67c19efdec0de5850eaf5ff4512c0bf2eb9f05d2195",
+     "seconds": 1.404,
+     "usage": {
+      "completion_tokens": 257,
+      "prompt_tokens": 1666,
+      "total_tokens": 1923,
+      "prompt_tokens_details": {
+       "cached_tokens": 951
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 17 (2, L, relu2, 4, channel) achieved 1.4697926 BPB, better than previous best, confirming that medium kv_heads, long-range attention, and relu2 with high expansion improve efficiency via balanced attention and activation richness.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, silu, 4, shared will further reduce BPB due to long-range modeling and shared gating synergy, improving cross-head value flow.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SSSSLL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 4), 0.4 * (value_gate == 'shared')) + 0.1 * (same('window_pattern') or same('expansion'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize long-range attention and shared gating; validate synergy between expansion, activation, and window pattern; emphasize joint effects over single-axis changes; refine based on actual BPB trends in high-expansion, long-window configurations.\"\n}"
+    },
+    {
+     "seed": 1865183373,
+     "prompt_sha": "b43c6819f9fa6027d9ef816c9fd557dad6ef8a1a5f20969b0e46521bbcd37be3",
+     "seconds": 0.595,
+     "usage": {
+      "completion_tokens": 76,
+      "prompt_tokens": 1463,
+      "total_tokens": 1539,
+      "prompt_tokens_details": {
+       "cached_tokens": 702
+      }
+     },
+     "raw": "{\n  \"choice\": \"2\",\n  \"test\": \"Testing 4, SSSSLL, relu2, 3, output evaluates the synergy between long-range attention, relu2 activation, and output gating to improve cross-head information flow and adaptive value selection, potentially reducing BPB through enhanced dynamic modeling and efficient gating.\",\n  \"prediction\": \"better\"\n}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "4",
+    "SSSSLL",
+    "relu2",
+    "3",
+    "output"
+   ],
+   "bpb": 1.4895237369217769,
+   "best": 1.4697925521691113,
+   "improved": false
+  },
+  {
+   "index": 460,
+   "choice": "1",
+   "test": "Testing 2, SL, relu2, 3, silu evaluates whether medium kv_heads with long-range attention, relu2 activation, and silu gating improves efficiency by balancing attention coverage and non-linear feature representation, potentially reducing BPB through enhanced cross-head flow.",
+   "prediction": "better",
+   "program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "instruction": "Prioritize low BPB from short windows and gelu; test kv_heads expansion with value gate interactions; validate joint effects via prediction accuracy and observed trends.",
+   "reflection": "Trial 17 (2, L, relu2, 4, channel) achieved 1.4697926 BPB, the best so far, showing that medium kv_heads, long-range attention, and relu2 activation with high expansion yield strong efficiency gains.",
+   "hypothesis": "Testing 4, SSSSLL, relu2, 3, shared will reduce BPB due to long-range modeling and shared gating synergy, improving cross-head flow and value reuse.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))",
+   "proposed_instruction": "Prioritize long-range attention and relu2 activation with shared gating; validate joint effects in high-expansion settings; emphasize value gate synergy over isolated components to improve cross-head flow and BPB reduction.",
+   "shortlist": [
+    460,
+    811
+   ],
+   "initial_policy_shortlist": [
+    460,
+    811
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 179286296,
+     "prompt_sha": "53cf6be30de4d0518194ff466144a5d9bd24790aa1a1f2f50f290f43110b5228",
+     "seconds": 1.369,
+     "usage": {
+      "completion_tokens": 248,
+      "prompt_tokens": 1713,
+      "total_tokens": 1961,
+      "prompt_tokens_details": {
+       "cached_tokens": 982
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 17 (2, L, relu2, 4, channel) achieved 1.4697926 BPB, the best so far, showing that medium kv_heads, long-range attention, and relu2 activation with high expansion yield strong efficiency gains.\",\n  \"hypothesis\": \"Testing 4, SSSSLL, relu2, 3, shared will reduce BPB due to long-range modeling and shared gating synergy, improving cross-head flow and value reuse.\",\n  \"program\": \"min(0.1 * (kv_heads - 1), 0.5 * (window_pattern == 'SL'), 0.3 * (mlp == 'gelu'), 0.2 * (expansion == 2), 0.4 * (value_gate == 'channel')) + 0.1 * (same('value_gate') or same('mlp'))\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize long-range attention and relu2 activation with shared gating; validate joint effects in high-expansion settings; emphasize value gate synergy over isolated components to improve cross-head flow and BPB reduction.\"\n}"
+    },
+    {
+     "seed": 2071472703,
+     "prompt_sha": "ee0241540a3cc11eac4800c4066843c99777320a5bd3ee47c790db2fb3ee5dc7",
+     "seconds": 0.587,
+     "usage": {
+      "completion_tokens": 71,
+      "prompt_tokens": 1505,
+      "total_tokens": 1576,
+      "prompt_tokens_details": {
+       "cached_tokens": 733
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2, SL, relu2, 3, silu evaluates whether medium kv_heads with long-range attention, relu2 activation, and silu gating improves efficiency by balancing attention coverage and non-linear feature representation, potentially reducing BPB through enhanced cross-head flow.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "2",
+    "SL",
+    "relu2",
+    "3",
+    "silu"
+   ],
+   "bpb": 1.4808122829302648,
+   "best": 1.4697925521691113,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The prediction that 4, SSSSLL, silu, 4, shared would reduce BPB was not confirmed, as no such trial was measured. The actual best score (1.4697926) came from 2, L, relu2, 4, channel, which uses a short window (L) and relu2 activation, contradicting the initial prioritization of short windows and gelu.",
+  "finding": "The best observed design is 2, L, relu2, 4, channel with BPB 1.4697926, showing that relu2 activation and medium kv_heads with long-range attention (L) outperform gelu and short windows in low-BPB performance.",
+  "revision": "The search method was revised to prioritize activation functions (relu2 > gelu) and attention window length (L > SL, SSSL) over gate type or expansion, based on observed performance trends where long-range attention and non-linear activations synergize effectively.",
+  "next_hypothesis": "Testing 4, L, relu2, 3, learned will explore whether increased kv_heads with long-range attention and learned gating enhances cross-head flow and value adaptability, potentially improving BPB through dynamic and scalable value selection.",
+  "trace": {
+   "seed": 1881158432,
+   "prompt_sha": "8cdfa8574f68952bd7ad3dd7f38d718f7cb00ae170c07a8efee6b25a905ae482",
+   "seconds": 1.634,
+   "usage": {
+    "completion_tokens": 279,
+    "prompt_tokens": 1314,
+    "total_tokens": 1593,
+    "prompt_tokens_details": {
+     "cached_tokens": 764
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The prediction that 4, SSSSLL, silu, 4, shared would reduce BPB was not confirmed, as no such trial was measured. The actual best score (1.4697926) came from 2, L, relu2, 4, channel, which uses a short window (L) and relu2 activation, contradicting the initial prioritization of short windows and gelu.\",\n  \"finding\": \"The best observed design is 2, L, relu2, 4, channel with BPB 1.4697926, showing that relu2 activation and medium kv_heads with long-range attention (L) outperform gelu and short windows in low-BPB performance.\",\n  \"revision\": \"The search method was revised to prioritize activation functions (relu2 > gelu) and attention window length (L > SL, SSSL) over gate type or expansion, based on observed performance trends where long-range attention and non-linear activations synergize effectively.\",\n  \"next_hypothesis\": \"Testing 4, L, relu2, 3, learned will explore whether increased kv_heads with long-range attention and learned gating enhances cross-head flow and value adaptability, potentially improving BPB through dynamic and scalable value selection.\"\n}"
+  }
+ }
+}

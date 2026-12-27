@@ -13,7 +13,7 @@ RULE = {"if_kept": "focus:matrix_lr_scale", "if_rejected": "broaden"}
 
 def setup(track, profile="smoke"):
     spec = {"profile": profile, "track": track, "seed": 42, "model": "test", "agent": "fixture"}
-    base = {"round": 0, "val_bpb": 4.0, "config": baseline(profile), "model_sha256": "test"}
+    base = {"round": 0, "val_bpb": 4.0, "config": baseline(profile, track), "model_sha256": "test"}
     return spec, base
 
 

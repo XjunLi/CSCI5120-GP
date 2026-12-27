@@ -1,0 +1,37 @@
+{
+  "profiles": {
+    "smoke": {
+      "steps": 8,
+      "width": 64,
+      "eval_context": 64,
+      "batch_tokens": 256,
+      "micro_tokens": 128,
+      "contexts": [16, 32, 64, 128],
+      "vocabularies": [288, 320, 352, 384, 416]
+    },
+    "team": {
+      "steps": 730,
+      "width": 256,
+      "eval_context": 1024,
+      "batch_tokens": 32768,
+      "micro_tokens": 4096,
+      "contexts": [256, 512, 1024, 2048],
+      "vocabularies": [2048, 3072, 4096, 6144, 8192]
+    }
+  },
+  "baseline": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned"
+  },
+  "seeds": [42, 43, 44],
+  "rounds": 6,
+  "byte_limit": 16000000
+}

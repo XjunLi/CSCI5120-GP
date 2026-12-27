@@ -1,0 +1,57 @@
+{
+  "round": 4,
+  "arm": "fixed",
+  "previous": "5147bad74781b34024bc40c15f59363fa627a364316a2bc29d8a2699177c9575",
+  "parent_round": 1,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "2747bd4f27dbeb0bb0972f271268f602dc6e2472172514a75e0c8336f39dde4f",
+  "reply_sha256": "98e0fd392d7b20082f047de0d88f99e810eb2a4e34aadbe330b4399861cf7511",
+  "agent_seconds": 14.433672786020907,
+  "proposal": {
+    "round": 4,
+    "change": {
+      "context": 512
+    },
+    "hypothesis": "context should be increased to 512 to allow the model to capture more long-term dependencies and context, which might lead to a reduction in bits per byte. With a larger context, the model can better understand the relationships between tokens, and",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 6144,
+    "context": 512
+  },
+  "steps": 730,
+  "training_seconds": 124.98951380100334,
+  "tokens": 23920640,
+  "model_sha256": "bb4a2ad3acf1c5a3b64f16a8c0f1518d124202e130e9fc607e85870c6817613d",
+  "model_bytes": 8121019,
+  "code_bytes": 78469,
+  "artifact_bytes": 8199488,
+  "parameters": 9830604,
+  "val_bpb": 1.4866611804539096,
+  "peak_vram_mib": 1048.2099609375,
+  "status": "ok",
+  "elapsed_seconds": 125.55283465099637,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "7313e22796969d51fac885231a69d8820339383757a7889105366c46314c79ed"
+}

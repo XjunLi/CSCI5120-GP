@@ -1,0 +1,42 @@
+{
+  "domain": "depth",
+  "axes": [
+    "attention",
+    "mlp",
+    "value",
+    "layout"
+  ],
+  "description": "At eight block applications, choose whether attention with gates, MLPs and value embeddings share weights. Shared modules follow ABCDABCD (stack) or ABABCDCD (pairs).",
+  "budget": 4,
+  "provenance": {
+    "revision": "ff98b6a028fab81231b9d750d87fbdea23861a79",
+    "sha256_lf": {
+      "docs/depth/tables/depth_plus/development_runs.csv": "fb469e70725a4ee1441c50c974d502f74292c60c1b66fa55c5e1f48bc909ee05",
+      "docs/depth/tables/depth_plus/architectures.csv": "b8ac679dee2af02ebc0d2696912c288faa3848ade72a6e982b7a19d34edc0d1a"
+    },
+    "selection": "Independent depth_plus controls only. The 8x1 control has no sharing, even with true flags.",
+    "train_seeds": [
+      42,
+      43,
+      44
+    ],
+    "runs": 27,
+    "steps": 730,
+    "target_tokens": 23920640,
+    "max_bytes": 16000000,
+    "metric": "development BPB",
+    "source_column": "dev_bpb",
+    "reduction": "arithmetic mean over training seeds"
+  },
+  "rows": [
+    {"x": ["separate", "separate", "separate", "stack"], "y": 1.4696914383190076, "n": 3},
+    {"x": ["separate", "separate", "shared", "stack"], "y": 1.4557803304922556, "n": 3},
+    {"x": ["separate", "shared", "separate", "stack"], "y": 1.4771824261983273, "n": 3},
+    {"x": ["separate", "shared", "shared", "stack"], "y": 1.4660029666563388, "n": 3},
+    {"x": ["shared", "separate", "separate", "stack"], "y": 1.4679568471346058, "n": 3},
+    {"x": ["shared", "separate", "shared", "stack"], "y": 1.4562283380906245, "n": 3},
+    {"x": ["shared", "shared", "separate", "stack"], "y": 1.476901687908069, "n": 3},
+    {"x": ["shared", "shared", "shared", "pairs"], "y": 1.4687709796410893, "n": 3},
+    {"x": ["shared", "shared", "shared", "stack"], "y": 1.4678536334304269, "n": 3}
+  ]
+}

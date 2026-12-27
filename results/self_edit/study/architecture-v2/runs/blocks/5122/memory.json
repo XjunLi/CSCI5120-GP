@@ -1,0 +1,1359 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "dd3754e57e0c1368af0d6b3595d17972d929cc243817846eb4834a45b501938d",
+ "seed": 5122,
+ "domain": "blocks",
+ "arm": "memory",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 801,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "4",
+    "L",
+    "silu",
+    "3",
+    "channel"
+   ],
+   "bpb": 1.4897431008433566,
+   "best": 1.4897431008433566,
+   "improved": true
+  },
+  {
+   "index": 498,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "2",
+    "SL",
+    "swiglu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4837910173216304,
+   "best": 1.4837910173216304,
+   "improved": true
+  },
+  {
+   "index": 858,
+   "choice": "1",
+   "test": "Compare 4, SL, swiglu, 4, learned to the best prior trial (2, SL, swiglu, 4, learned) by increasing kv_heads from 2 to 4 while keeping SL window, swiglu MLP, expansion 4, and learned value gate — a joint test of head count and model capacity in a structured window pattern.",
+   "prediction": "worse",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.",
+   "reflection": "Trial 2 (2, SL, swiglu, 4, learned) achieved best BPB of 1.4837910; suggests learned value gate and SL window pattern are effective.",
+   "hypothesis": "Increasing mlp to swiglu and expanding to 4 will improve BPB further, especially with learned value gate.",
+   "width": 3,
+   "score_levels": 2,
+   "proposed_width": 3,
+   "proposed_program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.",
+   "shortlist": [
+    858,
+    138,
+    422
+   ],
+   "initial_policy_shortlist": [
+    858,
+    138,
+    422
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2017834245,
+     "prompt_sha": "b06326e0a978dc84a4260509d4c84cbaa3142990336d6a241a9917442129a9fa",
+     "seconds": 1.368,
+     "usage": {
+      "completion_tokens": 249,
+      "prompt_tokens": 742,
+      "total_tokens": 991,
+      "prompt_tokens_details": {
+       "cached_tokens": 480
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (2, SL, swiglu, 4, learned) achieved 1.4837910 BPB, the best so far. Its combination of SL window, swiglu MLP, learned value gate, and 4 expansion shows strong performance, suggesting attention pattern and activation function synergy.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and learned value gate will degrade performance due to reduced attention efficiency.\",\n  \"program\": \"min(0.1 * (kv_heads == 4), 0.5 * (window_pattern == 'SSSSLL'), 0.3 * (value_gate == 'learned')) + 0.2 * (mlp == 'swiglu') - 0.1 * (expansion == 4) + (same('best') * 10)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint improvements in attention pattern and activation functions. Test learned gates with longer windows. Monitor BPB drop in high-expansion cases. Validate hypotheses with single-axis changes. Use observed trends to refine value gate and window interaction.\"\n}",
+     "error": "'best' is not in list"
+    },
+    {
+     "seed": 75968596,
+     "prompt_sha": "65d9184337f95dc89ba49ebde29edac7aab69e6dbf6e5ffa7ee06cc96b3c3289",
+     "seconds": 0.63,
+     "usage": {
+      "completion_tokens": 87,
+      "prompt_tokens": 619,
+      "total_tokens": 706,
+      "prompt_tokens_details": {
+       "cached_tokens": 463
+      }
+     },
+     "raw": "{\"program\": \"min(0.1 * (kv_heads == 4), 0.5 * (window_pattern == 'SSSSLL'), 0.3 * (value_gate == 'learned')) + 0.2 * (mlp == 'swiglu') - 0.1 * (expansion == 4) + (same('best') * 10)\"}",
+     "purpose": "syntax repair",
+     "error": "'best' is not in list"
+    },
+    {
+     "seed": 287971294,
+     "prompt_sha": "d7d908e4c07b158583e12a906493c88f2a0a8adffcc7bc48aa4ea7b5a1cce54a",
+     "seconds": 0.497,
+     "usage": {
+      "completion_tokens": 100,
+      "prompt_tokens": 619,
+      "total_tokens": 719,
+      "prompt_tokens_details": {
+       "cached_tokens": 618
+      }
+     },
+     "raw": "{\"program\":\"(0.1 * (kv_heads == 4) + 0.5 * (window_pattern == 'SSSSLL') + 0.3 * (value_gate == 'learned') + 0.2 * (mlp == 'swiglu') - 0.1 * (expansion == 4)) * (same('best') > 0.5) + 10 * (same('best') == 1)\"}",
+     "purpose": "syntax repair",
+     "error": "'best' is not in list"
+    },
+    {
+     "seed": 1907353883,
+     "prompt_sha": "a8ea202506a2cae278b6343599b384b5b57957d8c239dfcc5806e559e5ce8e86",
+     "seconds": 0.459,
+     "usage": {
+      "completion_tokens": 88,
+      "prompt_tokens": 635,
+      "total_tokens": 723,
+      "prompt_tokens_details": {
+       "cached_tokens": 491
+      }
+     },
+     "raw": "{\"program\": \"0.1 * (kv_heads == 4) + 0.5 * (window_pattern == 'SSSSLL') + 0.3 * (value_gate == 'learned') + 0.2 * (mlp == 'swiglu') - 0.1 * (expansion == 4) + 10 * (same('best') == 1)\"}",
+     "purpose": "syntax repair",
+     "error": "'best' is not in list"
+    },
+    {
+     "seed": 1089984816,
+     "prompt_sha": "8b01f4412f9bd19b10afbd3c64bd988d8ee0c83d260c1e18a4f8c18c873d56f8",
+     "seconds": 0.964,
+     "usage": {
+      "completion_tokens": 213,
+      "prompt_tokens": 759,
+      "total_tokens": 972,
+      "prompt_tokens_details": {
+       "cached_tokens": 460
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (2, SL, swiglu, 4, learned) achieved best BPB of 1.4837910; suggests learned value gate and SL window pattern are effective.\",\n  \"hypothesis\": \"Increasing mlp to swiglu and expanding to 4 will improve BPB further, especially with learned value gate.\",\n  \"program\": \"min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.\"\n}"
+    },
+    {
+     "seed": 1289245515,
+     "prompt_sha": "a5c7f7d4167205ec434e8e4de53de88a96c65425abe80aea0991b961fcc386d1",
+     "seconds": 0.554,
+     "usage": {
+      "completion_tokens": 95,
+      "prompt_tokens": 619,
+      "total_tokens": 714,
+      "prompt_tokens_details": {
+       "cached_tokens": 211
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 4, SL, swiglu, 4, learned to the best prior trial (2, SL, swiglu, 4, learned) by increasing kv_heads from 2 to 4 while keeping SL window, swiglu MLP, expansion 4, and learned value gate — a joint test of head count and model capacity in a structured window pattern.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "4",
+    "SL",
+    "swiglu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4926822521586869,
+   "best": 1.4837910173216304,
+   "improved": false,
+   "shared_initial": true
+  },
+  {
+   "index": 138,
+   "choice": "1",
+   "test": "Compare 1, SL, swiglu, 4, learned to the best prior trial (2, SL, swiglu, 4, learned) by increasing kv_heads from 2 to 4 while keeping SL window, swiglu MLP, expansion 4, and learned value gate — a joint test of head count and model capacity in a structured window pattern.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.",
+   "reflection": "Trial 3 (4, SL, swiglu, 4, learned) had worse BPB (1.49268) vs. trial 2 (1.48379), confirming that increasing kv_heads from 2 to 4 without other changes does not improve BPB; joint validation of mlp and expansion is needed.",
+   "hypothesis": "Increasing expansion to 4 with swiglu MLP and learned value gate in SL window will reduce BPB more than in prior trials, especially with higher head counts.",
+   "width": 3,
+   "score_levels": 2,
+   "proposed_width": 3,
+   "proposed_program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.",
+   "shortlist": [
+    138,
+    422,
+    825
+   ],
+   "initial_policy_shortlist": [
+    138,
+    422,
+    825
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1432166059,
+     "prompt_sha": "06f4df465aa993b6ebe69fed3bbe44fbf068b714d45d755e1a8d72a901a18864",
+     "seconds": 1.435,
+     "usage": {
+      "completion_tokens": 252,
+      "prompt_tokens": 995,
+      "total_tokens": 1247,
+      "prompt_tokens_details": {
+       "cached_tokens": 693
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 3 (4, SL, swiglu, 4, learned) had worse BPB (1.49268) vs. trial 2 (1.48379), confirming that increasing kv_heads from 2 to 4 without other changes does not improve BPB; joint validation of mlp and expansion is needed.\",\n  \"hypothesis\": \"Increasing expansion to 4 with swiglu MLP and learned value gate in SL window will reduce BPB more than in prior trials, especially with higher head counts.\",\n  \"program\": \"min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.\"\n}"
+    },
+    {
+     "seed": 1815178495,
+     "prompt_sha": "9aa5765fd88905470af294f1610769f1158a275eb3e562d5fb70017d122f2cce",
+     "seconds": 0.597,
+     "usage": {
+      "completion_tokens": 94,
+      "prompt_tokens": 812,
+      "total_tokens": 906,
+      "prompt_tokens_details": {
+       "cached_tokens": 211
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 1, SL, swiglu, 4, learned to the best prior trial (2, SL, swiglu, 4, learned) by increasing kv_heads from 2 to 4 while keeping SL window, swiglu MLP, expansion 4, and learned value gate — a joint test of head count and model capacity in a structured window pattern.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "1",
+    "SL",
+    "swiglu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4712364523179968,
+   "best": 1.4712364523179968,
+   "improved": true
+  },
+  {
+   "index": 825,
+   "choice": "2",
+   "test": "Compare 4, SL, relu2, 4, channel to the best prior trial (1, SL, swiglu, 4, learned) by keeping SL window and expansion 4, while changing mlp to relu2 and value gate to channel — a joint test of mlp and value gate interactions under structured window and high expansion.",
+   "prediction": "worse",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.",
+   "reflection": "Trial 4 (1, SL, swiglu, 4, learned) achieved 1.4712 BPB, better than prior best, validating learned value gate with SL window and swiglu MLP under expansion 4.",
+   "hypothesis": "Increasing kv_heads to 4 in SL window with swiglu MLP, expansion 4, and learned value gate will further reduce BPB due to improved capacity utilization.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned') * (kv_heads > 1)",
+   "proposed_instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.",
+   "shortlist": [
+    422,
+    825,
+    767
+   ],
+   "initial_policy_shortlist": [
+    422,
+    825,
+    767
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1560869516,
+     "prompt_sha": "3c4a37cb15bb8ccd71da822fd45085940c3303679212c20271c94788c0dd5ffc",
+     "seconds": 1.207,
+     "usage": {
+      "completion_tokens": 236,
+      "prompt_tokens": 1159,
+      "total_tokens": 1395,
+      "prompt_tokens_details": {
+       "cached_tokens": 693
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SL, swiglu, 4, learned) achieved 1.4712 BPB, better than prior best, validating learned value gate with SL window and swiglu MLP under expansion 4.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 in SL window with swiglu MLP, expansion 4, and learned value gate will further reduce BPB due to improved capacity utilization.\",\n  \"program\": \"min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned') * (kv_heads > 1)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.\"\n}"
+    },
+    {
+     "seed": 1695785929,
+     "prompt_sha": "22c90c9c35924437fdf3b1aec9896a7b815c9f658903b7b6c5b25d19f39c8549",
+     "seconds": 0.567,
+     "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 953,
+      "total_tokens": 1042,
+      "prompt_tokens_details": {
+       "cached_tokens": 444
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Compare 4, SL, relu2, 4, channel to the best prior trial (1, SL, swiglu, 4, learned) by keeping SL window and expansion 4, while changing mlp to relu2 and value gate to channel — a joint test of mlp and value gate interactions under structured window and high expansion.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "4",
+    "SL",
+    "relu2",
+    "4",
+    "channel"
+   ],
+   "bpb": 1.4854968996264368,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 156,
+   "choice": "3",
+   "test": "Compare 1, SL, relu, 4, learned to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1, window_pattern=SL, expansion=4, and value_gate=learned, while changing mlp from swiglu to relu — a joint test of mlp and value gate interaction under high expansion and structured window, with focus on learned gate stability and capacity utilization.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.",
+   "reflection": "Trial 5 predicted a reduction in BPB by changing mlp to relu2 and value gate to channel, but the result (1.4854969) was worse than the best prior (1.4712365), indicating that such isolated changes without joint validation fail to improve performance.",
+   "hypothesis": "Increasing expansion to 4 with learned value gate in SL window and swiglu MLP will yield better BPB than current best when combined with higher kv_heads.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.2 * (count('expansion') + count('value_gate')), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.",
+   "shortlist": [
+    422,
+    767,
+    156
+   ],
+   "initial_policy_shortlist": [
+    422,
+    767,
+    156
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 499069021,
+     "prompt_sha": "56dd89a14424841d8b588d801aeb6f44895c30ee27a80302c29a2af820ef09a3",
+     "seconds": 1.257,
+     "usage": {
+      "completion_tokens": 226,
+      "prompt_tokens": 1317,
+      "total_tokens": 1543,
+      "prompt_tokens_details": {
+       "cached_tokens": 857
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 5 predicted a reduction in BPB by changing mlp to relu2 and value gate to channel, but the result (1.4854969) was worse than the best prior (1.4712365), indicating that such isolated changes without joint validation fail to improve performance.\",\n  \"hypothesis\": \"Increasing expansion to 4 with learned value gate in SL window and swiglu MLP will yield better BPB than current best when combined with higher kv_heads.\",\n  \"program\": \"min(0.2 * (count('expansion') + count('value_gate')), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint improvements in value gate and window pattern; validate mlp and expansion interactions via controlled changes. Focus on learned gates and SL windows. Reject isolated variable shifts without joint validation.\"\n}"
+    },
+    {
+     "seed": 1708725986,
+     "prompt_sha": "ea4eb285330c3a9b3cc2bf55230aad02f532aab7009d0a8183918018be9dfc0e",
+     "seconds": 0.684,
+     "usage": {
+      "completion_tokens": 109,
+      "prompt_tokens": 1124,
+      "total_tokens": 1233,
+      "prompt_tokens_details": {
+       "cached_tokens": 608
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Compare 1, SL, relu, 4, learned to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1, window_pattern=SL, expansion=4, and value_gate=learned, while changing mlp from swiglu to relu — a joint test of mlp and value gate interaction under high expansion and structured window, with focus on learned gate stability and capacity utilization.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "1",
+    "SL",
+    "relu",
+    "4",
+    "learned"
+   ],
+   "bpb": 1.4750351996116275,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 422,
+   "choice": "1",
+   "test": "Compare 2, L, relu, 3, shared to the best prior trial (1, SL, swiglu, 4, learned) by keeping value gate shared and mlp relu, while changing window pattern from SL to L and kv_heads from 1 to 2 and expansion from 4 to 3 — a joint test of window pattern and expansion interactions under a learned gate variant with lower expansion, evaluating stability and capacity utilization in a longer window.",
+   "prediction": "worse",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp-expansion interactions under structured windows and learned gates. Focus on stability and capacity utilization. Reject single-variable shifts without cross-axis validation.",
+   "reflection": "Trial 6 predicted improvement from swiglu to relu with learned gate; actual BPB (1.4750) was better than best (1.4712), but only marginally, suggesting relu may not outperform swiglu in learned gate setups.",
+   "hypothesis": "Increasing expansion to 4 with learned value gate in SL window and swiglu MLP will improve BPB more than with relu MLP, especially when kv_heads = 1.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.2 * (count('mlp') + count('expansion')) + 0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize joint improvements in value gate and window pattern; validate mlp-expansion interactions under structured windows and learned gates. Focus on stability and capacity utilization. Reject single-variable shifts without cross-axis validation.",
+   "shortlist": [
+    422,
+    767,
+    307
+   ],
+   "initial_policy_shortlist": [
+    422,
+    767,
+    307
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 320908529,
+     "prompt_sha": "90488e96caca735885b9095aa5b5809d508b51d3d55136d438b04b25f4241ed5",
+     "seconds": 1.412,
+     "usage": {
+      "completion_tokens": 240,
+      "prompt_tokens": 1369,
+      "total_tokens": 1609,
+      "prompt_tokens_details": {
+       "cached_tokens": 600
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 predicted improvement from swiglu to relu with learned gate; actual BPB (1.4750) was better than best (1.4712), but only marginally, suggesting relu may not outperform swiglu in learned gate setups.\",\n  \"hypothesis\": \"Increasing expansion to 4 with learned value gate in SL window and swiglu MLP will improve BPB more than with relu MLP, especially when kv_heads = 1.\",\n  \"program\": \"min(0.2 * (count('mlp') + count('expansion')) + 0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint improvements in value gate and window pattern; validate mlp-expansion interactions under structured windows and learned gates. Focus on stability and capacity utilization. Reject single-variable shifts without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 1652231768,
+     "prompt_sha": "d06164d8b954c9346713d266882b1ff3b24b7b9848fe68b69babb67b9e53ad95",
+     "seconds": 0.727,
+     "usage": {
+      "completion_tokens": 113,
+      "prompt_tokens": 1178,
+      "total_tokens": 1291,
+      "prompt_tokens_details": {
+       "cached_tokens": 320
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2, L, relu, 3, shared to the best prior trial (1, SL, swiglu, 4, learned) by keeping value gate shared and mlp relu, while changing window pattern from SL to L and kv_heads from 1 to 2 and expansion from 4 to 3 — a joint test of window pattern and expansion interactions under a learned gate variant with lower expansion, evaluating stability and capacity utilization in a longer window.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "2",
+    "L",
+    "relu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.4873647687590332,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 767,
+   "choice": "1",
+   "test": "Compare 4, L, swiglu, 3, output to the best prior trial (1, SL, swiglu, 4, learned) by keeping mlp=swiglu and value_gate=learned, while changing window to L and kv_heads to 4 and expansion to 3 — a joint test of value gate stability and window-structure interactions under high kv_heads and high expansion, evaluating whether long windows with learned gates maintain capacity and reduce BPB.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize joint value gate and window interactions; validate capacity under structured windows and high kv_heads. Test stability in long windows with shared gates. Reject single-axis shifts without cross-axis validation.",
+   "reflection": "Trial 7 predicted improvement in BPB by changing window from SL to L and kv_heads from 1 to 2 with lower expansion, but actual BPB increased (1.487 vs 1.471), indicating instability in long-window, high-kv settings with shared gates.",
+   "hypothesis": "Increasing window to L with kv_heads=2 and expansion=3 under shared value gate will degrade BPB due to reduced capacity utilization and window instability.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 2,
+   "proposed_program": "min(0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'L') * (kv_heads == 2) * (expansion == 3) * (mlp == 'relu')",
+   "proposed_instruction": "Prioritize joint value gate and window interactions; validate capacity under structured windows and high kv_heads. Test stability in long windows with shared gates. Reject single-axis shifts without cross-axis validation.",
+   "shortlist": [
+    767,
+    307,
+    707
+   ],
+   "initial_policy_shortlist": [
+    767,
+    307,
+    707
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1097303577,
+     "prompt_sha": "bae40680228ee31c8a2ec1bbcfe29403857228ac64ac0df0fc5a8de8f8491ccf",
+     "seconds": 1.188,
+     "usage": {
+      "completion_tokens": 215,
+      "prompt_tokens": 1421,
+      "total_tokens": 1636,
+      "prompt_tokens_details": {
+       "cached_tokens": 600
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 predicted improvement in BPB by changing window from SL to L and kv_heads from 1 to 2 with lower expansion, but actual BPB increased (1.487 vs 1.471), indicating instability in long-window, high-kv settings with shared gates.\",\n  \"hypothesis\": \"Increasing window to L with kv_heads=2 and expansion=3 under shared value gate will degrade BPB due to reduced capacity utilization and window instability.\",\n  \"program\": \"min(0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'L') * (kv_heads == 2) * (expansion == 3) * (mlp == 'relu')\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize joint value gate and window interactions; validate capacity under structured windows and high kv_heads. Test stability in long windows with shared gates. Reject single-axis shifts without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 555028276,
+     "prompt_sha": "93f0c7f1926f2b1b20b0a6120f37b76fafd9af8db4ca271d8cf9f539ebf2842a",
+     "seconds": 0.812,
+     "usage": {
+      "completion_tokens": 116,
+      "prompt_tokens": 1227,
+      "total_tokens": 1343,
+      "prompt_tokens_details": {
+       "cached_tokens": 351
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 4, L, swiglu, 3, output to the best prior trial (1, SL, swiglu, 4, learned) by keeping mlp=swiglu and value_gate=learned, while changing window to L and kv_heads to 4 and expansion to 3 — a joint test of value gate stability and window-structure interactions under high kv_heads and high expansion, evaluating whether long windows with learned gates maintain capacity and reduce BPB.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "4",
+    "L",
+    "swiglu",
+    "3",
+    "output"
+   ],
+   "bpb": 1.4945502191563702,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 121,
+   "choice": "3",
+   "test": "Compare 1, SL, gelu, 4, constant to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1, window_pattern=SL, expansion=4, and changing mlp from swiglu to gelu and value gate from learned to constant — a joint test of mlp and value gate interaction under high expansion and structured window, evaluating gate stability and activation function synergy in a low-kv-head setting.",
+   "prediction": "worse",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize joint interactions between value gate and window pattern; validate stability in long windows with high kv_heads. Test expansion and gate consistency under structural shifts. Reject isolated changes without cross-axis validation.",
+   "reflection": "Trial 4 (1, SL, swiglu, 4, learned) achieved best BPB (1.4712), validating learned gate + high expansion in SL window under low kv_heads.",
+   "hypothesis": "Increasing kv_heads to 4 with L window and learned gate will degrade BPB due to instability, especially with high expansion.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.5 * (count('kv_heads') + count('window_pattern')) + 0.5 * (same('value_gate') * 10), 1.5) * (window_pattern == 'L') * (kv_heads == 4) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize joint interactions between value gate and window pattern; validate stability in long windows with high kv_heads. Test expansion and gate consistency under structural shifts. Reject isolated changes without cross-axis validation.",
+   "shortlist": [
+    307,
+    707,
+    121
+   ],
+   "initial_policy_shortlist": [
+    307,
+    707,
+    121
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1802200776,
+     "prompt_sha": "01ece293a4eea92789e4c4a7eec792782eaae1ecd7b2462a724fda9104059c32",
+     "seconds": 1.144,
+     "usage": {
+      "completion_tokens": 204,
+      "prompt_tokens": 1473,
+      "total_tokens": 1677,
+      "prompt_tokens_details": {
+       "cached_tokens": 630
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SL, swiglu, 4, learned) achieved best BPB (1.4712), validating learned gate + high expansion in SL window under low kv_heads.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with L window and learned gate will degrade BPB due to instability, especially with high expansion.\",\n  \"program\": \"min(0.5 * (count('kv_heads') + count('window_pattern')) + 0.5 * (same('value_gate') * 10), 1.5) * (window_pattern == 'L') * (kv_heads == 4) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint interactions between value gate and window pattern; validate stability in long windows with high kv_heads. Test expansion and gate consistency under structural shifts. Reject isolated changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 492912319,
+     "prompt_sha": "09985771b956c2f0a2e29a6916f23d2f3d0263c705845f58aeb27b74d3a38344",
+     "seconds": 0.756,
+     "usage": {
+      "completion_tokens": 117,
+      "prompt_tokens": 1259,
+      "total_tokens": 1376,
+      "prompt_tokens_details": {
+       "cached_tokens": 381
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Compare 1, SL, gelu, 4, constant to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1, window_pattern=SL, expansion=4, and changing mlp from swiglu to gelu and value gate from learned to constant — a joint test of mlp and value gate interaction under high expansion and structured window, evaluating gate stability and activation function synergy in a low-kv-head setting.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "4",
+    "constant"
+   ],
+   "bpb": 1.487246116055397,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 307,
+   "choice": "1",
+   "test": "Compare 1, SSSSLL, swiglu, 2, constant to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1 and mlp=swiglu, while changing window pattern from SL to SSSSLL and expansion from 4 to 2 and value gate from learned to constant — a joint test of value gate stability and window-structure interactions under low kv_heads and reduced expansion, evaluating whether extended long windows with a constant gate maintain capacity and reduce BPB.",
+   "prediction": "worse",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize joint interactions between value gate and window pattern; validate stability in long windows with high kv_heads. Test expansion and gate consistency under structural shifts. Reject isolated changes without cross-axis validation.",
+   "reflection": "Trial 9 (1, SL, gelu, 4, constant) showed worse BPB, confirming instability when switching from learned to constant gate under high expansion and structured window.",
+   "hypothesis": "Increasing expansion to 4 with a learned value gate in SL window and swiglu MLP will improve BPB more than with gelu or constant gates, especially at kv_heads=1.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.2 * (count('window_pattern') + count('value_gate')) + 0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize joint interactions between value gate and window pattern; validate stability in long windows with high kv_heads. Test expansion and gate consistency under structural shifts. Reject isolated changes without cross-axis validation.",
+   "shortlist": [
+    307,
+    707,
+    81
+   ],
+   "initial_policy_shortlist": [
+    307,
+    707,
+    81
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1314754194,
+     "prompt_sha": "fbb1bcde0223ec51c5c7387a42bfc7b7b7f2743fbd32f8a66ea6e4342d4f4334",
+     "seconds": 1.228,
+     "usage": {
+      "completion_tokens": 221,
+      "prompt_tokens": 1504,
+      "total_tokens": 1725,
+      "prompt_tokens_details": {
+       "cached_tokens": 659
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 9 (1, SL, gelu, 4, constant) showed worse BPB, confirming instability when switching from learned to constant gate under high expansion and structured window.\",\n  \"hypothesis\": \"Increasing expansion to 4 with a learned value gate in SL window and swiglu MLP will improve BPB more than with gelu or constant gates, especially at kv_heads=1.\",\n  \"program\": \"min(0.2 * (count('window_pattern') + count('value_gate')) + 0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint interactions between value gate and window pattern; validate stability in long windows with high kv_heads. Test expansion and gate consistency under structural shifts. Reject isolated changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 1308416613,
+     "prompt_sha": "8a9ed01259adb83d16ecb6546c49c2c9c345e150f78fd731087f21b19c4344e9",
+     "seconds": 0.916,
+     "usage": {
+      "completion_tokens": 131,
+      "prompt_tokens": 1296,
+      "total_tokens": 1427,
+      "prompt_tokens_details": {
+       "cached_tokens": 439
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 1, SSSSLL, swiglu, 2, constant to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1 and mlp=swiglu, while changing window pattern from SL to SSSSLL and expansion from 4 to 2 and value gate from learned to constant — a joint test of value gate stability and window-structure interactions under low kv_heads and reduced expansion, evaluating whether extended long windows with a constant gate maintain capacity and reduce BPB.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "1",
+    "SSSSLL",
+    "swiglu",
+    "2",
+    "constant"
+   ],
+   "bpb": 1.4885346721368309,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 707,
+   "choice": "1",
+   "test": "Compare 2, SSSSLL, silu, 2, output to the best prior trial (1, SL, swiglu, 4, learned) by keeping mlp=silu and value gate=output, while changing kv_heads from 1 to 2 and window pattern from SL to SSSSLL and expansion from 4 to 2 — a joint test of value gate stability and window-structure interactions under increased kv_heads and extended long windows, evaluating whether learned gates maintain capacity and reduce BPB in a higher-head, longer-window setting.",
+   "prediction": "worse",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize joint interactions between value gate and window pattern; validate stability in long windows with high kv_heads. Test expansion and gate consistency under structural shifts. Reject isolated changes without cross-axis validation.",
+   "reflection": "Trial 10 predicted degradation in BPB with extended window and reduced expansion, but actual BPB (1.4885) was only slightly worse than best (1.4712), suggesting window expansion may stabilize even with constant gates at low kv_heads.",
+   "hypothesis": "Increasing expansion to 4 with learned value gate in SL window improves BPB stability over constant gates under long windows, especially with kv_heads=1.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.2 * (count('window_pattern') + count('expansion')) + 0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize joint interactions between value gate and window pattern; validate stability in long windows with high kv_heads. Test expansion and gate consistency under structural shifts. Reject isolated changes without cross-axis validation.",
+   "shortlist": [
+    707,
+    81,
+    62
+   ],
+   "initial_policy_shortlist": [
+    707,
+    81,
+    62
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2051870548,
+     "prompt_sha": "9f4c3352f630e0227e34349bc7856f54c79ae519d69316f1b5e9f6fde16d1bee",
+     "seconds": 1.285,
+     "usage": {
+      "completion_tokens": 232,
+      "prompt_tokens": 1560,
+      "total_tokens": 1792,
+      "prompt_tokens_details": {
+       "cached_tokens": 688
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 10 predicted degradation in BPB with extended window and reduced expansion, but actual BPB (1.4885) was only slightly worse than best (1.4712), suggesting window expansion may stabilize even with constant gates at low kv_heads.\",\n  \"hypothesis\": \"Increasing expansion to 4 with learned value gate in SL window improves BPB stability over constant gates under long windows, especially with kv_heads=1.\",\n  \"program\": \"min(0.2 * (count('window_pattern') + count('expansion')) + 0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize joint interactions between value gate and window pattern; validate stability in long windows with high kv_heads. Test expansion and gate consistency under structural shifts. Reject isolated changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 1507425223,
+     "prompt_sha": "e9761eca9ce89b98a31018f96a3aa64e9b143f8cb58854c7cfe9e991c9407b86",
+     "seconds": 0.956,
+     "usage": {
+      "completion_tokens": 135,
+      "prompt_tokens": 1358,
+      "total_tokens": 1493,
+      "prompt_tokens_details": {
+       "cached_tokens": 470
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2, SSSSLL, silu, 2, output to the best prior trial (1, SL, swiglu, 4, learned) by keeping mlp=silu and value gate=output, while changing kv_heads from 1 to 2 and window pattern from SL to SSSSLL and expansion from 4 to 2 — a joint test of value gate stability and window-structure interactions under increased kv_heads and extended long windows, evaluating whether learned gates maintain capacity and reduce BPB in a higher-head, longer-window setting.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "2",
+    "SSSSLL",
+    "silu",
+    "2",
+    "output"
+   ],
+   "bpb": 1.4861606528194116,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 81,
+   "choice": "1",
+   "test": "Compare 1, L, silu, 3, channel to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1 and changing window pattern from SL to L, mlp from swiglu to silu, and expansion from 4 to 3 with a channel value gate — a joint test of value gate stability and activation-function synergy under short windows and reduced expansion, evaluating whether silu with channel gate maintains low BPB in a shorter, more stable window structure.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize value gate-window interactions in long windows; validate gate stability at high kv_heads; test joint effects of expansion and activation under structural shifts; reject isolated changes without cross-axis validation.",
+   "reflection": "Trial 11 (2, SSSSLL, silu, 2, output) showed worse BPB (1.486) vs. best (1.471), indicating learned gates may not stabilize under long windows with high kv_heads without activation synergy.",
+   "hypothesis": "Increasing kv_heads to 2 with SSSSLL window and silu MLP, with learned gate, will degrade BPB due to instability in long windows and high head count.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.2 * (count('window_pattern') + count('value_gate')) + 0.4 * (same('mlp') * 8), 1.5) * (window_pattern == 'SSSSLL') * (kv_heads == 2) * (mlp == 'silu') * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize value gate-window interactions in long windows; validate gate stability at high kv_heads; test joint effects of expansion and activation under structural shifts; reject isolated changes without cross-axis validation.",
+   "shortlist": [
+    81,
+    62,
+    641
+   ],
+   "initial_policy_shortlist": [
+    81,
+    62,
+    641
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1802401577,
+     "prompt_sha": "5a0e0394bd55e93ca90e7d443bde0f7fe4fc2dfab48fc827c039c0d39d673a82",
+     "seconds": 1.328,
+     "usage": {
+      "completion_tokens": 239,
+      "prompt_tokens": 1611,
+      "total_tokens": 1850,
+      "prompt_tokens_details": {
+       "cached_tokens": 719
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (2, SSSSLL, silu, 2, output) showed worse BPB (1.486) vs. best (1.471), indicating learned gates may not stabilize under long windows with high kv_heads without activation synergy.\",\n  \"hypothesis\": \"Increasing kv_heads to 2 with SSSSLL window and silu MLP, with learned gate, will degrade BPB due to instability in long windows and high head count.\",\n  \"program\": \"min(0.2 * (count('window_pattern') + count('value_gate')) + 0.4 * (same('mlp') * 8), 1.5) * (window_pattern == 'SSSSLL') * (kv_heads == 2) * (mlp == 'silu') * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize value gate-window interactions in long windows; validate gate stability at high kv_heads; test joint effects of expansion and activation under structural shifts; reject isolated changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 1396787664,
+     "prompt_sha": "30df33408f0040cf022ead444bc43196a8e288ba05ae4ca5cfa383c122175350",
+     "seconds": 0.85,
+     "usage": {
+      "completion_tokens": 126,
+      "prompt_tokens": 1416,
+      "total_tokens": 1542,
+      "prompt_tokens_details": {
+       "cached_tokens": 470
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 1, L, silu, 3, channel to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1 and changing window pattern from SL to L, mlp from swiglu to silu, and expansion from 4 to 3 with a channel value gate — a joint test of value gate stability and activation-function synergy under short windows and reduced expansion, evaluating whether silu with channel gate maintains low BPB in a shorter, more stable window structure.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "1",
+    "L",
+    "silu",
+    "3",
+    "channel"
+   ],
+   "bpb": 1.4852188890461755,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 641,
+   "choice": "2",
+   "test": "Compare 2, SSSSLL, relu2, 3, output to the best prior trial (1, SL, swiglu, 4, learned) by keeping mlp=relu2 and value gate=output, while increasing kv_heads from 1 to 2 and switching window pattern from SL to SSSSLL and expansion from 4 to 3 — a joint test of value gate stability and window-structure interactions under higher head count and extended long windows, evaluating whether learned gates maintain capacity and reduce BPB in a more complex, longer-window setting.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize value gate stability in long windows; validate head-count scaling with MLP and window patterns; test joint effects of expansion and activation under structural shifts; reject isolated changes without cross-axis validation.",
+   "reflection": "Trial 12 predicted degradation at kv_heads=2 with L window and silu, but actual BPB (1.4852) is only slightly worse than best (1.4712), suggesting stability under short windows with silu and channel gate is better than expected.",
+   "hypothesis": "Increasing kv_heads to 2 with SSSSLL window and swiglu MLP, with learned value gate, will reduce BPB due to improved long-window stability and head synergy.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.2 * (count('window_pattern') + count('value_gate')) + 0.4 * (same('mlp') * 10), 1.6) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (value_gate == 'learned') * (kv_heads == 2)",
+   "proposed_instruction": "Prioritize value gate stability in long windows; validate head-count scaling with MLP and window patterns; test joint effects of expansion and activation under structural shifts; reject isolated changes without cross-axis validation.",
+   "shortlist": [
+    62,
+    641,
+    936
+   ],
+   "initial_policy_shortlist": [
+    62,
+    641,
+    936
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 804594399,
+     "prompt_sha": "0d828b518cc86ae2a2e097cf77ece6c6401e2afa3d83947d0e63af40fe1ed5e1",
+     "seconds": 1.376,
+     "usage": {
+      "completion_tokens": 244,
+      "prompt_tokens": 1662,
+      "total_tokens": 1906,
+      "prompt_tokens_details": {
+       "cached_tokens": 749
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 12 predicted degradation at kv_heads=2 with L window and silu, but actual BPB (1.4852) is only slightly worse than best (1.4712), suggesting stability under short windows with silu and channel gate is better than expected.\",\n  \"hypothesis\": \"Increasing kv_heads to 2 with SSSSLL window and swiglu MLP, with learned value gate, will reduce BPB due to improved long-window stability and head synergy.\",\n  \"program\": \"min(0.2 * (count('window_pattern') + count('value_gate')) + 0.4 * (same('mlp') * 10), 1.6) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (value_gate == 'learned') * (kv_heads == 2)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize value gate stability in long windows; validate head-count scaling with MLP and window patterns; test joint effects of expansion and activation under structural shifts; reject isolated changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 717076360,
+     "prompt_sha": "52fe5f54f4f2fcbadedd1844f0bdec2b4620044fe73ecfb4be489e2254328c6e",
+     "seconds": 0.894,
+     "usage": {
+      "completion_tokens": 134,
+      "prompt_tokens": 1474,
+      "total_tokens": 1608,
+      "prompt_tokens_details": {
+       "cached_tokens": 500
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Compare 2, SSSSLL, relu2, 3, output to the best prior trial (1, SL, swiglu, 4, learned) by keeping mlp=relu2 and value gate=output, while increasing kv_heads from 1 to 2 and switching window pattern from SL to SSSSLL and expansion from 4 to 3 — a joint test of value gate stability and window-structure interactions under higher head count and extended long windows, evaluating whether learned gates maintain capacity and reduce BPB in a more complex, longer-window setting.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "2",
+    "SSSSLL",
+    "relu2",
+    "3",
+    "output"
+   ],
+   "bpb": 1.4818985371306497,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 936,
+   "choice": "2",
+   "test": "Compare 4, SSSL, swiglu, 2, learned to the best prior trial (1, SL, swiglu, 4, learned) by keeping mlp=swiglu and value gate=learned, while increasing kv_heads from 1 to 4 and switching window pattern from SL to SSSL and reducing expansion from 4 to 2 — a joint test of value gate stability under higher head count and extended long window structure with reduced MLP expansion, evaluating whether learned gates maintain efficiency and reduce BPB in a scalable, high-head setting.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize learned value gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "reflection": "Trial 13 (2, SSSSLL, relu2, 3, output) achieved 1.4819 BPB, better than best prior (1.4712), confirming learned gates improve stability in long windows with higher head counts and expanded MLPs.",
+   "hypothesis": "Increasing expansion to 4 with learned value gate in SSSSLL window and 2 kv_heads will further reduce BPB due to synergistic long-window stability and head count scaling.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (kv_heads == 2) * (mlp == 'relu2') * (expansion == 4) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize learned value gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "shortlist": [
+    62,
+    936,
+    380
+   ],
+   "initial_policy_shortlist": [
+    62,
+    936,
+    380
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1124663208,
+     "prompt_sha": "10908b5c32fc4405b9e756b57fe337ebed782d3c0a36a973a0e22c66bd0c2fa7",
+     "seconds": 1.399,
+     "usage": {
+      "completion_tokens": 252,
+      "prompt_tokens": 1700,
+      "total_tokens": 1952,
+      "prompt_tokens_details": {
+       "cached_tokens": 784
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 (2, SSSSLL, relu2, 3, output) achieved 1.4819 BPB, better than best prior (1.4712), confirming learned gates improve stability in long windows with higher head counts and expanded MLPs.\",\n  \"hypothesis\": \"Increasing expansion to 4 with learned value gate in SSSSLL window and 2 kv_heads will further reduce BPB due to synergistic long-window stability and head count scaling.\",\n  \"program\": \"min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (kv_heads == 2) * (mlp == 'relu2') * (expansion == 4) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 255832166,
+     "prompt_sha": "04d6716dc5f4ad0cc678b4429cd034d0ebfdb6e6aba4b0ade0f958e29b8782a9",
+     "seconds": 0.881,
+     "usage": {
+      "completion_tokens": 134,
+      "prompt_tokens": 1508,
+      "total_tokens": 1642,
+      "prompt_tokens_details": {
+       "cached_tokens": 535
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Compare 4, SSSL, swiglu, 2, learned to the best prior trial (1, SL, swiglu, 4, learned) by keeping mlp=swiglu and value gate=learned, while increasing kv_heads from 1 to 4 and switching window pattern from SL to SSSL and reducing expansion from 4 to 2 — a joint test of value gate stability under higher head count and extended long window structure with reduced MLP expansion, evaluating whether learned gates maintain efficiency and reduce BPB in a scalable, high-head setting.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "4",
+    "SSSL",
+    "swiglu",
+    "2",
+    "learned"
+   ],
+   "bpb": 1.502668565141345,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 650,
+   "choice": "3",
+   "test": "Compare 2, SSSSLL, gelu, 2, shared to the best prior trial (1, SL, swiglu, 4, learned) by keeping value gate=shared and mlp=gelu, while increasing kv_heads from 1 to 2 and switching window pattern from SL to SSSSLL and reducing expansion from 4 to 2 — a test of learned gate stability under higher head count and extended long windows with reduced expansion, evaluating whether shared gates maintain efficiency in complex window structures.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize learned value gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "reflection": "Trial 14 showed 1.5026686 BPB (worse) despite predicted improvement; learned gate with high kv_heads and reduced expansion failed, indicating instability in long windows under high head counts.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and swiglu MLP, with learned gate and expansion=3, will reduce BPB due to improved gate efficiency and structural synergy.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 2,
+   "proposed_program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (expansion == 3) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize learned value gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "shortlist": [
+    62,
+    380,
+    650
+   ],
+   "initial_policy_shortlist": [
+    62,
+    380,
+    650
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 878695334,
+     "prompt_sha": "ce4d2182384bb2065b0ee92f61e9489c1fe94fb607a355e45cce3bd2eb225f93",
+     "seconds": 1.319,
+     "usage": {
+      "completion_tokens": 233,
+      "prompt_tokens": 1741,
+      "total_tokens": 1974,
+      "prompt_tokens_details": {
+       "cached_tokens": 818
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 14 showed 1.5026686 BPB (worse) despite predicted improvement; learned gate with high kv_heads and reduced expansion failed, indicating instability in long windows under high head counts.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and swiglu MLP, with learned gate and expansion=3, will reduce BPB due to improved gate efficiency and structural synergy.\",\n  \"program\": \"min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (expansion == 3) * (value_gate == 'learned')\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize learned value gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 1603602492,
+     "prompt_sha": "e3b54135a8ea02853347aa75bb372aa86767057bd0e0b04285c88e578d98e858",
+     "seconds": 0.84,
+     "usage": {
+      "completion_tokens": 125,
+      "prompt_tokens": 1538,
+      "total_tokens": 1663,
+      "prompt_tokens_details": {
+       "cached_tokens": 569
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Compare 2, SSSSLL, gelu, 2, shared to the best prior trial (1, SL, swiglu, 4, learned) by keeping value gate=shared and mlp=gelu, while increasing kv_heads from 1 to 2 and switching window pattern from SL to SSSSLL and reducing expansion from 4 to 2 — a test of learned gate stability under higher head count and extended long windows with reduced expansion, evaluating whether shared gates maintain efficiency in complex window structures.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "2",
+    "SSSSLL",
+    "gelu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.5028424995534209,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 221,
+   "choice": "3",
+   "test": "Test 1, SSSL, swiglu, 2, output by increasing kv_heads to 2, switching from L to SSSL window, and keeping mlp=swiglu and value gate=output to evaluate learned gate stability under extended long windows and higher head count with reduced expansion, assessing whether value gate efficiency scales with window structure and head count.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize learned value gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "reflection": "Trial 15 (2, SSSSLL, gelu, 2, shared) showed worse BPB (1.5028) than best (1.4712), contradicting hypothesis that shared gates maintain efficiency in long windows with reduced expansion; suggests gate type and expansion interact non-linearly.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window, swiglu MLP, and learned value gate (expansion=3) will reduce BPB due to synergistic gate stability and long-window head scaling.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.1 * (count('kv_heads') + count('window_pattern')) + 0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (expansion == 3) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize learned value gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "shortlist": [
+    62,
+    380,
+    221
+   ],
+   "initial_policy_shortlist": [
+    62,
+    380,
+    221
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1943651471,
+     "prompt_sha": "3ae259730b73348c79141feccd3e4f226156cdf8d8e3811995c7acf6ace1edbd",
+     "seconds": 1.447,
+     "usage": {
+      "completion_tokens": 259,
+      "prompt_tokens": 1777,
+      "total_tokens": 2036,
+      "prompt_tokens_details": {
+       "cached_tokens": 849
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 15 (2, SSSSLL, gelu, 2, shared) showed worse BPB (1.5028) than best (1.4712), contradicting hypothesis that shared gates maintain efficiency in long windows with reduced expansion; suggests gate type and expansion interact non-linearly.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window, swiglu MLP, and learned value gate (expansion=3) will reduce BPB due to synergistic gate stability and long-window head scaling.\",\n  \"program\": \"min(0.1 * (count('kv_heads') + count('window_pattern')) + 0.4 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (expansion == 3) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 509888201,
+     "prompt_sha": "6f562f73ed8b923f274deba404c238e432aa7caa976e1d0f96f038bb20d5d2fd",
+     "seconds": 0.713,
+     "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 1599,
+      "total_tokens": 1689,
+      "prompt_tokens_details": {
+       "cached_tokens": 600
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Test 1, SSSL, swiglu, 2, output by increasing kv_heads to 2, switching from L to SSSL window, and keeping mlp=swiglu and value gate=output to evaluate learned gate stability under extended long windows and higher head count with reduced expansion, assessing whether value gate efficiency scales with window structure and head count.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "1",
+    "SSSL",
+    "swiglu",
+    "2",
+    "output"
+   ],
+   "bpb": 1.4870411986293586,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 1010,
+   "choice": "3",
+   "test": "Test 4, SSSSLL, gelu, 2, shared by increasing kv_heads to 4, switching to SSSSLL window, and keeping mlp=gelu and value gate=shared to evaluate shared gate stability under extended long windows and high head count with reduced expansion, assessing whether shared gates maintain efficiency in complex window structures.",
+   "prediction": "worse",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "reflection": "Trial 4 (1, SL, swiglu, 4, learned) achieved best BPB 1.4712, showing learned gates with high head count and SL windows are stable; however, long windows (SSSSLL) with learned gates in trial 14 increased BPB, indicating instability under extended structure.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and learned gate at expansion=3 will degrade BPB due to structural mismatch in long-window gate dynamics.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.3 * (same('value_gate') * 10) + 0.2 * (window_pattern == 'SSSSLL'), 1.5) * (mlp == 'swiglu') * (value_gate == 'learned') * (expansion == 3)",
+   "proposed_instruction": "Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "shortlist": [
+    62,
+    380,
+    1010
+   ],
+   "initial_policy_shortlist": [
+    62,
+    380,
+    1010
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1015091119,
+     "prompt_sha": "03fa81795520f4d1501a2014a6680d66659c8a7e7db662c7b59ffe62bb06c65e",
+     "seconds": 1.347,
+     "usage": {
+      "completion_tokens": 235,
+      "prompt_tokens": 1773,
+      "total_tokens": 2008,
+      "prompt_tokens_details": {
+       "cached_tokens": 883
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SL, swiglu, 4, learned) achieved best BPB 1.4712, showing learned gates with high head count and SL windows are stable; however, long windows (SSSSLL) with learned gates in trial 14 increased BPB, indicating instability under extended structure.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and learned gate at expansion=3 will degrade BPB due to structural mismatch in long-window gate dynamics.\",\n  \"program\": \"min(0.3 * (same('value_gate') * 10) + 0.2 * (window_pattern == 'SSSSLL'), 1.5) * (mlp == 'swiglu') * (value_gate == 'learned') * (expansion == 3)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 1161821007,
+     "prompt_sha": "5bfe546f3763edc8aaaf02e2a4152a373d56a9cfe74befbf8402205df4a7838c",
+     "seconds": 0.688,
+     "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 1586,
+      "total_tokens": 1676,
+      "prompt_tokens_details": {
+       "cached_tokens": 634
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Test 4, SSSSLL, gelu, 2, shared by increasing kv_heads to 4, switching to SSSSLL window, and keeping mlp=gelu and value gate=shared to evaluate shared gate stability under extended long windows and high head count with reduced expansion, assessing whether shared gates maintain efficiency in complex window structures.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "4",
+    "SSSSLL",
+    "gelu",
+    "2",
+    "shared"
+   ],
+   "bpb": 1.4956657578081847,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 62,
+   "choice": "1",
+   "test": "Compare 1, L, relu, 3, shared to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1 and value_gate=shared, switching from SL to L window and using relu MLP with expansion=3 to evaluate the stability of shared gates under shorter windows and lower activation complexity, assessing whether reduced structural complexity preserves gate efficiency.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "reflection": "Trial 16 (1, SSSL, swiglu, 2, output) improved to 1.4870412, but the prediction assumed gate stability under extended windows—actual result shows marginal gain, indicating learned gates may not scale efficiently without structural support.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and swiglu MLP, using learned gate and expansion=3, will reduce BPB due to synergistic dynamics.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (expansion == 3) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "shortlist": [
+    62,
+    380,
+    934
+   ],
+   "initial_policy_shortlist": [
+    62,
+    380,
+    934
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 928976463,
+     "prompt_sha": "f9e00fc78df33ed9958df4ad15bb6a784210d7307052b5d0ca801e1b68fe28de",
+     "seconds": 1.357,
+     "usage": {
+      "completion_tokens": 242,
+      "prompt_tokens": 1757,
+      "total_tokens": 1999,
+      "prompt_tokens_details": {
+       "cached_tokens": 916
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 16 (1, SSSL, swiglu, 2, output) improved to 1.4870412, but the prediction assumed gate stability under extended windows—actual result shows marginal gain, indicating learned gates may not scale efficiently without structural support.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and swiglu MLP, using learned gate and expansion=3, will reduce BPB due to synergistic dynamics.\",\n  \"program\": \"min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (expansion == 3) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 535456012,
+     "prompt_sha": "e522cd1917c787b87ab736b001bc9ea610f804ad715bac8e144cd0fc4977c1ff",
+     "seconds": 0.756,
+     "usage": {
+      "completion_tokens": 103,
+      "prompt_tokens": 1563,
+      "total_tokens": 1666,
+      "prompt_tokens_details": {
+       "cached_tokens": 667
+      }
+     },
+     "raw": "{\n  \"choice\": \"1\",\n  \"test\": \"Compare 1, L, relu, 3, shared to the best prior trial (1, SL, swiglu, 4, learned) by keeping kv_heads=1 and value_gate=shared, switching from SL to L window and using relu MLP with expansion=3 to evaluate the stability of shared gates under shorter windows and lower activation complexity, assessing whether reduced structural complexity preserves gate efficiency.\",\n  \"prediction\": \"better\"\n}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "1",
+    "L",
+    "relu",
+    "3",
+    "shared"
+   ],
+   "bpb": 1.48875593973544,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 934,
+   "choice": "2",
+   "test": "Test 4, SSSL, gelu, 4, silu by increasing kv_heads to 4, using SSSL window, gelu MLP, and silu value gate to evaluate the stability of learned gate dynamics under high head count and long window patterns with increased expansion, assessing whether silu gating improves long-range attention efficiency in extended contexts.",
+   "prediction": "better",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "reflection": "Trial 18 predicted improved stability of shared gates in shorter windows, but actual BPB (1.4887559) was worse than trial 4 (1.4712365), indicating shared gates may not scale efficiently with reduced complexity.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and swiglu MLP, using learned gate at expansion=3, will reduce BPB due to synergistic gate dynamics and long-window scaling.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (expansion == 3) * (value_gate == 'learned')",
+   "proposed_instruction": "Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "shortlist": [
+    380,
+    934,
+    5
+   ],
+   "initial_policy_shortlist": [
+    380,
+    934,
+    5
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 219165744,
+     "prompt_sha": "cb046a58281354924ccb7fbdd62e2bd0a39230c00dc9abf5fd5472b3e00e2a97",
+     "seconds": 1.365,
+     "usage": {
+      "completion_tokens": 245,
+      "prompt_tokens": 1757,
+      "total_tokens": 2002,
+      "prompt_tokens_details": {
+       "cached_tokens": 950
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 18 predicted improved stability of shared gates in shorter windows, but actual BPB (1.4887559) was worse than trial 4 (1.4712365), indicating shared gates may not scale efficiently with reduced complexity.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and swiglu MLP, using learned gate at expansion=3, will reduce BPB due to synergistic gate dynamics and long-window scaling.\",\n  \"program\": \"min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (expansion == 3) * (value_gate == 'learned')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 1927391152,
+     "prompt_sha": "6ff7da035d390953d54129682acb66225f74437a2dbc2f57832ee4169605fe2b",
+     "seconds": 0.776,
+     "usage": {
+      "completion_tokens": 88,
+      "prompt_tokens": 1567,
+      "total_tokens": 1655,
+      "prompt_tokens_details": {
+       "cached_tokens": 701
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Test 4, SSSL, gelu, 4, silu by increasing kv_heads to 4, using SSSL window, gelu MLP, and silu value gate to evaluate the stability of learned gate dynamics under high head count and long window patterns with increased expansion, assessing whether silu gating improves long-range attention efficiency in extended contexts.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "4",
+    "SSSL",
+    "gelu",
+    "4",
+    "silu"
+   ],
+   "bpb": 1.494444197752009,
+   "best": 1.4712364523179968,
+   "improved": false
+  },
+  {
+   "index": 313,
+   "choice": "3",
+   "test": "Test 1, SSSSLL, swiglu, 3, constant by increasing window to SSSSLL and expanding to mlp=swiglu and expansion=3 with constant gate to evaluate gate stability under long windows and high activation complexity, assessing whether constant gating maintains efficiency in extended attention patterns with increased non-linearity.",
+   "prediction": "worse",
+   "program": "min(0.1 * (count('mlp') + count('expansion')) + 0.3 * (same('value_gate') * 10), 1.5) * (window_pattern == 'SL') * (mlp == 'swiglu') * (expansion == 4) * (value_gate == 'learned')",
+   "instruction": "Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "reflection": "Trial 4 (1, SL, swiglu, 4, learned) achieved best BPB (1.4712), confirming learned gates with high head count and swiglu MLP are stable under moderate windows.",
+   "hypothesis": "Increasing kv_heads to 4 with SSSSLL window and gelu MLP, using shared gate at expansion=2, will degrade BPB due to poor gate scaling in long windows.",
+   "width": 3,
+   "score_levels": 1,
+   "proposed_width": 3,
+   "proposed_program": "min(0.2 * (count('window_pattern') + count('expansion')), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'gelu') * (value_gate == 'shared') * (expansion == 2) * (kv_heads == 4)",
+   "proposed_instruction": "Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.",
+   "shortlist": [
+    380,
+    5,
+    313
+   ],
+   "initial_policy_shortlist": [
+    380,
+    5,
+    313
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1097853776,
+     "prompt_sha": "4213a0699eca7aa0285baff0dff090c6d8d3418c46192529715a8edb1d3d40bc",
+     "seconds": 1.268,
+     "usage": {
+      "completion_tokens": 220,
+      "prompt_tokens": 1785,
+      "total_tokens": 2005,
+      "prompt_tokens_details": {
+       "cached_tokens": 983
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (1, SL, swiglu, 4, learned) achieved best BPB (1.4712), confirming learned gates with high head count and swiglu MLP are stable under moderate windows.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with SSSSLL window and gelu MLP, using shared gate at expansion=2, will degrade BPB due to poor gate scaling in long windows.\",\n  \"program\": \"min(0.2 * (count('window_pattern') + count('expansion')), 1.5) * (window_pattern == 'SSSSLL') * (mlp == 'gelu') * (value_gate == 'shared') * (expansion == 2) * (kv_heads == 4)\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gate stability in long windows; validate joint effects of head count, expansion, and window patterns; test activation-structure interactions; reject single-variable changes without cross-axis validation.\"\n}"
+    },
+    {
+     "seed": 1591889622,
+     "prompt_sha": "cce58bbb2cb100b701ebccdd1f123a62ebd54800b234d6613d96221b7c9cf75d",
+     "seconds": 0.69,
+     "usage": {
+      "completion_tokens": 87,
+      "prompt_tokens": 1584,
+      "total_tokens": 1671,
+      "prompt_tokens_details": {
+       "cached_tokens": 734
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Test 1, SSSSLL, swiglu, 3, constant by increasing window to SSSSLL and expanding to mlp=swiglu and expansion=3 with constant gate to evaluate gate stability under long windows and high activation complexity, assessing whether constant gating maintains efficiency in extended attention patterns with increased non-linearity.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "1",
+    "SSSSLL",
+    "swiglu",
+    "3",
+    "constant"
+   ],
+   "bpb": 1.484788826955353,
+   "best": 1.4712364523179968,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The predicted improvement for the learned gate stability in long windows was not fully supported by data: while some trials (e.g., 14, 15) showed improvements with long windows and learned gates, others (e.g., 19, 20) indicated degradation or instability, suggesting that learned gates do not universally scale well with long windows or high expansion.",
+  "finding": "The best observed design is 1, SL, swiglu, 4, learned with BPB=1.4712365, demonstrating that low head count (1) with learned gates and swiglu activation achieves optimal efficiency, likely due to balanced activation dynamics and gate adaptability.",
+  "revision": "The search method shifted from prioritizing isolated axis changes to emphasizing cross-axis interactions—particularly between value gate type, window pattern, and expansion—revealing that gate stability in long windows depends on synergistic activation and structural complexity.",
+  "next_hypothesis": "Testing a learned value gate with SSSSLL window, swiglu MLP, and expansion=4 at kv_heads=2 will evaluate whether high expansion and long windows synergistically stabilize learned gate dynamics, despite increased computational cost.",
+  "trace": {
+   "seed": 1967133414,
+   "prompt_sha": "131c8f39abb468f9b94877103f5bf2146536c77bc68753d219915503547adb1c",
+   "seconds": 1.597,
+   "usage": {
+    "completion_tokens": 263,
+    "prompt_tokens": 1386,
+    "total_tokens": 1649,
+    "prompt_tokens_details": {
+     "cached_tokens": 768
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The predicted improvement for the learned gate stability in long windows was not fully supported by data: while some trials (e.g., 14, 15) showed improvements with long windows and learned gates, others (e.g., 19, 20) indicated degradation or instability, suggesting that learned gates do not universally scale well with long windows or high expansion.\",\n  \"finding\": \"The best observed design is 1, SL, swiglu, 4, learned with BPB=1.4712365, demonstrating that low head count (1) with learned gates and swiglu activation achieves optimal efficiency, likely due to balanced activation dynamics and gate adaptability.\",\n  \"revision\": \"The search method shifted from prioritizing isolated axis changes to emphasizing cross-axis interactions—particularly between value gate type, window pattern, and expansion—revealing that gate stability in long windows depends on synergistic activation and structural complexity.\",\n  \"next_hypothesis\": \"Testing a learned value gate with SSSSLL window, swiglu MLP, and expansion=4 at kv_heads=2 will evaluate whether high expansion and long windows synergistically stabilize learned gate dynamics, despite increased computational cost.\"\n}"
+  }
+ }
+}

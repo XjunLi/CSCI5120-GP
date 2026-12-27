@@ -1,0 +1,353 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "97769d215b2ca6c306f8ed73e8621dfd5f37ef5ce87b09b7e048173f70a34010",
+ "seed": 5120,
+ "domain": "optimizer",
+ "arm": "uniform",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 804,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "adamw",
+    "0.625",
+    "warmup"
+   ],
+   "bpb": 1.683006960150383,
+   "best": 1.683006960150383,
+   "improved": true
+  },
+  {
+   "index": 166,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "adamw",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.5705735693690013,
+   "best": 1.5705735693690013,
+   "improved": true
+  },
+  {
+   "index": 813,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 3,
+   "x": [
+    "normuon",
+    "1.25",
+    "cosine"
+   ],
+   "bpb": 1.470838422944738,
+   "best": 1.470838422944738,
+   "improved": true
+  },
+  {
+   "index": 94,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 4,
+   "x": [
+    "muon_ns",
+    "1.0",
+    "cosine"
+   ],
+   "bpb": 1.474025988024993,
+   "best": 1.470838422944738,
+   "improved": false
+  },
+  {
+   "index": 129,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 5,
+   "x": [
+    "adamw",
+    "1.0",
+    "embed"
+   ],
+   "bpb": 1.6021927962163098,
+   "best": 1.470838422944738,
+   "improved": false
+  },
+  {
+   "index": 60,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 6,
+   "x": [
+    "muon_ns",
+    "1.0",
+    "no_wd"
+   ],
+   "bpb": 1.4830289780879984,
+   "best": 1.470838422944738,
+   "improved": false
+  },
+  {
+   "index": 820,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 7,
+   "x": [
+    "adamw",
+    "1.5",
+    "full08"
+   ],
+   "bpb": 1.5952169647910266,
+   "best": 1.470838422944738,
+   "improved": false
+  },
+  {
+   "index": 807,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 8,
+   "x": [
+    "muon_row",
+    "0.65",
+    "floor"
+   ],
+   "bpb": 1.4740502612477353,
+   "best": 1.470838422944738,
+   "improved": false
+  },
+  {
+   "index": 765,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 9,
+   "x": [
+    "muon_row",
+    "0.625",
+    "short_decay"
+   ],
+   "bpb": 1.4781399466973981,
+   "best": 1.470838422944738,
+   "improved": false
+  },
+  {
+   "index": 316,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 10,
+   "x": [
+    "adamw",
+    "1.25",
+    "momentum99"
+   ],
+   "bpb": 1.6239332745362094,
+   "best": 1.470838422944738,
+   "improved": false
+  },
+  {
+   "index": 426,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 11,
+   "x": [
+    "muon_polar",
+    "0.65",
+    "clip"
+   ],
+   "bpb": 1.4722891267280773,
+   "best": 1.470838422944738,
+   "improved": false
+  },
+  {
+   "index": 425,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 12,
+   "x": [
+    "normuon",
+    "0.65",
+    "clip"
+   ],
+   "bpb": 1.4701362047508284,
+   "best": 1.4701362047508284,
+   "improved": true
+  },
+  {
+   "index": 271,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 13,
+   "x": [
+    "normuon",
+    "1.25",
+    "long_wd095"
+   ],
+   "bpb": 1.473055992185164,
+   "best": 1.4701362047508284,
+   "improved": false
+  },
+  {
+   "index": 700,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 14,
+   "x": [
+    "normuon",
+    "0.5",
+    "full08"
+   ],
+   "bpb": 1.476980596661555,
+   "best": 1.4701362047508284,
+   "improved": false
+  },
+  {
+   "index": 911,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 15,
+   "x": [
+    "muon_row",
+    "0.8",
+    "momentum97"
+   ],
+   "bpb": 1.471577489354725,
+   "best": 1.4701362047508284,
+   "improved": false
+  },
+  {
+   "index": 1,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 16,
+   "x": [
+    "muon_polar",
+    "1.0",
+    "reference"
+   ],
+   "bpb": 1.474233798503869,
+   "best": 1.4701362047508284,
+   "improved": false
+  },
+  {
+   "index": 125,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 17,
+   "x": [
+    "normuon",
+    "1.0",
+    "embed"
+   ],
+   "bpb": 1.471776882095525,
+   "best": 1.4701362047508284,
+   "improved": false
+  },
+  {
+   "index": 960,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 18,
+   "x": [
+    "muon_ns",
+    "1.25",
+    "aux_beta"
+   ],
+   "bpb": 1.4812325424250037,
+   "best": 1.4701362047508284,
+   "improved": false
+  },
+  {
+   "index": 267,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 19,
+   "x": [
+    "normuon",
+    "0.65",
+    "long_floor"
+   ],
+   "bpb": 1.4743718459227055,
+   "best": 1.4701362047508284,
+   "improved": false
+  },
+  {
+   "index": 521,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 20,
+   "x": [
+    "normuon",
+    "1.5",
+    "long_decay"
+   ],
+   "bpb": 1.4700817300941997,
+   "best": 1.4700817300941997,
+   "improved": true
+  }
+ ],
+ "complete": true
+}

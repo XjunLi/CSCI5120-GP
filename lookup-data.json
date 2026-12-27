@@ -1,0 +1,15 @@
+{
+  "profile": "team",
+  "source": "ClimbMix shards 00000/06542",
+  "train_sha256": "16835a41f8b1beae9636e89172fb8d9da96937853f19fec7c97444e2df51389a",
+  "files": {
+    "bpe.json": "1bc2f758d4a530a0faa8a2de5bcee223f8ccce31b004dca8a85649319cf13f0b",
+    "confirm.txt": "2e1328bb5426733939abc1e7d0ebc5a34b5179409df8ff9c194d512785b58870",
+    "dev.txt": "1f9ae9295debdea9f23a2ffb23b78a70c48b7f4342d117c9ebe975121753fdcf",
+    "train-2048.npy": "4cc18d419c993a0ee275421a72b7c8a67330f64a5b9173efd9452fb33293ea42",
+    "train-3072.npy": "1ca67b7806c1aba0fbc5384983f7c5672ec314a2d2ac9db16f4b756b1bd782bc",
+    "train-4096.npy": "fbaf6b516e55b00e093dbb067b669e2c02f54ad961e8cff22658ebfabb34a73f",
+    "train-6144.npy": "d29375356049ab4ff6652c654e9c5f36d3be7c5f340420b24a6c619c75377309",
+    "train-8192.npy": "d3b7886a45fdef6c0fd7f9b0c2a188ef000a942394b4767450d972e4a7fbabad"
+  }
+}

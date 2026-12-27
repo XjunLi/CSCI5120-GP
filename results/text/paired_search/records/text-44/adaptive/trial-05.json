@@ -1,0 +1,67 @@
+{
+  "round": 5,
+  "arm": "adaptive",
+  "previous": "8b9f9bf0e573fb6c38b506adf136b8e8840dcba83fc6d273ea28481e1b19e247",
+  "parent_round": 1,
+  "policy": {
+    "version": 2,
+    "route": "open",
+    "stage": "active",
+    "since": 4,
+    "decision": "rollback",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "kept": true,
+  "prompt_sha256": "6e82f039f423f43d76be7463a99cdcd2b9cacdfcf155072064ac4d175c79a076",
+  "reply_sha256": "e13fc612f82e4d765cc206f9537e39903ef2aee180c5de84eeeda9935d04531a",
+  "agent_seconds": 15.918616844021017,
+  "proposal": {
+    "round": 5,
+    "change": {
+      "context": 2048
+    },
+    "hypothesis": "context should be increased to 2048 tokens to provide the model with a more comprehensive view of the input sequence, potentially leading to better generalization and a reduction in bits per byte. With a larger context, the model can capture longer",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 6144,
+    "context": 2048
+  },
+  "steps": 730,
+  "training_seconds": 129.49504027201328,
+  "tokens": 23920640,
+  "model_sha256": "85178305889137c6c009e775bbd550a5cf672671fda9772e729f9a5158e24a1e",
+  "model_bytes": 8008419,
+  "code_bytes": 78469,
+  "artifact_bytes": 8086888,
+  "parameters": 9830604,
+  "val_bpb": 1.4749012397359336,
+  "peak_vram_mib": 1442.59375,
+  "status": "ok",
+  "elapsed_seconds": 130.07958681302262,
+  "next_policy": {
+    "version": 2,
+    "route": "open",
+    "stage": "active",
+    "since": 4,
+    "decision": "rollback",
+    "evidence": [
+      3,
+      4
+    ]
+  },
+  "checksum": "c22d33eaf3f4d2eef800b1de5149dbc6d7d8ae67be9b756ac54a9142fab67382"
+}

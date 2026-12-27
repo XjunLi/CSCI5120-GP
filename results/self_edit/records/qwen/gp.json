@@ -1,0 +1,353 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "97769d215b2ca6c306f8ed73e8621dfd5f37ef5ce87b09b7e048173f70a34010",
+ "seed": 5120,
+ "domain": "optimizer",
+ "arm": "gp",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 804,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "adamw",
+    "0.625",
+    "warmup"
+   ],
+   "bpb": 1.683006960150383,
+   "best": 1.683006960150383,
+   "improved": true
+  },
+  {
+   "index": 166,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "adamw",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.5705735693690013,
+   "best": 1.5705735693690013,
+   "improved": true
+  },
+  {
+   "index": 405,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 3,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "short_decay"
+   ],
+   "bpb": 1.4766767309297524,
+   "best": 1.4766767309297524,
+   "improved": true
+  },
+  {
+   "index": 214,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 4,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "cosine"
+   ],
+   "bpb": 1.4766980655186577,
+   "best": 1.4766767309297524,
+   "improved": false
+  },
+  {
+   "index": 855,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 5,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "aux_wd"
+   ],
+   "bpb": 1.4736139089790101,
+   "best": 1.4736139089790101,
+   "improved": true
+  },
+  {
+   "index": 514,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 6,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "long_wd095"
+   ],
+   "bpb": 1.472940968533442,
+   "best": 1.472940968533442,
+   "improved": true
+  },
+  {
+   "index": 789,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 7,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "clip"
+   ],
+   "bpb": 1.475778010366645,
+   "best": 1.472940968533442,
+   "improved": false
+  },
+  {
+   "index": 555,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 8,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "momentum99"
+   ],
+   "bpb": 1.4975935391425022,
+   "best": 1.472940968533442,
+   "improved": false
+  },
+  {
+   "index": 176,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 9,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "wd025"
+   ],
+   "bpb": 1.4829482608413345,
+   "best": 1.472940968533442,
+   "improved": false
+  },
+  {
+   "index": 397,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 10,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "golf_mix"
+   ],
+   "bpb": 1.4869825425863537,
+   "best": 1.472940968533442,
+   "improved": false
+  },
+  {
+   "index": 972,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 11,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "head"
+   ],
+   "bpb": 1.4875570857200016,
+   "best": 1.472940968533442,
+   "improved": false
+  },
+  {
+   "index": 364,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 12,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "aux_beta"
+   ],
+   "bpb": 1.4791844017808116,
+   "best": 1.472940968533442,
+   "improved": false
+  },
+  {
+   "index": 743,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 13,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "tail_ema"
+   ],
+   "bpb": 1.4710481478255841,
+   "best": 1.4710481478255841,
+   "improved": true
+  },
+  {
+   "index": 293,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 14,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "wd095"
+   ],
+   "bpb": 1.477040264870868,
+   "best": 1.4710481478255841,
+   "improved": false
+  },
+  {
+   "index": 939,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 15,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "split"
+   ],
+   "bpb": 1.477224552872872,
+   "best": 1.4710481478255841,
+   "improved": false
+  },
+  {
+   "index": 901,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 16,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "no_wd"
+   ],
+   "bpb": 1.4889240169891065,
+   "best": 1.4710481478255841,
+   "improved": false
+  },
+  {
+   "index": 626,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 17,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "long_floor"
+   ],
+   "bpb": 1.467578811732626,
+   "best": 1.467578811732626,
+   "improved": true
+  },
+  {
+   "index": 247,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 18,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "embed"
+   ],
+   "bpb": 1.4737331006109322,
+   "best": 1.467578811732626,
+   "improved": false
+  },
+  {
+   "index": 22,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 19,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "reference"
+   ],
+   "bpb": 1.4750116784753735,
+   "best": 1.467578811732626,
+   "improved": false
+  },
+  {
+   "index": 593,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 20,
+   "x": [
+    "muon_polar",
+    "1.5",
+    "power"
+   ],
+   "bpb": 1.4717439913826806,
+   "best": 1.467578811732626,
+   "improved": false
+  }
+ ],
+ "complete": true
+}

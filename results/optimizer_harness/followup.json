@@ -1,0 +1,59 @@
+{
+  "trigger": "Exploratory follow-up after checking method coverage on seeds 5120 through 5123. Do not pool with the primary protocol.",
+  "primary": "4f8d090cc6e89c3af76bf9b8de78cffae471d50fde304d7c451d35816c314b34",
+  "sources": {
+    "supplement.py": "a47c5a32af68a2d4b30f2f4f709739b9ff3067c77ac41260bd8b34cf9c185dc9",
+    "resume.py": "6ea5517180017bff0ab852008abd33881c745e9a966d72d8dd20b5ddf53c870a"
+  },
+  "variants": {
+    "named": [
+      "codex",
+      "pi",
+      "opencode",
+      "dsh",
+      "claude",
+      "claw",
+      "plain",
+      "fixed",
+      "evolve",
+      "route_only",
+      "no_rollback",
+      "random_rules",
+      "blind"
+    ],
+    "named_gp": [
+      "codex",
+      "pi",
+      "opencode",
+      "dsh",
+      "claude",
+      "claw"
+    ]
+  },
+  "seeds": [
+    5120,
+    5121,
+    5122,
+    5123,
+    5124,
+    5125,
+    5126,
+    5127,
+    5128,
+    5129
+  ],
+  "budget": 20,
+  "model": "qwen3-4b-instruct-2507-q4km",
+  "versions": {
+    "codex": "0.177.1",
+    "pi": "1.6.0",
+    "opencode": "2.4.1",
+    "dsh": "0.2.1-rc.3",
+    "claude": "2.1.331",
+    "claw": "0.1.13"
+  },
+  "change": "named: replace the first alias only with its actual optimizer. Same ordering. Other two axes stay coded. named_gp: give each CLI the identical fixed LCB procedure and its own observations.",
+  "metrics": "Paired changes in number of methods, mean best BPB at 20, and held-out scores. Named evolve versus fixed replicates the main contrast.",
+  "holdout": "Lock development winners at 20 from both variants. Apply the same eight fresh blocks to them before seeing any held-out score.",
+  "created": "2026-12-24T22:43:00+00:00"
+}

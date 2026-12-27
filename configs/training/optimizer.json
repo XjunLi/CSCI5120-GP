@@ -1,0 +1,11 @@
+{
+  "axes": {
+    "optimizer": ["muon_adamw", "adamw"],
+    "matrix_lr_scale": [0.5, 0.75, 1.0, 1.25, 1.5],
+    "weight_decay": [0.0, 0.1, 0.2],
+    "warmdown": [0.25, 0.5, 0.75]
+  },
+  "sample": {
+    "matrix_lr_scale": 0.75
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "seed": 42,
+  "families": ["normuon", "muon_polar", "muon_ns", "muon_row", "adamw"],
+  "rate_scales": [1.0, 0.65, 1.25, 0.5, 1.5, 0.75, 0.8, 0.625],
+  "reserve_scale": 0.875,
+  "defaults": {
+    "clip": 0.0,
+    "warmup": 0,
+    "floor": 0.0,
+    "curve": "linear",
+    "wd_curve": "linear",
+    "aux_beta1": 0.8,
+    "embed_lr": 0.6,
+    "head_lr": 0.004,
+    "aux_wd": 0.0,
+    "ema": 0.0,
+    "momentum_mode": "reference"
+  },
+  "recipes": {
+    "reference": {},
+    "long_decay": {
+      "warmdown": 0.75
+    },
+    "short_decay": {
+      "warmdown": 0.4
+    },
+    "wd095": {
+      "weight_decay": 0.095
+    },
+    "wd025": {
+      "weight_decay": 0.025
+    },
+    "no_wd": {
+      "weight_decay": 0.0
+    },
+    "clip": {
+      "clip": 0.3
+    },
+    "momentum97": {
+      "momentum_mode": "high"
+    },
+    "momentum99": {
+      "momentum_mode": "higher"
+    },
+    "warmup": {
+      "warmup": 20
+    },
+    "floor": {
+      "floor": 0.1
+    },
+    "cosine": {
+      "curve": "cosine"
+    },
+    "split": {
+      "warmdown": 0.8,
+      "aux_warmdown": 0.4
+    },
+    "full08": {
+      "warmdown": 0.8
+    },
+    "two_thirds": {
+      "warmdown": 0.667
+    },
+    "power": {
+      "curve": "power"
+    },
+    "constant_wd": {
+      "wd_curve": "constant"
+    },
+    "aux_beta": {
+      "aux_beta1": 0.9
+    },
+    "embed": {
+      "embed_lr": 0.7
+    },
+    "head": {
+      "head_lr": 0.008
+    },
+    "aux_wd": {
+      "aux_wd": 0.001
+    },
+    "tail_ema": {
+      "ema": 0.9965
+    },
+    "long_floor": {
+      "warmdown": 0.75,
+      "floor": 0.1
+    },
+    "long_wd095": {
+      "warmdown": 0.75,
+      "weight_decay": 0.095
+    },
+    "golf_mix": {
+      "warmdown": 0.75,
+      "weight_decay": 0.095,
+      "clip": 0.3,
+      "momentum_mode": "high",
+      "aux_beta1": 0.9,
+      "floor": 0.1
+    }
+  },
+  "base_lr": {
+    "adamw": 0.001,
+    "muon": 0.04
+  },
+  "momentum_modes": {
+    "reference": [0.8, 0.85, 0.95],
+    "high": [0.9, 0.92, 0.97],
+    "higher": [0.95, 0.92, 0.99]
+  }
+}

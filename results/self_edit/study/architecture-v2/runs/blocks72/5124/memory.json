@@ -1,0 +1,1328 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "2e231c96ee5b1ebd538ab6448421b6529cd9bf5510058c8102a5f94ec4c8e52d",
+ "seed": 5124,
+ "domain": "blocks72",
+ "arm": "memory",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 52,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "4",
+    "L",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4984278912908986,
+   "best": 1.4984278912908986,
+   "improved": true
+  },
+  {
+   "index": 21,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "1",
+    "SSSSLL",
+    "gelu",
+    "constant"
+   ],
+   "bpb": 1.494596612569947,
+   "best": 1.494596612569947,
+   "improved": true
+  },
+  {
+   "index": 69,
+   "choice": "3",
+   "test": "Compare 4 kv_heads with SSSSLL window and gelu activation under constant value gate to the best-known trial (1, SSSSLL, gelu, constant) to evaluate if increasing kv_heads improves BPB stability in long windows.",
+   "prediction": "worse",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize joint effects of window pattern and value gate; evaluate learned gates in longer windows; use BPB consistency across trials to validate trends; avoid overfitting to single-axis changes.",
+   "reflection": "Trial 2 (1, SSSSLL, gelu, constant) achieved best BPB of 1.4945966. SSSSLL long window and constant value gate may contribute to stability.",
+   "hypothesis": "Increasing kv_heads to 4 with learned value gate will reduce BPB due to better context modeling.",
+   "width": 4,
+   "score_levels": 16,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "proposed_instruction": "Prioritize joint effects of window pattern and value gate; evaluate learned gates in longer windows; use BPB consistency across trials to validate trends; avoid overfitting to single-axis changes.",
+   "shortlist": [
+    23,
+    71,
+    69,
+    45
+   ],
+   "initial_policy_shortlist": [
+    23,
+    71,
+    69,
+    45
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1778308009,
+     "prompt_sha": "6f295d127aa108b957ae0915fb34f3367e53887f927ebeb939b971a5e323a519",
+     "seconds": 1.201,
+     "usage": {
+      "completion_tokens": 210,
+      "prompt_tokens": 707,
+      "total_tokens": 917,
+      "prompt_tokens_details": {
+       "cached_tokens": 448
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (1, SSSSLL, gelu, constant) achieved best BPB of 1.4945966. SSSSLL long window and constant value gate may contribute to stability.\",\n  \"hypothesis\": \"Increasing kv_heads to 4 with learned value gate will reduce BPB due to better context modeling.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize joint effects of window pattern and value gate; evaluate learned gates in longer windows; use BPB consistency across trials to validate trends; avoid overfitting to single-axis changes.\"\n}"
+    },
+    {
+     "seed": 1455532540,
+     "prompt_sha": "5668c2e5480ce53790eaebd993b4202f6ba3f517b6f493219f9469f319a50dd1",
+     "seconds": 0.504,
+     "usage": {
+      "completion_tokens": 69,
+      "prompt_tokens": 597,
+      "total_tokens": 666,
+      "prompt_tokens_details": {
+       "cached_tokens": 179
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Compare 4 kv_heads with SSSSLL window and gelu activation under constant value gate to the best-known trial (1, SSSSLL, gelu, constant) to evaluate if increasing kv_heads improves BPB stability in long windows.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "4",
+    "SSSSLL",
+    "gelu",
+    "constant"
+   ],
+   "bpb": 1.4964648919315373,
+   "best": 1.494596612569947,
+   "improved": false,
+   "shared_initial": true
+  },
+  {
+   "index": 45,
+   "choice": "1",
+   "test": "Compare 2 kv_heads with SSSSLL window and gelu activation under constant value gate to the best-known trial (1, SSSSLL, gelu, constant) to evaluate if a moderate increase in kv_heads improves BPB stability in long windows without sacrificing performance.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize joint effects of window pattern and value gate; evaluate learned gates in longer windows; validate trends via BPB consistency; avoid overfitting to single-axis changes; emphasize stability over marginal gains.",
+   "reflection": "Trial 3 (4, SSSSLL, gelu, constant) shows 1.4964649 BPB, slightly worse than trial 2 (1, SSSSLL, gelu, constant) at 1.4945966, suggesting kv_heads increase does not consistently reduce BPB in long windows.",
+   "hypothesis": "Using learned value gate with SSSSLL window and gelu activation will reduce BPB below 1.495 due to better context adaptation in long-range dependencies.",
+   "width": 4,
+   "score_levels": 25,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern'))",
+   "proposed_instruction": "Prioritize joint effects of window pattern and value gate; evaluate learned gates in longer windows; validate trends via BPB consistency; avoid overfitting to single-axis changes; emphasize stability over marginal gains.",
+   "shortlist": [
+    45,
+    71,
+    23,
+    47
+   ],
+   "initial_policy_shortlist": [
+    45,
+    71,
+    23,
+    47
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1290889524,
+     "prompt_sha": "83f51c3a51ef2366a1155fea36e1f5cf5e5daecfc7ff75afd9295abee2bb4666",
+     "seconds": 1.342,
+     "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 928,
+      "total_tokens": 1184,
+      "prompt_tokens_details": {
+       "cached_tokens": 533
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 3 (4, SSSSLL, gelu, constant) shows 1.4964649 BPB, slightly worse than trial 2 (1, SSSSLL, gelu, constant) at 1.4945966, suggesting kv_heads increase does not consistently reduce BPB in long windows.\",\n  \"hypothesis\": \"Using learned value gate with SSSSLL window and gelu activation will reduce BPB below 1.495 due to better context adaptation in long-range dependencies.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern'))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize joint effects of window pattern and value gate; evaluate learned gates in longer windows; validate trends via BPB consistency; avoid overfitting to single-axis changes; emphasize stability over marginal gains.\"\n}"
+    },
+    {
+     "seed": 272126911,
+     "prompt_sha": "fa24e317c5a7e864965a15e646c6b6f3710f9504b49d712fcd89cd4f92bf1173",
+     "seconds": 0.492,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 769,
+      "total_tokens": 843,
+      "prompt_tokens_details": {
+       "cached_tokens": 179
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2 kv_heads with SSSSLL window and gelu activation under constant value gate to the best-known trial (1, SSSSLL, gelu, constant) to evaluate if a moderate increase in kv_heads improves BPB stability in long windows without sacrificing performance.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "2",
+    "SSSSLL",
+    "gelu",
+    "constant"
+   ],
+   "bpb": 1.502655423066754,
+   "best": 1.494596612569947,
+   "improved": false
+  },
+  {
+   "index": 23,
+   "choice": "2",
+   "test": "Compare 1 kv_head with SSSSLL window and swiglu activation under constant value gate to the best-known trial (1, SSSSLL, gelu, constant) to evaluate whether swiglu outperforms gelu in long-window contexts with minimal head count.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize joint effects of window pattern and value gate; validate learned gates in long windows via BPB consistency; avoid single-axis overfitting; emphasize stability over marginal gains in long-range contexts.",
+   "reflection": "Experiment 4 (2, SSSSLL, gelu, constant) showed 1.5026554 BPB, worse than best (1.4945966), indicating moderate kv_heads increase doesn't improve stability in long windows.",
+   "hypothesis": "Learned value gate with SSSSLL window and gelu activation will reduce BPB below 1.495 by enabling adaptive context weighting.",
+   "width": 4,
+   "score_levels": 29,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.15 * (same('value_gate') and same('window_pattern'))",
+   "proposed_instruction": "Prioritize joint effects of window pattern and value gate; validate learned gates in long windows via BPB consistency; avoid single-axis overfitting; emphasize stability over marginal gains in long-range contexts.",
+   "shortlist": [
+    71,
+    23,
+    47,
+    51
+   ],
+   "initial_policy_shortlist": [
+    71,
+    23,
+    47,
+    51
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 851407882,
+     "prompt_sha": "facb76ecbfb1d5401b7b3a9d8e47135b46612c1cf7773ac50aa58301012b5269",
+     "seconds": 1.174,
+     "usage": {
+      "completion_tokens": 234,
+      "prompt_tokens": 1077,
+      "total_tokens": 1311,
+      "prompt_tokens_details": {
+       "cached_tokens": 628
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Experiment 4 (2, SSSSLL, gelu, constant) showed 1.5026554 BPB, worse than best (1.4945966), indicating moderate kv_heads increase doesn't improve stability in long windows.\",\n  \"hypothesis\": \"Learned value gate with SSSSLL window and gelu activation will reduce BPB below 1.495 by enabling adaptive context weighting.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.15 * (same('value_gate') and same('window_pattern'))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize joint effects of window pattern and value gate; validate learned gates in long windows via BPB consistency; avoid single-axis overfitting; emphasize stability over marginal gains in long-range contexts.\"\n}"
+    },
+    {
+     "seed": 1593684531,
+     "prompt_sha": "26a242a169c69065e6b390467cc1b64652b538a7bf004280b72bc292dbd989d7",
+     "seconds": 0.509,
+     "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 888,
+      "total_tokens": 963,
+      "prompt_tokens_details": {
+       "cached_tokens": 379
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Compare 1 kv_head with SSSSLL window and swiglu activation under constant value gate to the best-known trial (1, SSSSLL, gelu, constant) to evaluate whether swiglu outperforms gelu in long-window contexts with minimal head count.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "1",
+    "SSSSLL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.4874070545202032,
+   "best": 1.4874070545202032,
+   "improved": true
+  },
+  {
+   "index": 19,
+   "choice": "3",
+   "test": "Compare 1 kv_head with SSSSLL window and relu2 activation under constant value gate to the best-known trial (1, SSSSLL, swiglu, constant) to evaluate whether relu2 outperforms swiglu in long-window contexts with minimal heads.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize joint value gate and window pattern effects in long contexts; validate learned gates under swiglu and SSSSLL; avoid overfitting single axes; emphasize stability and consistency in long-range modeling.",
+   "reflection": "Trial 5 (1, SSSSLL, swiglu, constant) achieved 1.4874071 BPB, better than the prior best (1.4945966), confirming swiglu outperforms gelu in long windows with minimal heads.",
+   "hypothesis": "Using learned value gate with SSSSLL window and swiglu activation will further reduce BPB below 1.487 due to adaptive context modeling in long-range dependencies.",
+   "width": 4,
+   "score_levels": 29,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.3 + count('mlp') * 0.4 + count('value_gate') * 0.2) / 4) + (0.2 * (same('value_gate') + same('window_pattern')))",
+   "proposed_instruction": "Prioritize joint value gate and window pattern effects in long contexts; validate learned gates under swiglu and SSSSLL; avoid overfitting single axes; emphasize stability and consistency in long-range modeling.",
+   "shortlist": [
+    71,
+    47,
+    19,
+    67
+   ],
+   "initial_policy_shortlist": [
+    71,
+    47,
+    19,
+    67
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 815340961,
+     "prompt_sha": "d69dbbc4212d29b9be628395f769366d04d945426d7803f9ffbe885acfe34211",
+     "seconds": 1.262,
+     "usage": {
+      "completion_tokens": 248,
+      "prompt_tokens": 1219,
+      "total_tokens": 1467,
+      "prompt_tokens_details": {
+       "cached_tokens": 774
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 5 (1, SSSSLL, swiglu, constant) achieved 1.4874071 BPB, better than the prior best (1.4945966), confirming swiglu outperforms gelu in long windows with minimal heads.\",\n  \"hypothesis\": \"Using learned value gate with SSSSLL window and swiglu activation will further reduce BPB below 1.487 due to adaptive context modeling in long-range dependencies.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.3 + count('mlp') * 0.4 + count('value_gate') * 0.2) / 4) + (0.2 * (same('value_gate') + same('window_pattern')))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize joint value gate and window pattern effects in long contexts; validate learned gates under swiglu and SSSSLL; avoid overfitting single axes; emphasize stability and consistency in long-range modeling.\"\n}"
+    },
+    {
+     "seed": 507535471,
+     "prompt_sha": "173c3ae05ffa0dbdb778db242f67727c30eb1c133595840846316a0f20b3dea8",
+     "seconds": 0.528,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1049,
+      "total_tokens": 1123,
+      "prompt_tokens_details": {
+       "cached_tokens": 525
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Compare 1 kv_head with SSSSLL window and relu2 activation under constant value gate to the best-known trial (1, SSSSLL, swiglu, constant) to evaluate whether relu2 outperforms swiglu in long-window contexts with minimal heads.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "1",
+    "SSSSLL",
+    "relu2",
+    "constant"
+   ],
+   "bpb": 1.4785909787291318,
+   "best": 1.4785909787291318,
+   "improved": true
+  },
+  {
+   "index": 43,
+   "choice": "4",
+   "test": "Compare 2 kv_heads with SSSSLL window and relu2 activation under constant value gate to the best-known trial (1, SSSSLL, relu2, constant) to evaluate whether a moderate increase in kv_heads improves BPB stability in long windows without sacrificing performance.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with SSSSLL windows and relu2/relu activation; validate joint effects in long contexts; ensure stability over head count changes; avoid overfitting to single-axis improvements.",
+   "reflection": "Trial 6 (1, SSSSLL, relu2, constant) achieved 1.4785910 BPB, outperforming prior trials, validating relu2's efficacy in long windows with minimal heads.",
+   "hypothesis": "Using learned value gate with SSSSLL window and relu2 activation will reduce BPB below 1.478 due to improved long-range context adaptation.",
+   "width": 4,
+   "score_levels": 34,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) + 0.05 * (same('mlp') == 'relu2')",
+   "proposed_instruction": "Prioritize learned value gates with SSSSLL windows and relu2/relu activation; validate joint effects in long contexts; ensure stability over head count changes; avoid overfitting to single-axis improvements.",
+   "shortlist": [
+    71,
+    47,
+    67,
+    43
+   ],
+   "initial_policy_shortlist": [
+    71,
+    47,
+    67,
+    43
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1641274566,
+     "prompt_sha": "34ab18541498054b58c0ecc0b1a7aec567679cec6bcdda7f6ece4d5abcb42b72",
+     "seconds": 1.284,
+     "usage": {
+      "completion_tokens": 246,
+      "prompt_tokens": 1275,
+      "total_tokens": 1521,
+      "prompt_tokens_details": {
+       "cached_tokens": 533
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 (1, SSSSLL, relu2, constant) achieved 1.4785910 BPB, outperforming prior trials, validating relu2's efficacy in long windows with minimal heads.\",\n  \"hypothesis\": \"Using learned value gate with SSSSLL window and relu2 activation will reduce BPB below 1.478 due to improved long-range context adaptation.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) + 0.05 * (same('mlp') == 'relu2')\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with SSSSLL windows and relu2/relu activation; validate joint effects in long contexts; ensure stability over head count changes; avoid overfitting to single-axis improvements.\"\n}"
+    },
+    {
+     "seed": 1194070228,
+     "prompt_sha": "2e35be3052771538e7fde217b114f2d593d2c6d2accd76cc8f66e12cad590124",
+     "seconds": 0.58,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1082,
+      "total_tokens": 1156,
+      "prompt_tokens_details": {
+       "cached_tokens": 284
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Compare 2 kv_heads with SSSSLL window and relu2 activation under constant value gate to the best-known trial (1, SSSSLL, relu2, constant) to evaluate whether a moderate increase in kv_heads improves BPB stability in long windows without sacrificing performance.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "2",
+    "SSSSLL",
+    "relu2",
+    "constant"
+   ],
+   "bpb": 1.4720736452351435,
+   "best": 1.4720736452351435,
+   "improved": true
+  },
+  {
+   "index": 47,
+   "choice": "3",
+   "test": "Compare 2 kv_heads with SSSSLL window and swiglu activation under constant value gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether swiglu outperforms relu2 in long-window contexts with moderate head count.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with SSSSLL windows and relu2/relu; validate joint effects in long contexts; ensure stability across head counts; avoid overfitting to single-axis gains.",
+   "reflection": "Trial 7 (2, SSSSLL, relu2, constant) achieved 1.4720736 BPB, outperforming previous best, validating that moderate kv_heads with relu2 in long windows improves stability.",
+   "hypothesis": "A learned value gate with SSSSLL window and swiglu activation will reduce BPB below 1.472 in 2 kv_heads by enabling adaptive context weighting.",
+   "width": 4,
+   "score_levels": 20,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.15 * (same('value_gate') + same('window_pattern')) - 0.05 * (same('mlp') == 'swiglu')",
+   "proposed_instruction": "Prioritize learned value gates with SSSSLL windows and relu2/relu; validate joint effects in long contexts; ensure stability across head counts; avoid overfitting to single-axis gains.",
+   "shortlist": [
+    71,
+    67,
+    47,
+    3
+   ],
+   "initial_policy_shortlist": [
+    71,
+    67,
+    47,
+    3
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 894132994,
+     "prompt_sha": "e9f7410cc60e81ea05caa6098475449adf25056684a8cc846a9e26b0382fc0b6",
+     "seconds": 1.314,
+     "usage": {
+      "completion_tokens": 252,
+      "prompt_tokens": 1302,
+      "total_tokens": 1554,
+      "prompt_tokens_details": {
+       "cached_tokens": 563
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (2, SSSSLL, relu2, constant) achieved 1.4720736 BPB, outperforming previous best, validating that moderate kv_heads with relu2 in long windows improves stability.\",\n  \"hypothesis\": \"A learned value gate with SSSSLL window and swiglu activation will reduce BPB below 1.472 in 2 kv_heads by enabling adaptive context weighting.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.15 * (same('value_gate') + same('window_pattern')) - 0.05 * (same('mlp') == 'swiglu')\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with SSSSLL windows and relu2/relu; validate joint effects in long contexts; ensure stability across head counts; avoid overfitting to single-axis gains.\"\n}"
+    },
+    {
+     "seed": 1984820253,
+     "prompt_sha": "d92366fec7b85f7668ea8c099eb130905898838856ddea39e67b16edfdff0467",
+     "seconds": 0.562,
+     "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 1111,
+      "total_tokens": 1186,
+      "prompt_tokens_details": {
+       "cached_tokens": 314
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Compare 2 kv_heads with SSSSLL window and swiglu activation under constant value gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether swiglu outperforms relu2 in long-window contexts with moderate head count.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "2",
+    "SSSSLL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.4923895122125652,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 67,
+   "choice": "2",
+   "test": "Comparing 4 kv_heads with SSSSLL window and relu2 activation under constant value gate to the best-known trial (4, SSSSLL, swiglu, constant) to evaluate whether relu2 outperforms swiglu in long-window contexts with high head count, despite the fixed MLP expansion.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with SSSSLL windows and relu2; validate swiglu only in stable head-count regimes; avoid overreliance on single-axis gains; emphasize joint performance in long windows.",
+   "reflection": "Trial 8 predicted swiglu would outperform relu2 in 2 kv_heads with SSSSLL window, but actual BPB (1.4924) is worse than relu2 (1.4721), disproving the hypothesis.",
+   "hypothesis": "Using learned value gate with swiglu in 2 kv_heads and SSSSLL window will reduce BPB below 1.472 due to better long-range context modeling.",
+   "width": 4,
+   "score_levels": 20,
+   "proposed_width": 5,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (value_gate == 'learned' and mlp == 'swiglu')",
+   "proposed_instruction": "Prioritize learned value gates with SSSSLL windows and relu2; validate swiglu only in stable head-count regimes; avoid overreliance on single-axis gains; emphasize joint performance in long windows.",
+   "shortlist": [
+    71,
+    67,
+    27,
+    3
+   ],
+   "initial_policy_shortlist": [
+    71,
+    67,
+    27,
+    3
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1162455267,
+     "prompt_sha": "7ce802b0ae280f0be091b8f196ec8eaa62ec934feebbc607be174e2560ee5b68",
+     "seconds": 1.382,
+     "usage": {
+      "completion_tokens": 265,
+      "prompt_tokens": 1338,
+      "total_tokens": 1603,
+      "prompt_tokens_details": {
+       "cached_tokens": 594
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 8 predicted swiglu would outperform relu2 in 2 kv_heads with SSSSLL window, but actual BPB (1.4924) is worse than relu2 (1.4721), disproving the hypothesis.\",\n  \"hypothesis\": \"Using learned value gate with swiglu in 2 kv_heads and SSSSLL window will reduce BPB below 1.472 due to better long-range context modeling.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (value_gate == 'learned' and mlp == 'swiglu')\",\n  \"width\": \"5\",\n  \"instruction\": \"Prioritize learned value gates with SSSSLL windows and relu2; validate swiglu only in stable head-count regimes; avoid overreliance on single-axis gains; emphasize joint performance in long windows.\"\n}"
+    },
+    {
+     "seed": 340816354,
+     "prompt_sha": "633ae81b1984210415ef252b7985d5ec130a8302def2db00c756ec69b9ded772",
+     "seconds": 0.598,
+     "usage": {
+      "completion_tokens": 82,
+      "prompt_tokens": 1154,
+      "total_tokens": 1236,
+      "prompt_tokens_details": {
+       "cached_tokens": 345
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Comparing 4 kv_heads with SSSSLL window and relu2 activation under constant value gate to the best-known trial (4, SSSSLL, swiglu, constant) to evaluate whether relu2 outperforms swiglu in long-window contexts with high head count, despite the fixed MLP expansion.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "4",
+    "SSSSLL",
+    "relu2",
+    "constant"
+   ],
+   "bpb": 1.4895338210475622,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 27,
+   "choice": "2",
+   "test": "Compare 2 kv_heads with L window and gelu activation under constant value gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether a short window pattern with gelu improves BPB stability in low-head regimes without sacrificing long-range modeling.",
+   "prediction": "worse",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with SSSSLL and swiglu; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; validate stability across head counts and window patterns.",
+   "reflection": "Trial 9 predicted relu2 would outperform swiglu in 4 kv_heads with SSSSLL, but actual BPB (1.4895) is worse than swiglu (1.472), indicating swiglu maintains better long-range modeling despite higher head count.",
+   "hypothesis": "A learned value gate with SSSSLL and swiglu in 2 kv_heads will reduce BPB below 1.472 by enabling adaptive context weighting in long windows.",
+   "width": 4,
+   "score_levels": 6,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads')*0.1 + count('window_pattern')*0.2 + count('mlp')*0.3 + count('value_gate')*0.4) / 4) + (0.15 * (same('value_gate') + same('window_pattern')) + 0.05 * (same('mlp') * same('kv_heads')))",
+   "proposed_instruction": "Prioritize learned value gates with SSSSLL and swiglu; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; validate stability across head counts and window patterns.",
+   "shortlist": [
+    71,
+    27,
+    1,
+    49
+   ],
+   "initial_policy_shortlist": [
+    71,
+    27,
+    1,
+    49
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 552042481,
+     "prompt_sha": "1b1234c5184fec42035369082269d626db8c339f1a5fc9dc5d61b6fb3057a832",
+     "seconds": 1.422,
+     "usage": {
+      "completion_tokens": 272,
+      "prompt_tokens": 1381,
+      "total_tokens": 1653,
+      "prompt_tokens_details": {
+       "cached_tokens": 624
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 9 predicted relu2 would outperform swiglu in 4 kv_heads with SSSSLL, but actual BPB (1.4895) is worse than swiglu (1.472), indicating swiglu maintains better long-range modeling despite higher head count.\",\n  \"hypothesis\": \"A learned value gate with SSSSLL and swiglu in 2 kv_heads will reduce BPB below 1.472 by enabling adaptive context weighting in long windows.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.15 * (same('value_gate') + same('window_pattern')) + 0.05 * (same('mlp') & same('kv_heads')))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with SSSSLL and swiglu; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; validate stability across head counts and window patterns.\"\n}",
+     "error": "only declared axes, operators and functions are available"
+    },
+    {
+     "seed": 955445676,
+     "prompt_sha": "e2c1d044b38dc5ad6c46f13338505b211ddef7d17c2c389c2ca6c1667aaa8d8e",
+     "seconds": 0.598,
+     "usage": {
+      "completion_tokens": 98,
+      "prompt_tokens": 616,
+      "total_tokens": 714,
+      "prompt_tokens_details": {
+       "cached_tokens": 428
+      }
+     },
+     "raw": "{\"program\": \"min(1.5, (count('kv_heads')*0.1 + count('window_pattern')*0.2 + count('mlp')*0.3 + count('value_gate')*0.4) / 4) + (0.15 * (same('value_gate') + same('window_pattern')) + 0.05 * (same('mlp') * same('kv_heads')))\"}",
+     "purpose": "syntax repair"
+    },
+    {
+     "seed": 1961641851,
+     "prompt_sha": "a91434ce2dd6eb2defec5acfd44eb8b6afa565a83d64a38ba7533ae4c2700fe3",
+     "seconds": 0.571,
+     "usage": {
+      "completion_tokens": 76,
+      "prompt_tokens": 1201,
+      "total_tokens": 1277,
+      "prompt_tokens_details": {
+       "cached_tokens": 375
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Compare 2 kv_heads with L window and gelu activation under constant value gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether a short window pattern with gelu improves BPB stability in low-head regimes without sacrificing long-range modeling.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "2",
+    "L",
+    "gelu",
+    "constant"
+   ],
+   "bpb": 1.50137522573622,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 29,
+   "choice": "4",
+   "test": "Compare 2 kv_heads with L window and swiglu activation under constant value gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether swiglu in a short window improves BPB stability in low-head regimes without sacrificing long-range modeling.",
+   "prediction": "worse",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with SSSSLL and swiglu; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; validate stability across head counts and window patterns.",
+   "reflection": "Trial 10 predicted improved BPB with L window and gelu in 2 kv_heads, but actual BPB (1.501) is worse than best-known (1.472), indicating short windows and gelu fail to stabilize long-range modeling.",
+   "hypothesis": "A learned value gate with SSSSLL and swiglu in 4 kv_heads will reduce BPB below 1.472 by enabling adaptive context weighting in high-head, long-window regimes.",
+   "width": 4,
+   "score_levels": 18,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern') + same('mlp'))",
+   "proposed_instruction": "Prioritize learned value gates with SSSSLL and swiglu; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; validate stability across head counts and window patterns.",
+   "shortlist": [
+    71,
+    3,
+    51,
+    29
+   ],
+   "initial_policy_shortlist": [
+    71,
+    3,
+    51,
+    29
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1358803665,
+     "prompt_sha": "91e48da7c4e463312d00ba1d2077f1926f93661f34d6d58f9161ebcca73a539f",
+     "seconds": 1.359,
+     "usage": {
+      "completion_tokens": 256,
+      "prompt_tokens": 1417,
+      "total_tokens": 1673,
+      "prompt_tokens_details": {
+       "cached_tokens": 654
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 10 predicted improved BPB with L window and gelu in 2 kv_heads, but actual BPB (1.501) is worse than best-known (1.472), indicating short windows and gelu fail to stabilize long-range modeling.\",\n  \"hypothesis\": \"A learned value gate with SSSSLL and swiglu in 4 kv_heads will reduce BPB below 1.472 by enabling adaptive context weighting in high-head, long-window regimes.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern') + same('mlp'))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with SSSSLL and swiglu; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; validate stability across head counts and window patterns.\"\n}"
+    },
+    {
+     "seed": 1565279958,
+     "prompt_sha": "19d26a2748cd5521bc28cf9b4fb1f687c8f9e50717c9e840220400bf5779c016",
+     "seconds": 0.587,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1233,
+      "total_tokens": 1310,
+      "prompt_tokens_details": {
+       "cached_tokens": 405
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Compare 2 kv_heads with L window and swiglu activation under constant value gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether swiglu in a short window improves BPB stability in low-head regimes without sacrificing long-range modeling.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "2",
+    "L",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.4986145025832491,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 71,
+   "choice": "1",
+   "test": "Compare 4 kv_heads with SSSSLL window and swiglu activation under constant value gate to the best-known trial (4, SSSSLL, swiglu, constant) to evaluate whether the learned value gate improves performance, despite the fixed activation and window pattern.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with SSSSLL and swiglu; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; validate stability across head counts and window patterns.",
+   "reflection": "Trial 11 (2, L, swiglu, constant) had BPB 1.4986 > best (1.472), failing to improve over known best, suggesting swiglu in short windows doesn't compensate for poor window alignment.",
+   "hypothesis": "A learned value gate with swiglu and SSSSLL in 4 kv_heads will reduce BPB below 1.472 due to better long-range context adaptation and head efficiency.",
+   "width": 4,
+   "score_levels": 19,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads')*0.1 + count('window_pattern')*0.2 + count('mlp')*0.3 + count('value_gate')*0.4)/4) + 0.1*(same('value_gate') + same('window_pattern') + same('mlp'))",
+   "proposed_instruction": "Prioritize learned value gates with SSSSLL and swiglu; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; validate stability across head counts and window patterns.",
+   "shortlist": [
+    71,
+    3,
+    51,
+    5
+   ],
+   "initial_policy_shortlist": [
+    71,
+    3,
+    51,
+    5
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 384263084,
+     "prompt_sha": "9402904a86f9bf567536597adaf7a256b07641ba8f587af79ba751fbec004795",
+     "seconds": 1.321,
+     "usage": {
+      "completion_tokens": 247,
+      "prompt_tokens": 1452,
+      "total_tokens": 1699,
+      "prompt_tokens_details": {
+       "cached_tokens": 428
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (2, L, swiglu, constant) had BPB 1.4986 > best (1.472), failing to improve over known best, suggesting swiglu in short windows doesn't compensate for poor window alignment.\",\n  \"hypothesis\": \"A learned value gate with swiglu and SSSSLL in 4 kv_heads will reduce BPB below 1.472 due to better long-range context adaptation and head efficiency.\",\n  \"program\": \"min(1.5, (count('kv_heads')*0.1 + count('window_pattern')*0.2 + count('mlp')*0.3 + count('value_gate')*0.4)/4) + 0.1*(same('value_gate') + same('window_pattern') + same('mlp'))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with SSSSLL and swiglu; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; validate stability across head counts and window patterns.\"\n}"
+    },
+    {
+     "seed": 1375331197,
+     "prompt_sha": "42dcf0690132cd34804e5b3db1d802d1190794a86355dd4b262e8dd819bd8272",
+     "seconds": 0.609,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1266,
+      "total_tokens": 1340,
+      "prompt_tokens_details": {
+       "cached_tokens": 436
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 4 kv_heads with SSSSLL window and swiglu activation under constant value gate to the best-known trial (4, SSSSLL, swiglu, constant) to evaluate whether the learned value gate improves performance, despite the fixed activation and window pattern.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "4",
+    "SSSSLL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.502418430023388,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 35,
+   "choice": "1",
+   "test": "Compare 2 kv_heads with SL window and swiglu activation under constant value gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether a mixed window pattern (SL) improves BPB stability and context modeling in balanced head regimes without sacrificing performance.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with SSSSLL and swiglu in 2-4 heads; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; test stability across window patterns and head counts.",
+   "reflection": "Trial 12 (4, SSSSLL, swiglu, constant) showed 1.5024 BPB — worse than best (1.472), suggesting learned value gate not beneficial without activation/window synergy.",
+   "hypothesis": "A learned value gate with swiglu and SSSSLL in 2 kv_heads will reduce BPB below 1.472 by enabling adaptive context weighting in balanced head-window regimes.",
+   "width": 4,
+   "score_levels": 28,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (count('mlp') == 0)",
+   "proposed_instruction": "Prioritize learned value gates with SSSSLL and swiglu in 2-4 heads; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; test stability across window patterns and head counts.",
+   "shortlist": [
+    35,
+    1,
+    65,
+    49
+   ],
+   "initial_policy_shortlist": [
+    35,
+    1,
+    65,
+    49
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2064204451,
+     "prompt_sha": "2ba0e4eb400c5ead4fe6cfa93244971f20261e8cdd1d5961dd2bfec9cc683de3",
+     "seconds": 1.424,
+     "usage": {
+      "completion_tokens": 264,
+      "prompt_tokens": 1478,
+      "total_tokens": 1742,
+      "prompt_tokens_details": {
+       "cached_tokens": 715
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 12 (4, SSSSLL, swiglu, constant) showed 1.5024 BPB — worse than best (1.472), suggesting learned value gate not beneficial without activation/window synergy.\",\n  \"hypothesis\": \"A learned value gate with swiglu and SSSSLL in 2 kv_heads will reduce BPB below 1.472 by enabling adaptive context weighting in balanced head-window regimes.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (count('mlp') == 0)\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with SSSSLL and swiglu in 2-4 heads; validate relu2 only in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; test stability across window patterns and head counts.\"\n}"
+    },
+    {
+     "seed": 1105965645,
+     "prompt_sha": "c79c15de231d8d3c4ecf2dc52ae29e70b05ee563bd34ce98f474188bc23b2ebe",
+     "seconds": 0.625,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1290,
+      "total_tokens": 1367,
+      "prompt_tokens_details": {
+       "cached_tokens": 466
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 2 kv_heads with SL window and swiglu activation under constant value gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether a mixed window pattern (SL) improves BPB stability and context modeling in balanced head regimes without sacrificing performance.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "2",
+    "SL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.4878551599836585,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 61,
+   "choice": "3",
+   "test": "Test 4 kv_heads with SSSL window and relu2 activation under constant value gate to evaluate whether a shorter window pattern improves BPB stability in high-head regimes, compared to the best-known trial (4, SSSSLL, swiglu, constant) with better long-range modeling.",
+   "prediction": "worse",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with SSSSLL and swiglu in 2–4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across window patterns; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.",
+   "reflection": "Trial 13 (2, SL, swiglu, constant) showed 1.4878552 BPB — better than baseline (1.4720736) but not below it, contradicting the prediction of reduced BPB with mixed window patterns.",
+   "hypothesis": "A mixed window (SL) in 2 kv_heads with swiglu improves BPB stability by balancing short- and long-range modeling, outperforming SSSSLL in low-head regimes.",
+   "width": 4,
+   "score_levels": 29,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (count('mlp') == 0)",
+   "proposed_instruction": "Prioritize learned value gates with SSSSLL and swiglu in 2–4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across window patterns; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.",
+   "shortlist": [
+    15,
+    9,
+    61,
+    13
+   ],
+   "initial_policy_shortlist": [
+    15,
+    9,
+    61,
+    13
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1790967601,
+     "prompt_sha": "9ca9aa7ef98fcc007afb4594503b8272aacd3fca5ed55e29c52c7429375d37af",
+     "seconds": 1.507,
+     "usage": {
+      "completion_tokens": 280,
+      "prompt_tokens": 1518,
+      "total_tokens": 1798,
+      "prompt_tokens_details": {
+       "cached_tokens": 743
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 (2, SL, swiglu, constant) showed 1.4878552 BPB — better than baseline (1.4720736) but not below it, contradicting the prediction of reduced BPB with mixed window patterns.\",\n  \"hypothesis\": \"A mixed window (SL) in 2 kv_heads with swiglu improves BPB stability by balancing short- and long-range modeling, outperforming SSSSLL in low-head regimes.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (count('mlp') == 0)\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with SSSSLL and swiglu in 2–4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across window patterns; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.\"\n}"
+    },
+    {
+     "seed": 1850171323,
+     "prompt_sha": "8517e8e6f64ea956ff364f6a540ae5431239e59010c9fd452e7aaca2a900f067",
+     "seconds": 0.63,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1340,
+      "total_tokens": 1417,
+      "prompt_tokens_details": {
+       "cached_tokens": 494
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Test 4 kv_heads with SSSL window and relu2 activation under constant value gate to evaluate whether a shorter window pattern improves BPB stability in high-head regimes, compared to the best-known trial (4, SSSSLL, swiglu, constant) with better long-range modeling.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "4",
+    "SSSL",
+    "relu2",
+    "constant"
+   ],
+   "bpb": 1.4867569193210768,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 13,
+   "choice": "3",
+   "test": "Test 1 kv_head with SSSL window and relu2 activation under constant value gate to evaluate whether shorter windows improve stability in low-head regimes, compared to the best-known trial (2, SSSSLL, relu2, constant) which shows better performance in balanced head regimes.",
+   "prediction": "worse",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with swiglu and SSSSLL in 4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across windows; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.",
+   "reflection": "Trial 14 (4, SSSL, relu2, constant) had BPB 1.4867569 > best-known 1.4720736, failing to outperform SSSSLL in high-head regimes despite shorter window; suggests short windows hurt stability in 4-heads.",
+   "hypothesis": "A learned value gate with swiglu and SSSSLL in 4 kv_heads will reduce BPB below 1.472 by enabling adaptive context modeling, outperforming constant gates in long-range regimes.",
+   "width": 4,
+   "score_levels": 17,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (count('mlp') == 0)",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and SSSSLL in 4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across windows; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.",
+   "shortlist": [
+    15,
+    9,
+    13,
+    7
+   ],
+   "initial_policy_shortlist": [
+    15,
+    9,
+    13,
+    7
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 102984938,
+     "prompt_sha": "e681500dcad589b8d573065c716793db063f7b38669e82e9a22fa98c86de0e83",
+     "seconds": 1.56,
+     "usage": {
+      "completion_tokens": 290,
+      "prompt_tokens": 1550,
+      "total_tokens": 1840,
+      "prompt_tokens_details": {
+       "cached_tokens": 772
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 14 (4, SSSL, relu2, constant) had BPB 1.4867569 > best-known 1.4720736, failing to outperform SSSSLL in high-head regimes despite shorter window; suggests short windows hurt stability in 4-heads.\",\n  \"hypothesis\": \"A learned value gate with swiglu and SSSSLL in 4 kv_heads will reduce BPB below 1.472 by enabling adaptive context modeling, outperforming constant gates in long-range regimes.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (count('mlp') == 0)\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and SSSSLL in 4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across windows; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.\"\n}"
+    },
+    {
+     "seed": 1827045965,
+     "prompt_sha": "a4ec00a2241ddc8ca9ccb0b3dfe9d9516f21c3044b1fa5fc096bc1fbe9911743",
+     "seconds": 0.587,
+     "usage": {
+      "completion_tokens": 75,
+      "prompt_tokens": 1376,
+      "total_tokens": 1451,
+      "prompt_tokens_details": {
+       "cached_tokens": 523
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Test 1 kv_head with SSSL window and relu2 activation under constant value gate to evaluate whether shorter windows improve stability in low-head regimes, compared to the best-known trial (2, SSSSLL, relu2, constant) which shows better performance in balanced head regimes.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "1",
+    "SSSL",
+    "relu2",
+    "constant"
+   ],
+   "bpb": 1.472125238904493,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 7,
+   "choice": "3",
+   "test": "Compare 1 kv_head with SL window and relu2 activation under constant gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether a mixed window pattern improves stability and modeling in low-head regimes by balancing short- and long-range context.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with swiglu and SSSSLL in 4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across windows; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.",
+   "reflection": "Experiment 15 (1, SSSL, relu2, constant) predicted improvement over (2, SSSSLL, relu2, constant), but measured 1.4721252 vs 1.4720736 — a slight increase, contradicting the hypothesis of improved stability in low-head regimes.",
+   "hypothesis": "A mixed window (SSSL) in 1 kv_head with relu2 under constant gate improves stability by reducing overfitting, outperforming SSSSLL in low-head regimes.",
+   "width": 4,
+   "score_levels": 25,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (count('kv_heads') < 2)",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and SSSSLL in 4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across windows; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.",
+   "shortlist": [
+    15,
+    9,
+    7,
+    1
+   ],
+   "initial_policy_shortlist": [
+    15,
+    9,
+    7,
+    1
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1106582420,
+     "prompt_sha": "8d6faf19be21c52a5263f2a62099a1663e0b65179f4ab7417081ee8c5da5a41f",
+     "seconds": 1.542,
+     "usage": {
+      "completion_tokens": 285,
+      "prompt_tokens": 1581,
+      "total_tokens": 1866,
+      "prompt_tokens_details": {
+       "cached_tokens": 804
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Experiment 15 (1, SSSL, relu2, constant) predicted improvement over (2, SSSSLL, relu2, constant), but measured 1.4721252 vs 1.4720736 — a slight increase, contradicting the hypothesis of improved stability in low-head regimes.\",\n  \"hypothesis\": \"A mixed window (SSSL) in 1 kv_head with relu2 under constant gate improves stability by reducing overfitting, outperforming SSSSLL in low-head regimes.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('value_gate') + same('window_pattern')) - 0.05 * (count('kv_heads') < 2)\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and SSSSLL in 4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across windows; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.\"\n}"
+    },
+    {
+     "seed": 459011307,
+     "prompt_sha": "fb111a7da8e0fe140c1834edc5ffaa49272b0b48427ecee9802816a74dd242e0",
+     "seconds": 0.633,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1404,
+      "total_tokens": 1478,
+      "prompt_tokens_details": {
+       "cached_tokens": 555
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Compare 1 kv_head with SL window and relu2 activation under constant gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether a mixed window pattern improves stability and modeling in low-head regimes by balancing short- and long-range context.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "1",
+    "SL",
+    "relu2",
+    "constant"
+   ],
+   "bpb": 1.4797255045483881,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 65,
+   "choice": "4",
+   "test": "Testing 4 kv_heads with SSSL window and swiglu activation under constant value gate compares against the best-known trial (4, SSSSLL, swiglu, constant) to evaluate whether a shorter, mixed window improves BPB stability in high-head regimes by balancing short- and long-range modeling.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned value gates with swiglu and SSSSLL in 4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across windows; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.",
+   "reflection": "Trial 16 (1, SL, relu2, constant) showed 1.4797255 BPB, worse than best (1.4720736), contradicting the prediction that mixed windows improve stability in low-head regimes.",
+   "hypothesis": "A mixed window (SL) in 1 kv_head with relu2 improves stability by balancing short- and long-range modeling, outperforming SSSSLL in low-head regimes.",
+   "width": 4,
+   "score_levels": 13,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('window_pattern') + same('mlp'))",
+   "proposed_instruction": "Prioritize learned value gates with swiglu and SSSSLL in 4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across windows; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.",
+   "shortlist": [
+    15,
+    9,
+    1,
+    65
+   ],
+   "initial_policy_shortlist": [
+    15,
+    9,
+    1,
+    65
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 2010184308,
+     "prompt_sha": "5afd71f117636510521c211a31b742e0f791842225055bffeeaa51da7dbbeb0b",
+     "seconds": 1.442,
+     "usage": {
+      "completion_tokens": 253,
+      "prompt_tokens": 1604,
+      "total_tokens": 1857,
+      "prompt_tokens_details": {
+       "cached_tokens": 833
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 16 (1, SL, relu2, constant) showed 1.4797255 BPB, worse than best (1.4720736), contradicting the prediction that mixed windows improve stability in low-head regimes.\",\n  \"hypothesis\": \"A mixed window (SL) in 1 kv_head with relu2 improves stability by balancing short- and long-range modeling, outperforming SSSSLL in low-head regimes.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('window_pattern') + same('mlp'))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned value gates with swiglu and SSSSLL in 4 heads; validate relu2 only in low-head regimes; emphasize joint performance; test stability across windows; avoid overfitting to single-axis trends; validate mixed windows in balanced head regimes.\"\n}"
+    },
+    {
+     "seed": 69051029,
+     "prompt_sha": "09f7dbcc8bc18c6a0e6f5ef1e2b33f63ba38d867d430b56293ccf9072a8b063d",
+     "seconds": 0.674,
+     "usage": {
+      "completion_tokens": 80,
+      "prompt_tokens": 1413,
+      "total_tokens": 1493,
+      "prompt_tokens_details": {
+       "cached_tokens": 584
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Testing 4 kv_heads with SSSL window and swiglu activation under constant value gate compares against the best-known trial (4, SSSSLL, swiglu, constant) to evaluate whether a shorter, mixed window improves BPB stability in high-head regimes by balancing short- and long-range modeling.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "4",
+    "SSSL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.5020150542670352,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 15,
+   "choice": "1",
+   "test": "Testing 1 kv_head with SSSL window and gelu activation under constant gate evaluates whether a mixed window improves stability in low-head regimes by balancing short- and long-range context, compared to the best-known trial (2, SSSSLL, relu2, constant) which demonstrates superior performance in balanced head regimes.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned gates with swiglu and SSSSLL in 4 heads; validate mixed windows in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; test stability across window patterns and head counts in balanced regimes.",
+   "reflection": "Trial 17 (4, SSSL, swiglu, constant) showed 1.5020151 BPB, worse than best (1.4720736), contradicting the hypothesis that mixed windows improve stability in high-head regimes; no gain in joint performance.",
+   "hypothesis": "A mixed window (SSSL) in 4 kv_heads with swiglu and constant gate improves long-range modeling stability by balancing short and long context, outperforming SSSSLL in high-head regimes.",
+   "width": 4,
+   "score_levels": 18,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern'))) - (0.05 * (low('window_pattern') > 1.48))",
+   "proposed_instruction": "Prioritize learned gates with swiglu and SSSSLL in 4 heads; validate mixed windows in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; test stability across window patterns and head counts in balanced regimes.",
+   "shortlist": [
+    15,
+    9,
+    1,
+    49
+   ],
+   "initial_policy_shortlist": [
+    15,
+    9,
+    1,
+    49
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 964754518,
+     "prompt_sha": "2b0d3db4d907ad38c87c0374ab83998c8bf1ff57ec047cdd3cee671ab7464c30",
+     "seconds": 1.53,
+     "usage": {
+      "completion_tokens": 284,
+      "prompt_tokens": 1635,
+      "total_tokens": 1919,
+      "prompt_tokens_details": {
+       "cached_tokens": 862
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 17 (4, SSSL, swiglu, constant) showed 1.5020151 BPB, worse than best (1.4720736), contradicting the hypothesis that mixed windows improve stability in high-head regimes; no gain in joint performance.\",\n  \"hypothesis\": \"A mixed window (SSSL) in 4 kv_heads with swiglu and constant gate improves long-range modeling stability by balancing short and long context, outperforming SSSSLL in high-head regimes.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern'))) - (0.05 * (low('window_pattern') > 1.48))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned gates with swiglu and SSSSLL in 4 heads; validate mixed windows in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; test stability across window patterns and head counts in balanced regimes.\"\n}"
+    },
+    {
+     "seed": 1028632203,
+     "prompt_sha": "0eba8c92663e49e53279f96407ead47303a547dd4478657e79fc9542d67a8683",
+     "seconds": 0.638,
+     "usage": {
+      "completion_tokens": 81,
+      "prompt_tokens": 1453,
+      "total_tokens": 1534,
+      "prompt_tokens_details": {
+       "cached_tokens": 613
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 1 kv_head with SSSL window and gelu activation under constant gate evaluates whether a mixed window improves stability in low-head regimes by balancing short- and long-range context, compared to the best-known trial (2, SSSSLL, relu2, constant) which demonstrates superior performance in balanced head regimes.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "1",
+    "SSSL",
+    "gelu",
+    "constant"
+   ],
+   "bpb": 1.486630973657553,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 9,
+   "choice": "1",
+   "test": "Compare 1 kv_head with SL window and gelu activation under constant gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether a mixed short-long window improves stability in low-head regimes by balancing context, despite potential overfitting.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize learned gates with swiglu and SSSSLL in 4 heads; validate mixed windows in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; test stability across window patterns and head counts in balanced regimes.",
+   "reflection": "Trial 18 (1, SSSL, gelu, constant) achieved 1.4866 BPB — better than best (1.4721) but in a low-head, mixed-window regime; contradicts prediction of strong improvement due to balanced context, suggesting mixed windows may not universally outperform SSSSLL in low-head settings.",
+   "hypothesis": "A mixed window (SSSL) in 1 kv_head with gelu and constant gate improves stability over SSSSLL by balancing short and long-range context, especially when combined with low head count.",
+   "width": 4,
+   "score_levels": 13,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('window_pattern') + same('mlp'))",
+   "proposed_instruction": "Prioritize learned gates with swiglu and SSSSLL in 4 heads; validate mixed windows in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; test stability across window patterns and head counts in balanced regimes.",
+   "shortlist": [
+    9,
+    1,
+    49,
+    3
+   ],
+   "initial_policy_shortlist": [
+    9,
+    1,
+    49,
+    3
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 491162857,
+     "prompt_sha": "7c0778fe2cafa4a258314f5dd14c0e1e0d4378e663e3f2b2c0db236e49cd1a3d",
+     "seconds": 1.485,
+     "usage": {
+      "completion_tokens": 273,
+      "prompt_tokens": 1666,
+      "total_tokens": 1939,
+      "prompt_tokens_details": {
+       "cached_tokens": 891
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 18 (1, SSSL, gelu, constant) achieved 1.4866 BPB — better than best (1.4721) but in a low-head, mixed-window regime; contradicts prediction of strong improvement due to balanced context, suggesting mixed windows may not universally outperform SSSSLL in low-head settings.\",\n  \"hypothesis\": \"A mixed window (SSSL) in 1 kv_head with gelu and constant gate improves stability over SSSSLL by balancing short and long-range context, especially when combined with low head count.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('window_pattern') + same('mlp'))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize learned gates with swiglu and SSSSLL in 4 heads; validate mixed windows in low-head regimes; emphasize joint performance; avoid overfitting to single-axis trends; test stability across window patterns and head counts in balanced regimes.\"\n}"
+    },
+    {
+     "seed": 649899694,
+     "prompt_sha": "910690b7ca49ca2828a4d9b5e5630a51d698a3dc559382f166e7f1bcfd8204c5",
+     "seconds": 0.599,
+     "usage": {
+      "completion_tokens": 74,
+      "prompt_tokens": 1495,
+      "total_tokens": 1569,
+      "prompt_tokens_details": {
+       "cached_tokens": 642
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Compare 1 kv_head with SL window and gelu activation under constant gate to the best-known trial (2, SSSSLL, relu2, constant) to evaluate whether a mixed short-long window improves stability in low-head regimes by balancing context, despite potential overfitting.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "constant"
+   ],
+   "bpb": 1.487246116055397,
+   "best": 1.4720736452351435,
+   "improved": false
+  },
+  {
+   "index": 59,
+   "choice": "4",
+   "test": "Testing 4 kv_heads with SL window and swiglu activation under constant gate evaluates whether a mixed short-long window improves BPB stability in high-head regimes by balancing short- and long-range context, compared to the best-known trial (4, SSSSLL, swiglu, constant) which shows superior performance in long-range modeling.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + (0.1 * (same('value_gate') + same('window_pattern')))",
+   "instruction": "Prioritize mixed windows in low and balanced head counts with swiglu; validate learned gates; emphasize joint performance; avoid overfitting to single-axis trends; test stability across regimes with balanced configurations.",
+   "reflection": "Trial 18 (1, SSSL, gelu, constant) showed 1.4866 BPB, better than SSSSLL in low-head regimes, supporting the hypothesis that mixed windows improve stability in low-head settings.",
+   "hypothesis": "A mixed window (SSSL) in 2 kv_heads with swiglu and constant gate improves BPB stability by balancing context, outperforming SSSSLL in balanced head regimes.",
+   "width": 4,
+   "score_levels": 13,
+   "proposed_width": 4,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('window_pattern') + same('mlp'))",
+   "proposed_instruction": "Prioritize mixed windows in low and balanced head counts with swiglu; validate learned gates; emphasize joint performance; avoid overfitting to single-axis trends; test stability across regimes with balanced configurations.",
+   "shortlist": [
+    1,
+    49,
+    3,
+    59
+   ],
+   "initial_policy_shortlist": [
+    1,
+    49,
+    3,
+    59
+   ],
+   "rank": 4,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1019278716,
+     "prompt_sha": "136a55b4be430aceb715e81e3022ebae7059a9d9738701813f817c6999d623cb",
+     "seconds": 1.317,
+     "usage": {
+      "completion_tokens": 235,
+      "prompt_tokens": 1697,
+      "total_tokens": 1932,
+      "prompt_tokens_details": {
+       "cached_tokens": 919
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 18 (1, SSSL, gelu, constant) showed 1.4866 BPB, better than SSSSLL in low-head regimes, supporting the hypothesis that mixed windows improve stability in low-head settings.\",\n  \"hypothesis\": \"A mixed window (SSSL) in 2 kv_heads with swiglu and constant gate improves BPB stability by balancing context, outperforming SSSSLL in balanced head regimes.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) / 4) + 0.1 * (same('window_pattern') + same('mlp'))\",\n  \"width\": \"4\",\n  \"instruction\": \"Prioritize mixed windows in low and balanced head counts with swiglu; validate learned gates; emphasize joint performance; avoid overfitting to single-axis trends; test stability across regimes with balanced configurations.\"\n}"
+    },
+    {
+     "seed": 1026497034,
+     "prompt_sha": "b7f94d9e5adcda0741e49ca74607e1dcfc4c812b3b833cdb3ca5144689e296ce",
+     "seconds": 0.673,
+     "usage": {
+      "completion_tokens": 86,
+      "prompt_tokens": 1489,
+      "total_tokens": 1575,
+      "prompt_tokens_details": {
+       "cached_tokens": 670
+      }
+     },
+     "raw": "{\"choice\": \"4\", \"test\": \"Testing 4 kv_heads with SL window and swiglu activation under constant gate evaluates whether a mixed short-long window improves BPB stability in high-head regimes by balancing short- and long-range context, compared to the best-known trial (4, SSSSLL, swiglu, constant) which shows superior performance in long-range modeling.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "4",
+    "SL",
+    "swiglu",
+    "constant"
+   ],
+   "bpb": 1.504521893935166,
+   "best": 1.4720736452351435,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The prediction that a mixed window (SSSL) in low head counts (1 kv_head) with gelu and constant gate improves stability over SSSSLL was not validated — the measured BPB of 1.4872461 (trial 19) is worse than the best-known trial (2, SSSSLL, relu2, constant) at 1.4720736, indicating that mixed windows do not consistently outperform long windows in low-head regimes.",
+  "finding": "Mixed windows (SSSL) show marginal or no improvement in BPB across regimes; the best performance remains in balanced configurations (2 kv_heads, SSSSLL, relu2, constant), suggesting that long-range modeling stability is optimized not by mixing window patterns, but by head count and activation synergy.",
+  "revision": "The search method overemphasized mixed windows as a general stability booster; instead, performance is more reliably achieved through combinations with high head counts and non-linear activations like relu2, which better capture context dynamics in balanced regimes.",
+  "next_hypothesis": "Test a learned value gate in 2 kv_heads with SSSL window and swiglu activation to evaluate whether dynamic gating improves long-range modeling stability by adapting to context length, without overfitting to short-range patterns.",
+  "trace": {
+   "seed": 1881158432,
+   "prompt_sha": "aeaa274a509f53c8a350a6682db19bbbdb7621f8bdd62688f77d24fad0e5c5b1",
+   "seconds": 1.696,
+   "usage": {
+    "completion_tokens": 289,
+    "prompt_tokens": 1289,
+    "total_tokens": 1578,
+    "prompt_tokens_details": {
+     "cached_tokens": 700
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The prediction that a mixed window (SSSL) in low head counts (1 kv_head) with gelu and constant gate improves stability over SSSSLL was not validated — the measured BPB of 1.4872461 (trial 19) is worse than the best-known trial (2, SSSSLL, relu2, constant) at 1.4720736, indicating that mixed windows do not consistently outperform long windows in low-head regimes.\",\n  \"finding\": \"Mixed windows (SSSL) show marginal or no improvement in BPB across regimes; the best performance remains in balanced configurations (2 kv_heads, SSSSLL, relu2, constant), suggesting that long-range modeling stability is optimized not by mixing window patterns, but by head count and activation synergy.\",\n  \"revision\": \"The search method overemphasized mixed windows as a general stability booster; instead, performance is more reliably achieved through combinations with high head counts and non-linear activations like relu2, which better capture context dynamics in balanced regimes.\",\n  \"next_hypothesis\": \"Test a learned value gate in 2 kv_heads with SSSL window and swiglu activation to evaluate whether dynamic gating improves long-range modeling stability by adapting to context length, without overfitting to short-range patterns.\"\n}"
+  }
+ }
+}

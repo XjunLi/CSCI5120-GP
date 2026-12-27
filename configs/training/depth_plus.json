@@ -1,0 +1,19 @@
+{
+  "axes": {
+    "share_attention": [true, false],
+    "share_mlp": [true, false],
+    "share_values": [true, false],
+    "layout": ["stack", "pairs"]
+  },
+  "baseline": {
+    "unique_layers": 4,
+    "repeats": 2,
+    "share_attention": true,
+    "share_mlp": true,
+    "share_values": true,
+    "layout": "stack"
+  },
+  "sample": {
+    "share_mlp": false
+  }
+}

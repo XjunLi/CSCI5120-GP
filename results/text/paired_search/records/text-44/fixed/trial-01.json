@@ -1,0 +1,57 @@
+{
+  "round": 1,
+  "arm": "fixed",
+  "previous": "8ee9f70119a736ffc607ab7f51f466f7cdd9cfdb33a75db802ef2ae68dc5ffb3",
+  "parent_round": 0,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": true,
+  "prompt_sha256": "90b5999f09f99799251c8332478c31d9bfe432a64deae5ba52dd2ef579531d40",
+  "reply_sha256": "a797694e58829f268e6f051f91d7154d74aed24f8e3a888e14ff06b790a70e97",
+  "agent_seconds": 9.412811682996107,
+  "proposal": {
+    "round": 1,
+    "change": {
+      "vocab_size": 6144
+    },
+    "hypothesis": "vocab_size should be increased to 6144 to better capture the nuances in the text, potentially leading to a reduction in bits per byte. With a larger vocabulary, the model can represent more complex patterns and relationships, which might improve the压缩",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 6144,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 126.52261534400168,
+  "tokens": 23920640,
+  "model_sha256": "5a148c1c6ac2d29fbc00c4ead683f01122a4a9ad34f8c6a181feab48ee50d203",
+  "model_bytes": 8065056,
+  "code_bytes": 78469,
+  "artifact_bytes": 8143525,
+  "parameters": 9830604,
+  "val_bpb": 1.4784593676155193,
+  "peak_vram_mib": 1175.36474609375,
+  "status": "ok",
+  "elapsed_seconds": 130.24222827501944,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "3ba19927f8699e27122a4d4c13877d2334ef4757a6b924548e323fce8a3512b1"
+}

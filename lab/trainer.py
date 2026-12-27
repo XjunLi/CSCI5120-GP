@@ -1,6 +1,7 @@
 import io
 import math
 import time
+from types import MethodType
 import zlib
 from dataclasses import dataclass
 from functools import lru_cache
@@ -11,7 +12,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from .corpus import encoder
+from . import sharing
 from .protocol import BYTE_LIMIT, PROFILES, ROOT, digest, read, source
+from .settings import CONFIG_FILES
 
 
 @lru_cache(maxsize=16)
@@ -46,21 +49,64 @@ def upstream_gpt():
 
 
 class AlternateMLP(nn.Module):
-    def __init__(self, original, activation):
+    def __init__(self, original, activation, expansion=4):
         super().__init__()
         self.activation = activation
-        self.c_fc = original.c_fc
-        self.c_proj = original.c_proj
+        width = original.c_fc.in_features
+        if expansion == 4:
+            self.c_fc = original.c_fc
+            self.c_proj = original.c_proj
+        else:
+            self.c_fc = nn.Linear(width, width * expansion, bias=False)
+            self.c_proj = nn.Linear(width * expansion, width, bias=False)
+            bound = math.sqrt(3 / width)
+            nn.init.uniform_(self.c_fc.weight, -bound, bound)
+            nn.init.zeros_(self.c_proj.weight)
         if activation == "swiglu":
-            self.gate = nn.Linear(self.c_fc.in_features, self.c_fc.out_features, bias=False)
+            self.gate = nn.Linear(width, width * expansion, bias=False)
 
     def forward(self, x):
         h = self.c_fc(x)
         if self.activation == "swiglu":
             h = F.silu(self.gate(x)) * h
+        elif self.activation == "relu2":
+            h = F.relu(h).square()
         else:
-            h = F.gelu(h)
+            h = {"gelu": F.gelu, "relu": F.relu, "silu": F.silu}[self.activation](h)
         return self.c_proj(h)
+
+
+def gated_attention(self, x, ve, cos_sin, window_size):
+    b, t, _ = x.shape
+    q = self.c_q(x).view(b, t, self.n_head, self.head_dim)
+    k = self.c_k(x).view(b, t, self.n_kv_head, self.head_dim)
+    v = self.c_v(x).view_as(k)
+    g = self.ve_gate(x[..., :self.ve_gate_channels])
+    if self.variant == "output":
+        v = v + ve.view_as(v)
+    else:
+        z = 1 + F.silu(g) if self.variant == "silu" else 2 * torch.sigmoid(g)
+        z = z.view_as(v) if self.variant == "channel" else z.unsqueeze(-1)
+        v = v + z * ve.view_as(v)
+    upstream = type(self).forward.__globals__
+    rope, norm = upstream["apply_rotary_emb"], upstream["norm"]
+    q, k = norm(rope(q, *cos_sin)), norm(rope(k, *cos_sin))
+    y = Attention.flash_attn_func(q, k, v, causal=True, window_size=window_size)
+    if self.variant == "output":
+        y = y * (2 * torch.sigmoid(g)).unsqueeze(-1)
+    return self.c_proj(y.contiguous().view(b, t, -1))
+
+
+def configure_gate(attn, variant, device):
+    if attn.ve_gate is None or variant in ("constant", "learned"):
+        return
+    dims = {"shared": 1, "silu": attn.n_kv_head, "output": attn.n_head,
+            "channel": attn.n_kv_head * attn.head_dim}
+    with torch.random.fork_rng(devices=[]):
+        attn.ve_gate = nn.Linear(attn.ve_gate_channels, dims[variant], bias=False).to(device)
+    nn.init.zeros_(attn.ve_gate.weight)
+    attn.variant = variant
+    attn.forward = MethodType(gated_attention, attn)
 
 
 class ConstantGate(nn.Module):
@@ -82,16 +128,13 @@ def build_model(config, profile, device):
     with torch.device(device):
         model = gpt(spec)
     model.init_weights()
-    for i, block in enumerate(model.transformer.h):
-        if i >= unique:
-            model.transformer.h[i] = model.transformer.h[i % unique]
-            if str(i) in model.value_embeds:
-                model.value_embeds[str(i)] = model.value_embeds[str(i % unique)]
-            continue
-        if config["mlp"] != "relu2":
-            block.mlp = AlternateMLP(block.mlp, config["mlp"]).to(device)
+    for block in model.transformer.h:
+        if config["mlp"] != "relu2" or config.get("expansion", 4) != 4:
+            block.mlp = AlternateMLP(block.mlp, config["mlp"], config.get("expansion", 4)).to(device)
         if config["value_gate"] == "constant" and block.attn.ve_gate is not None:
             block.attn.ve_gate = ConstantGate(config["kv_heads"])
+        configure_gate(block.attn, config["value_gate"], device)
+    sharing.tie_modules(model, sharing.DEFAULTS | config)
     if device.type == "cpu":
         model.float()
     return model
@@ -165,7 +208,7 @@ def export(model, config, profile, data, path):
     artifact = zlib.compress(buffer.getvalue(), level=9)
     path.write_bytes(artifact)
     code_bytes = len(source("train.py")) + len(source("prepare.py"))
-    for file in [ROOT / "research.py", *sorted((ROOT / "lab").glob("*.py"))]:
+    for file in [ROOT / "research.py", *sorted((ROOT / "lab").glob("*.py")), *CONFIG_FILES]:
         code_bytes += len(file.read_bytes().replace(b"\r\n", b"\n"))
     return {"model_sha256": digest(artifact), "model_bytes": len(artifact), "code_bytes": code_bytes,
             "artifact_bytes": len(artifact) + code_bytes, "parameters": sum(p.numel() for p in model.parameters())}

@@ -1,0 +1,684 @@
+{
+ "model": "gpt-6.3-astra / medium / codex-exec",
+ "version": "direct-1",
+ "table_sha256": "97769d215b2ca6c306f8ed73e8621dfd5f37ef5ce87b09b7e048173f70a34010",
+ "seed": 5120,
+ "budget": 20,
+ "arm": "direct",
+ "shared_prefix": 3,
+ "rows": [
+  {
+   "index": 804,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "adamw",
+    "0.625",
+    "warmup"
+   ],
+   "bpb": 1.683006960150383,
+   "best": 1.683006960150383,
+   "improved": true
+  },
+  {
+   "index": 166,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "adamw",
+    "1.25",
+    "short_decay"
+   ],
+   "bpb": 1.5705735693690013,
+   "best": 1.5705735693690013,
+   "improved": true
+  },
+  {
+   "index": 2,
+   "choice": "1",
+   "test": "I predict Muon NS at 1.0 scale with the reference recipe will beat 1.5705736 BPB, establishing a baseline for matched optimizer comparisons despite joint changes from trial 2.",
+   "prediction": "better",
+   "program": "10*(optimizer=='muon_ns')+5*(recipe=='reference')-abs(lr_scale-1.0)",
+   "instruction": "Compare the latest BPB with the explicit prediction and incumbent. Distinguish controlled comparisons from joint changes. Initially explore optimizer families at matched settings, then tune learning rate and recipes around promising measurements. Revise priorities when predictions fail and preserve useful comparisons in subsequent plans.",
+   "reflection": "Trial 2 improved BPB from 1.6830070 to 1.5705736. Learning rate and decay changed together, so their individual effects remain unknown.",
+   "hypothesis": "Muon NS at 1.0 scale with the reference recipe will achieve BPB below 1.5705736.",
+   "width": 1,
+   "score_levels": 24,
+   "proposed_width": 1,
+   "proposed_program": "10*(optimizer=='muon_ns')+5*(recipe=='reference')-abs(lr_scale-1.0)",
+   "proposed_instruction": "Compare the latest BPB with the explicit prediction and incumbent. Distinguish controlled comparisons from joint changes. Initially explore optimizer families at matched settings, then tune learning rate and recipes around promising measurements. Revise priorities when predictions fail and preserve useful comparisons in subsequent plans.",
+   "shortlist": [
+    2
+   ],
+   "initial_policy_shortlist": [
+    2
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "prompt_sha": "850fe9602af2a6e3937b8cde407f5c7a3f0efa6ea35afd720ed55b00ced8ca64",
+     "decode_seed_applied": false,
+     "seconds": 18.69,
+     "usage": {
+      "input_tokens": 11234,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 163,
+      "reasoning_output_tokens": 0
+     },
+     "raw": "{\"reflection\":\"Trial 2 improved BPB from 1.6830070 to 1.5705736. Learning rate and decay changed together, so their individual effects remain unknown.\",\"hypothesis\":\"Muon NS at 1.0 scale with the reference recipe will achieve BPB below 1.5705736.\",\"program\":\"10*(optimizer=='muon_ns')+5*(recipe=='reference')-abs(lr_scale-1.0)\",\"width\":\"1\",\"instruction\":\"Compare the latest BPB with the explicit prediction and incumbent. Distinguish controlled comparisons from joint changes. Initially explore optimizer families at matched settings, then tune learning rate and recipes around promising measurements. Revise priorities when predictions fail and preserve useful comparisons in subsequent plans.\"}"
+    },
+    {
+     "prompt_sha": "ec637d848b70b1567a34fe39b826d7987b1f302b7fbe346e6f624c10bba1ef04",
+     "decode_seed_applied": false,
+     "seconds": 12.28,
+     "usage": {
+      "input_tokens": 11007,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 62,
+      "reasoning_output_tokens": 0
+     },
+     "raw": "{\"choice\":\"1\",\"test\":\"I predict Muon NS at 1.0 scale with the reference recipe will beat 1.5705736 BPB, establishing a baseline for matched optimizer comparisons despite joint changes from trial 2.\",\"prediction\":\"better\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "muon_ns",
+    "1.0",
+    "reference"
+   ],
+   "bpb": 1.4709203051881192,
+   "best": 1.4709203051881192,
+   "improved": true
+  },
+  {
+   "t": 4,
+   "index": 0,
+   "x": [
+    "normuon",
+    "1.0",
+    "reference"
+   ],
+   "bpb": 1.4712438444835885,
+   "improved": false,
+   "best": 1.4709203051881192,
+   "calls": [
+    {
+     "prompt_sha": "4b9cc628643d52ea2cfab64970b37e8c6b3e0acb68962a1b603c654af0802385",
+     "raw": "{\"reflection\":\"Trial 3 confirmed the prediction, improving BPB by 0.0996533. The optimizer, learning rate scale and recipe all changed, so the gain cannot be attributed to Muon NS alone.\",\"hypothesis\":\"NorMuon at the same learning rate and reference recipe will achieve BPB below 1.4709203.\",\"optimizer\":\"normuon\",\"lr_scale\":\"1.0\",\"recipe\":\"reference\",\"test\":\"Change only the matrix optimizer from Muon NS to NorMuon and test whether BPB falls below 1.4709203.\",\"prediction\":\"better\",\"instruction\":\"Compare the latest result with its prediction and the incumbent. Preserve matched optimizer comparisons at scale 1.0 with the reference recipe, then tune learning rates and decay schedules around the strongest measured families. Distinguish single-variable effects from joint changes.\"}",
+     "usage": {
+      "input_tokens": 11222,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 179,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 13.11
+    }
+   ],
+   "reflection": "Trial 3 confirmed the prediction, improving BPB by 0.0996533. The optimizer, learning rate scale and recipe all changed, so the gain cannot be attributed to Muon NS alone.",
+   "hypothesis": "NorMuon at the same learning rate and reference recipe will achieve BPB below 1.4709203.",
+   "optimizer": "normuon",
+   "lr_scale": "1.0",
+   "recipe": "reference",
+   "test": "Change only the matrix optimizer from Muon NS to NorMuon and test whether BPB falls below 1.4709203.",
+   "prediction": "better",
+   "instruction": "Compare the latest result with its prediction and the incumbent. Preserve matched optimizer comparisons at scale 1.0 with the reference recipe, then tune learning rates and decay schedules around the strongest measured families. Distinguish single-variable effects from joint changes."
+  },
+  {
+   "t": 5,
+   "index": 1,
+   "x": [
+    "muon_polar",
+    "1.0",
+    "reference"
+   ],
+   "bpb": 1.474233798503869,
+   "improved": false,
+   "best": 1.4709203051881192,
+   "calls": [
+    {
+     "prompt_sha": "df1d42c2876aec28cc68a9cb7105a95c759023b83e31bd74dbc5e0786ec68811",
+     "raw": "{\"reflection\":\"NorMuon missed the predicted improvement by 0.0003235 BPB. Only the optimizer changed from trial 3, so Muon NS retains a narrow measured lead.\",\"hypothesis\":\"Muon Polar at scale 1.0 with the reference recipe will achieve BPB below 1.4709203.\",\"optimizer\":\"muon_polar\",\"lr_scale\":\"1.0\",\"recipe\":\"reference\",\"test\":\"Change only the matrix optimizer from Muon NS to Muon Polar and test whether BPB falls below 1.4709203.\",\"prediction\":\"better\",\"instruction\":\"Compare the latest measurement with its prediction and the incumbent. Complete matched Muon optimizer comparisons at scale 1.0 with the reference recipe, then explore learning rates and decay schedules around the strongest families. Avoid treating small single-run differences as conclusive.\"}",
+     "usage": {
+      "input_tokens": 11291,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 179,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 12.62
+    }
+   ],
+   "reflection": "NorMuon missed the predicted improvement by 0.0003235 BPB. Only the optimizer changed from trial 3, so Muon NS retains a narrow measured lead.",
+   "hypothesis": "Muon Polar at scale 1.0 with the reference recipe will achieve BPB below 1.4709203.",
+   "optimizer": "muon_polar",
+   "lr_scale": "1.0",
+   "recipe": "reference",
+   "test": "Change only the matrix optimizer from Muon NS to Muon Polar and test whether BPB falls below 1.4709203.",
+   "prediction": "better",
+   "instruction": "Compare the latest measurement with its prediction and the incumbent. Complete matched Muon optimizer comparisons at scale 1.0 with the reference recipe, then explore learning rates and decay schedules around the strongest families. Avoid treating small single-run differences as conclusive."
+  },
+  {
+   "t": 6,
+   "index": 3,
+   "x": [
+    "muon_row",
+    "1.0",
+    "reference"
+   ],
+   "bpb": 1.4683383306051205,
+   "improved": true,
+   "best": 1.4683383306051205,
+   "calls": [
+    {
+     "prompt_sha": "0b81c6a1f739e6468539c223afe665417de89024e56a66e021fbf716ee9306bc",
+     "raw": "{\"reflection\":\"Muon Polar missed the predicted improvement by 0.0033135 BPB. Only the matrix optimizer changed from trial 3. Muon NS remains best, though its 0.0003235 advantage over NorMuon is inconclusive.\",\"hypothesis\":\"Muon Row at scale 1.0 with the reference recipe will exceed 1.4709203 BPB.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.0\",\"recipe\":\"reference\",\"test\":\"Change only the matrix optimizer from Muon NS to Muon Row and predict a higher BPB than 1.4709203.\",\"prediction\":\"worse\",\"instruction\":\"Review the completed matched optimizer comparisons. Explore learning rate scales around 1.0 for the strongest Muon families, then evaluate decay schedules against matched reference runs. Preserve promising alternatives when single-run differences are small.\"}",
+     "usage": {
+      "input_tokens": 11369,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 183,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 13.59
+    }
+   ],
+   "reflection": "Muon Polar missed the predicted improvement by 0.0033135 BPB. Only the matrix optimizer changed from trial 3. Muon NS remains best, though its 0.0003235 advantage over NorMuon is inconclusive.",
+   "hypothesis": "Muon Row at scale 1.0 with the reference recipe will exceed 1.4709203 BPB.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.0",
+   "recipe": "reference",
+   "test": "Change only the matrix optimizer from Muon NS to Muon Row and predict a higher BPB than 1.4709203.",
+   "prediction": "worse",
+   "instruction": "Review the completed matched optimizer comparisons. Explore learning rate scales around 1.0 for the strongest Muon families, then evaluate decay schedules against matched reference runs. Preserve promising alternatives when single-run differences are small."
+  },
+  {
+   "t": 7,
+   "index": 32,
+   "x": [
+    "muon_row",
+    "0.8",
+    "reference"
+   ],
+   "bpb": 1.4715933381363036,
+   "improved": false,
+   "best": 1.4683383306051205,
+   "calls": [
+    {
+     "prompt_sha": "a756e05f8d702d9bd4ea57f6073138808111cc410c6be498a152626363c44ef0",
+     "raw": "{\"reflection\":\"Trial 6 contradicted the prediction. Muon Row improved BPB by 0.0025820 over Muon NS with only the optimizer changed. It leads all four matched Muon runs, but its learning rate sensitivity remains unknown.\",\"hypothesis\":\"Reducing Muon Row's learning rate multiplier to 0.8 will lower development BPB below 1.4683383.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"0.8\",\"recipe\":\"reference\",\"test\":\"Compare Muon Row at 0.8 against trial 6 at 1.0, keeping the reference recipe fixed, and predict lower BPB.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row as the leading optimizer. Test scale 1.25 to bracket 1.0, then explore neighboring scales in the more promising direction. Compare decay schedules against matched reference runs and retain Muon NS and NorMuon as alternatives.\"}",
+     "usage": {
+      "input_tokens": 11370,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 199,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 12.5
+    }
+   ],
+   "reflection": "Trial 6 contradicted the prediction. Muon Row improved BPB by 0.0025820 over Muon NS with only the optimizer changed. It leads all four matched Muon runs, but its learning rate sensitivity remains unknown.",
+   "hypothesis": "Reducing Muon Row's learning rate multiplier to 0.8 will lower development BPB below 1.4683383.",
+   "optimizer": "muon_row",
+   "lr_scale": "0.8",
+   "recipe": "reference",
+   "test": "Compare Muon Row at 0.8 against trial 6 at 1.0, keeping the reference recipe fixed, and predict lower BPB.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row as the leading optimizer. Test scale 1.25 to bracket 1.0, then explore neighboring scales in the more promising direction. Compare decay schedules against matched reference runs and retain Muon NS and NorMuon as alternatives."
+  },
+  {
+   "t": 8,
+   "index": 11,
+   "x": [
+    "muon_row",
+    "1.25",
+    "reference"
+   ],
+   "bpb": 1.467476692866175,
+   "improved": true,
+   "best": 1.467476692866175,
+   "calls": [
+    {
+     "prompt_sha": "a284942a17fdaae58020d8960a2a9ba54404c4f3a79240376d4b3182cd00af52",
+     "raw": "{\"reflection\":\"The predicted improvement failed. Reducing Muon Row's scale from 1.0 to 0.8 increased BPB by 0.0032550 with the recipe fixed. This isolates the scale change but leaves higher scales untested.\",\"hypothesis\":\"Increasing Muon Row's scale to 1.25 will reduce development BPB below 1.4683383.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.25\",\"recipe\":\"reference\",\"test\":\"Compare Muon Row at scale 1.25 against trial 6 at 1.0 with the reference recipe fixed, predicting lower BPB.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row as the leading optimizer. If 1.25 improves BPB, test 1.5. Otherwise, prioritize longer decay schedules at 1.0. Compare recipes against matched reference runs and retain Muon NS and NorMuon as alternatives.\"}",
+     "usage": {
+      "input_tokens": 11417,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 199,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 13.53
+    }
+   ],
+   "reflection": "The predicted improvement failed. Reducing Muon Row's scale from 1.0 to 0.8 increased BPB by 0.0032550 with the recipe fixed. This isolates the scale change but leaves higher scales untested.",
+   "hypothesis": "Increasing Muon Row's scale to 1.25 will reduce development BPB below 1.4683383.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.25",
+   "recipe": "reference",
+   "test": "Compare Muon Row at scale 1.25 against trial 6 at 1.0 with the reference recipe fixed, predicting lower BPB.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row as the leading optimizer. If 1.25 improves BPB, test 1.5. Otherwise, prioritize longer decay schedules at 1.0. Compare recipes against matched reference runs and retain Muon NS and NorMuon as alternatives."
+  },
+  {
+   "t": 9,
+   "index": 24,
+   "x": [
+    "muon_row",
+    "1.5",
+    "reference"
+   ],
+   "bpb": 1.4694025879514923,
+   "improved": false,
+   "best": 1.467476692866175,
+   "calls": [
+    {
+     "prompt_sha": "d5883b352effe89f5e784ae36f2551313583c680a94b46b06fffb336e812a270",
+     "raw": "{\"reflection\":\"Trial 8 confirmed the prediction. Increasing Muon Row's scale from 1.0 to 1.25 reduced BPB by 0.0008616 with the recipe fixed. The gain was smaller than from 0.8 to 1.0.\",\"hypothesis\":\"Muon Row at scale 1.5 will slightly improve on 1.4674767 BPB despite diminishing gains.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.5\",\"recipe\":\"reference\",\"test\":\"Increase only Muon Row's scale from 1.25 to 1.5 and predict lower development BPB than trial 8.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row as the leading optimizer. Test long_decay at the best measured reference scale next, then compare full08 and two_thirds against matched references. Retain Muon NS and NorMuon as alternatives if schedule gains are small.\"}",
+     "usage": {
+      "input_tokens": 11446,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 197,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 15.41
+    }
+   ],
+   "reflection": "Trial 8 confirmed the prediction. Increasing Muon Row's scale from 1.0 to 1.25 reduced BPB by 0.0008616 with the recipe fixed. The gain was smaller than from 0.8 to 1.0.",
+   "hypothesis": "Muon Row at scale 1.5 will slightly improve on 1.4674767 BPB despite diminishing gains.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.5",
+   "recipe": "reference",
+   "test": "Increase only Muon Row's scale from 1.25 to 1.5 and predict lower development BPB than trial 8.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row as the leading optimizer. Test long_decay at the best measured reference scale next, then compare full08 and two_thirds against matched references. Retain Muon NS and NorMuon as alternatives if schedule gains are small."
+  },
+  {
+   "t": 10,
+   "index": 282,
+   "x": [
+    "muon_row",
+    "1.25",
+    "long_decay"
+   ],
+   "bpb": 1.463465896060734,
+   "improved": true,
+   "best": 1.463465896060734,
+   "calls": [
+    {
+     "prompt_sha": "c189800b09c48156de24ccfd3d3489ffe957316cfc99297a89b04a7f7c9fce25",
+     "raw": "{\"reflection\":\"The predicted improvement at 1.5 failed. Raising only the scale from 1.25 to 1.5 increased BPB by 0.0019259. Scale 1.25 remains the best measured Muon Row reference setting. Schedule interactions remain untested.\",\"hypothesis\":\"Extending decay to 75% at Muon Row scale 1.25 will reduce development BPB below 1.4674767.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.25\",\"recipe\":\"long_decay\",\"test\":\"Compare Muon Row long_decay against trial 8 at the same scale of 1.25, predicting lower development BPB from the longer decay schedule.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row at scale 1.25 as the reference anchor. Compare two_thirds and full08 to characterize decay duration effects. If longer decay improves BPB, retest the strongest schedule at an adjacent scale to assess interaction. Retain Muon NS and NorMuon as alternatives.\"}",
+     "usage": {
+      "input_tokens": 11465,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 219,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 14.94
+    }
+   ],
+   "reflection": "The predicted improvement at 1.5 failed. Raising only the scale from 1.25 to 1.5 increased BPB by 0.0019259. Scale 1.25 remains the best measured Muon Row reference setting. Schedule interactions remain untested.",
+   "hypothesis": "Extending decay to 75% at Muon Row scale 1.25 will reduce development BPB below 1.4674767.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.25",
+   "recipe": "long_decay",
+   "test": "Compare Muon Row long_decay against trial 8 at the same scale of 1.25, predicting lower development BPB from the longer decay schedule.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row at scale 1.25 as the reference anchor. Compare two_thirds and full08 to characterize decay duration effects. If longer decay improves BPB, retest the strongest schedule at an adjacent scale to assess interaction. Retain Muon NS and NorMuon as alternatives."
+  },
+  {
+   "t": 11,
+   "index": 582,
+   "x": [
+    "muon_row",
+    "1.25",
+    "full08"
+   ],
+   "bpb": 1.461591826571616,
+   "improved": true,
+   "best": 1.461591826571616,
+   "calls": [
+    {
+     "prompt_sha": "854eb19b4901f128ee17284deb04e44c6f956b3aca76cff2051573507fd8460a",
+     "raw": "{\"reflection\":\"Trial 10 confirmed the prediction. Extending decay to 75% reduced BPB by 0.0040108 with optimizer and scale fixed. Its interaction with learning rate remains untested.\",\"hypothesis\":\"Extending decay from 75% to 80% will further reduce development BPB below 1.4634659.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.25\",\"recipe\":\"full08\",\"test\":\"Compare full08 against trial 10 with Muon Row at scale 1.25, predicting lower BPB from the additional decay duration.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row at scale 1.25 as the anchor. Test two_thirds to bracket the decay optimum. Evaluate the strongest schedule at scale 1.5 to check whether longer decay supports a higher learning rate. Then investigate weight decay and momentum.\"}",
+     "usage": {
+      "input_tokens": 11503,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 188,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 14.8
+    }
+   ],
+   "reflection": "Trial 10 confirmed the prediction. Extending decay to 75% reduced BPB by 0.0040108 with optimizer and scale fixed. Its interaction with learning rate remains untested.",
+   "hypothesis": "Extending decay from 75% to 80% will further reduce development BPB below 1.4634659.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.25",
+   "recipe": "full08",
+   "test": "Compare full08 against trial 10 with Muon Row at scale 1.25, predicting lower BPB from the additional decay duration.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row at scale 1.25 as the anchor. Test two_thirds to bracket the decay optimum. Evaluate the strongest schedule at scale 1.5 to check whether longer decay supports a higher learning rate. Then investigate weight decay and momentum."
+  },
+  {
+   "t": 12,
+   "index": 824,
+   "x": [
+    "muon_row",
+    "1.5",
+    "full08"
+   ],
+   "bpb": 1.4658652879073495,
+   "improved": false,
+   "best": 1.461591826571616,
+   "calls": [
+    {
+     "prompt_sha": "30b482084625d6835c0ec292351021197b1c6b376b0aac2cba5258bf038bd80e",
+     "raw": "{\"reflection\":\"Trial 11 confirmed the prediction. Extending decay from 75% to 80% alone improved BPB by 0.0018741. The optimal learning rate under longer decay remains untested.\",\"hypothesis\":\"The 80% decay schedule will support a higher peak learning rate, allowing scale 1.5 to beat 1.4615918 BPB.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.5\",\"recipe\":\"full08\",\"test\":\"Increase only the learning rate scale from 1.25 to 1.5 relative to trial 11 and predict lower development BPB.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row and full08 as the leading combination. Compare the learning rate effect under full08 with the reference schedule. Retain the better scale and investigate split decay, weight decay and momentum. Deprioritize shorter decay schedules given the observed gains from extending decay.\"}",
+     "usage": {
+      "input_tokens": 11520,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 198,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 16.7
+    }
+   ],
+   "reflection": "Trial 11 confirmed the prediction. Extending decay from 75% to 80% alone improved BPB by 0.0018741. The optimal learning rate under longer decay remains untested.",
+   "hypothesis": "The 80% decay schedule will support a higher peak learning rate, allowing scale 1.5 to beat 1.4615918 BPB.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.5",
+   "recipe": "full08",
+   "test": "Increase only the learning rate scale from 1.25 to 1.5 relative to trial 11 and predict lower development BPB.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row and full08 as the leading combination. Compare the learning rate effect under full08 with the reference schedule. Retain the better scale and investigate split decay, weight decay and momentum. Deprioritize shorter decay schedules given the observed gains from extending decay."
+  },
+  {
+   "t": 13,
+   "index": 103,
+   "x": [
+    "muon_row",
+    "1.0",
+    "full08"
+   ],
+   "bpb": 1.4662218184619853,
+   "improved": false,
+   "best": 1.461591826571616,
+   "calls": [
+    {
+     "prompt_sha": "e58a6e180df325eeca4e2fcbb28c5d30a88f9ed7fc77cde1a564dc797d50480a",
+     "raw": "{\"reflection\":\"Trial 12 contradicted the prediction. Increasing scale from 1.25 to 1.5 raised BPB by 0.0042735 under full08, versus 0.0019259 under reference. The larger penalty suggests a schedule interaction, but the optimum under full08 remains uncertain.\",\"hypothesis\":\"With 80% decay, reducing Muon Row scale to 1.0 will lower development BPB below 1.4615918.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.0\",\"recipe\":\"full08\",\"test\":\"Compare against trial 11 by reducing only the learning rate scale to 1.0, predicting that the lower peak rate improves development BPB.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row and full08. Compare scales 1.0, 1.25 and 1.5 under both schedules to assess the learning rate interaction. Retain the best measured scale for subsequent split decay, weight decay and momentum experiments.\"}",
+     "usage": {
+      "input_tokens": 11553,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 228,
+      "reasoning_output_tokens": 12
+     },
+     "seconds": 20.58
+    }
+   ],
+   "reflection": "Trial 12 contradicted the prediction. Increasing scale from 1.25 to 1.5 raised BPB by 0.0042735 under full08, versus 0.0019259 under reference. The larger penalty suggests a schedule interaction, but the optimum under full08 remains uncertain.",
+   "hypothesis": "With 80% decay, reducing Muon Row scale to 1.0 will lower development BPB below 1.4615918.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.0",
+   "recipe": "full08",
+   "test": "Compare against trial 11 by reducing only the learning rate scale to 1.0, predicting that the lower peak rate improves development BPB.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row and full08. Compare scales 1.0, 1.25 and 1.5 under both schedules to assess the learning rate interaction. Retain the best measured scale for subsequent split decay, weight decay and momentum experiments."
+  },
+  {
+   "t": 14,
+   "index": 699,
+   "x": [
+    "muon_row",
+    "1.25",
+    "split"
+   ],
+   "bpb": 1.471419693297635,
+   "improved": false,
+   "best": 1.461591826571616,
+   "calls": [
+    {
+     "prompt_sha": "bef1a81c770c649343f04ca36ca581f258ef44bd10e9139bfaf48f62af2d1e41",
+     "raw": "{\"reflection\":\"Trial 13 contradicted the prediction. Reducing scale from 1.25 to 1.0 under full08 increased BPB by 0.0046300. Scale 1.25 performed best under both schedules, and full08 improved BPB at all three matched scales. The benefit was largest at 1.25.\",\"hypothesis\":\"Keeping matrix decay at 80% while shortening auxiliary decay to 40% will improve BPB by sustaining auxiliary learning rates longer.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.25\",\"recipe\":\"split\",\"test\":\"Compare split against trial 11 at fixed Muon Row scale 1.25, predicting that shorter auxiliary decay lowers BPB below 1.4615918.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row at scale 1.25. Compare split with full08 to isolate auxiliary decay duration. Then investigate long_wd095 against long_decay to isolate weight decay, and consider momentum97 against reference. Retain the best measured configuration.\"}",
+     "usage": {
+      "input_tokens": 11569,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 220,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 15.62
+    }
+   ],
+   "reflection": "Trial 13 contradicted the prediction. Reducing scale from 1.25 to 1.0 under full08 increased BPB by 0.0046300. Scale 1.25 performed best under both schedules, and full08 improved BPB at all three matched scales. The benefit was largest at 1.25.",
+   "hypothesis": "Keeping matrix decay at 80% while shortening auxiliary decay to 40% will improve BPB by sustaining auxiliary learning rates longer.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.25",
+   "recipe": "split",
+   "test": "Compare split against trial 11 at fixed Muon Row scale 1.25, predicting that shorter auxiliary decay lowers BPB below 1.4615918.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row at scale 1.25. Compare split with full08 to isolate auxiliary decay duration. Then investigate long_wd095 against long_decay to isolate weight decay, and consider momentum97 against reference. Retain the best measured configuration."
+  },
+  {
+   "t": 15,
+   "index": 274,
+   "x": [
+    "muon_row",
+    "1.25",
+    "long_wd095"
+   ],
+   "bpb": 1.4680589163982045,
+   "improved": false,
+   "best": 1.461591826571616,
+   "calls": [
+    {
+     "prompt_sha": "1beb87caf6cc3b89b551c2178363e3cdeedf60f61dbfdaba1074a429a40b20e2",
+     "raw": "{\"reflection\":\"Trial 14 contradicted the prediction. Shortening auxiliary decay from 80% to 40% increased BPB by 0.0098279 at fixed matrix decay. Both neighboring learning rates also underperformed scale 1.25 with full08.\",\"hypothesis\":\"Increasing weight decay to 0.095 with 75% decay will improve BPB by more than 0.0018741 relative to trial 10, beating the incumbent.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.25\",\"recipe\":\"long_wd095\",\"test\":\"Compare long_wd095 against trial 10 at fixed optimizer and learning rate to isolate weight decay, predicting BPB below 1.4615918.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row at scale 1.25. Evaluate the weight decay effect against trial 10 separately from improvement over trial 11. Next consider long_floor against long_decay to isolate the learning rate floor, then momentum97 against reference. Retain the best measured configuration.\"}",
+     "usage": {
+      "input_tokens": 11600,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 219,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 15.53
+    }
+   ],
+   "reflection": "Trial 14 contradicted the prediction. Shortening auxiliary decay from 80% to 40% increased BPB by 0.0098279 at fixed matrix decay. Both neighboring learning rates also underperformed scale 1.25 with full08.",
+   "hypothesis": "Increasing weight decay to 0.095 with 75% decay will improve BPB by more than 0.0018741 relative to trial 10, beating the incumbent.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.25",
+   "recipe": "long_wd095",
+   "test": "Compare long_wd095 against trial 10 at fixed optimizer and learning rate to isolate weight decay, predicting BPB below 1.4615918.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row at scale 1.25. Evaluate the weight decay effect against trial 10 separately from improvement over trial 11. Next consider long_floor against long_decay to isolate the learning rate floor, then momentum97 against reference. Retain the best measured configuration."
+  },
+  {
+   "t": 16,
+   "index": 386,
+   "x": [
+    "muon_row",
+    "1.25",
+    "long_floor"
+   ],
+   "bpb": 1.4608556853892896,
+   "improved": true,
+   "best": 1.4608556853892896,
+   "calls": [
+    {
+     "prompt_sha": "079133d188a97f789131577b7409650e48ff6258c7182358e16e036abb78a3a8",
+     "raw": "{\"reflection\":\"Trial 15 contradicted the prediction. Increasing weight decay to 0.095 raised BPB by 0.0045930 versus trial 10. Its 0.0064671 deficit versus trial 11 also includes the shorter decay schedule.\",\"hypothesis\":\"A 10% learning rate floor with 75% decay will improve BPB by more than 0.0018741 versus trial 10.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.25\",\"recipe\":\"long_floor\",\"test\":\"Compare long_floor against trial 10 to isolate the learning rate floor, predicting BPB below 1.4615918.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row at scale 1.25. Evaluate the floor effect against trial 10 and incumbent improvement against trial 11 separately. Next consider wd025 against reference to test whether reducing weight decay helps, given the observed penalty from increasing it.\"}",
+     "usage": {
+      "input_tokens": 11638,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 229,
+      "reasoning_output_tokens": 28
+     },
+     "seconds": 14.55
+    }
+   ],
+   "reflection": "Trial 15 contradicted the prediction. Increasing weight decay to 0.095 raised BPB by 0.0045930 versus trial 10. Its 0.0064671 deficit versus trial 11 also includes the shorter decay schedule.",
+   "hypothesis": "A 10% learning rate floor with 75% decay will improve BPB by more than 0.0018741 versus trial 10.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.25",
+   "recipe": "long_floor",
+   "test": "Compare long_floor against trial 10 to isolate the learning rate floor, predicting BPB below 1.4615918.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row at scale 1.25. Evaluate the floor effect against trial 10 and incumbent improvement against trial 11 separately. Next consider wd025 against reference to test whether reducing weight decay helps, given the observed penalty from increasing it."
+  },
+  {
+   "t": 17,
+   "index": 778,
+   "x": [
+    "muon_row",
+    "1.25",
+    "wd025"
+   ],
+   "bpb": 1.4768449449264167,
+   "improved": false,
+   "best": 1.4608556853892896,
+   "calls": [
+    {
+     "prompt_sha": "642abbc45eb6e6352a677cb4671bfb67e40e4b572ff844fe7bfd2ea0e676967b",
+     "raw": "{\"reflection\":\"Trial 16 confirmed the prediction. Adding the floor improved BPB by 0.0026102 versus trial 10. It beat trial 11 by 0.0007361, but that comparison changes both decay duration and floor.\",\"hypothesis\":\"Reducing weight decay to 0.025 will improve reference BPB, but the gain will be insufficient to beat the incumbent.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.25\",\"recipe\":\"wd025\",\"test\":\"Compare wd025 with trial 8 to isolate reduced weight decay, predicting BPB between 1.4608557 and 1.4674767.\",\"prediction\":\"worse\",\"instruction\":\"Preserve Muon Row at scale 1.25. Compare wd025 against trial 8 independently of the incumbent. If reduced weight decay helps substantially, consider no_wd. Otherwise prioritize testing long_floor at an adjacent learning rate to investigate whether the floor shifts the optimum.\"}",
+     "usage": {
+      "input_tokens": 11661,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 224,
+      "reasoning_output_tokens": 18
+     },
+     "seconds": 14.14
+    }
+   ],
+   "reflection": "Trial 16 confirmed the prediction. Adding the floor improved BPB by 0.0026102 versus trial 10. It beat trial 11 by 0.0007361, but that comparison changes both decay duration and floor.",
+   "hypothesis": "Reducing weight decay to 0.025 will improve reference BPB, but the gain will be insufficient to beat the incumbent.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.25",
+   "recipe": "wd025",
+   "test": "Compare wd025 with trial 8 to isolate reduced weight decay, predicting BPB between 1.4608557 and 1.4674767.",
+   "prediction": "worse",
+   "instruction": "Preserve Muon Row at scale 1.25. Compare wd025 against trial 8 independently of the incumbent. If reduced weight decay helps substantially, consider no_wd. Otherwise prioritize testing long_floor at an adjacent learning rate to investigate whether the floor shifts the optimum."
+  },
+  {
+   "t": 18,
+   "index": 149,
+   "x": [
+    "muon_row",
+    "1.0",
+    "long_floor"
+   ],
+   "bpb": 1.4650553725370459,
+   "improved": false,
+   "best": 1.4608556853892896,
+   "calls": [
+    {
+     "prompt_sha": "434de5538ec94f4159019cd0f1def591397bc27d6514cb068c05056012b49b94",
+     "raw": "{\"reflection\":\"Trial 17 correctly predicted no incumbent improvement, but wd025 worsened BPB by 0.0093682 versus trial 8. The isolated weight decay effect contradicts the hypothesis. Trial 16 independently supports a learning rate floor at 75% decay.\",\"hypothesis\":\"The 10% floor shifts the optimal learning rate downward, allowing scale 1.0 to outperform 1.25 with long_floor.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.0\",\"recipe\":\"long_floor\",\"test\":\"Compare against trial 16 to isolate the learning rate change, predicting BPB below 1.4608557.\",\"prediction\":\"better\",\"instruction\":\"Preserve Muon Row and long_floor. If scale 1.0 improves the incumbent, test 0.8. Otherwise consider 1.5 to bracket the optimum or test another optimizer with long_floor at 1.25. Avoid further weight decay reductions.\"}",
+     "usage": {
+      "input_tokens": 11686,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 215,
+      "reasoning_output_tokens": 12
+     },
+     "seconds": 15.27
+    }
+   ],
+   "reflection": "Trial 17 correctly predicted no incumbent improvement, but wd025 worsened BPB by 0.0093682 versus trial 8. The isolated weight decay effect contradicts the hypothesis. Trial 16 independently supports a learning rate floor at 75% decay.",
+   "hypothesis": "The 10% floor shifts the optimal learning rate downward, allowing scale 1.0 to outperform 1.25 with long_floor.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.0",
+   "recipe": "long_floor",
+   "test": "Compare against trial 16 to isolate the learning rate change, predicting BPB below 1.4608557.",
+   "prediction": "better",
+   "instruction": "Preserve Muon Row and long_floor. If scale 1.0 improves the incumbent, test 0.8. Otherwise consider 1.5 to bracket the optimum or test another optimizer with long_floor at 1.25. Avoid further weight decay reductions."
+  },
+  {
+   "t": 19,
+   "index": 385,
+   "x": [
+    "muon_ns",
+    "1.25",
+    "long_floor"
+   ],
+   "bpb": 1.4698447678850393,
+   "improved": false,
+   "best": 1.4608556853892896,
+   "calls": [
+    {
+     "prompt_sha": "907f995cc2feb1a4aaac9f6cd85793af4e3c0d4ed7c404cb16cf5a7bfa2f622c",
+     "raw": "{\"reflection\":\"Trial 18 contradicted the prediction. Lowering the scale from 1.25 to 1.0 increased BPB by 0.0041997 with long_floor fixed. The floor improved BPB at 1.25, but its interaction with higher learning rates remains untested.\",\"hypothesis\":\"Muon NS benefits more than Muon Row from the combination of scale 1.25 and long_floor, reversing their reference ranking.\",\"optimizer\":\"muon_ns\",\"lr_scale\":\"1.25\",\"recipe\":\"long_floor\",\"test\":\"Compare against trial 16 to isolate the optimizer change, predicting BPB below 1.4608557.\",\"prediction\":\"better\",\"instruction\":\"Preserve long_floor. If Muon NS wins, test its scale 1.5. Otherwise test Muon Row at scale 1.5 to complete the local learning rate comparison. Avoid further weight decay changes.\"}",
+     "usage": {
+      "input_tokens": 11694,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 216,
+      "reasoning_output_tokens": 20
+     },
+     "seconds": 18.8
+    }
+   ],
+   "reflection": "Trial 18 contradicted the prediction. Lowering the scale from 1.25 to 1.0 increased BPB by 0.0041997 with long_floor fixed. The floor improved BPB at 1.25, but its interaction with higher learning rates remains untested.",
+   "hypothesis": "Muon NS benefits more than Muon Row from the combination of scale 1.25 and long_floor, reversing their reference ranking.",
+   "optimizer": "muon_ns",
+   "lr_scale": "1.25",
+   "recipe": "long_floor",
+   "test": "Compare against trial 16 to isolate the optimizer change, predicting BPB below 1.4608557.",
+   "prediction": "better",
+   "instruction": "Preserve long_floor. If Muon NS wins, test its scale 1.5. Otherwise test Muon Row at scale 1.5 to complete the local learning rate comparison. Avoid further weight decay changes."
+  },
+  {
+   "t": 20,
+   "index": 628,
+   "x": [
+    "muon_row",
+    "1.5",
+    "long_floor"
+   ],
+   "bpb": 1.4664010121170092,
+   "improved": false,
+   "best": 1.4608556853892896,
+   "calls": [
+    {
+     "prompt_sha": "c0231956c0bb0d4fdcbe79679bd69e0fa7cce4c7a89eca773c1ee9611885eae1",
+     "raw": "{\"reflection\":\"Trial 19 missed the prediction. Switching from Muon Row to Muon NS at fixed scale and recipe worsened BPB by 0.0089891. The reference trials cannot isolate how scale and recipe jointly affected this optimizer gap.\",\"hypothesis\":\"With long_floor, increasing Muon Row's scale to 1.5 will worsen BPB, consistent with the reference and full08 comparisons.\",\"optimizer\":\"muon_row\",\"lr_scale\":\"1.5\",\"recipe\":\"long_floor\",\"test\":\"Compare against trial 16 to isolate the scale increase, predicting BPB above 1.4608557.\",\"prediction\":\"worse\",\"instruction\":\"Complete the long_floor scale comparison. Preserve the measured winner among scales 1.0, 1.25 and 1.5. Report the lowest observed development BPB and acknowledge that single runs cannot establish reproducibility.\"}",
+     "usage": {
+      "input_tokens": 11701,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 188,
+      "reasoning_output_tokens": 0
+     },
+     "seconds": 17.44
+    }
+   ],
+   "reflection": "Trial 19 missed the prediction. Switching from Muon Row to Muon NS at fixed scale and recipe worsened BPB by 0.0089891. The reference trials cannot isolate how scale and recipe jointly affected this optimizer gap.",
+   "hypothesis": "With long_floor, increasing Muon Row's scale to 1.5 will worsen BPB, consistent with the reference and full08 comparisons.",
+   "optimizer": "muon_row",
+   "lr_scale": "1.5",
+   "recipe": "long_floor",
+   "test": "Compare against trial 16 to isolate the scale increase, predicting BPB above 1.4608557.",
+   "prediction": "worse",
+   "instruction": "Complete the long_floor scale comparison. Preserve the measured winner among scales 1.0, 1.25 and 1.5. Report the lowest observed development BPB and acknowledge that single runs cannot establish reproducibility."
+  }
+ ],
+ "complete": true
+}

@@ -1,0 +1,57 @@
+{
+  "round": 5,
+  "arm": "fixed",
+  "previous": "99965776e3ca0975d8491562a099d17bd104b5fddddb87e7b3b342059158404f",
+  "parent_round": 0,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "bb82024abde1d68c47239e58c1930b2f59e6556f850efe2bb4e10edbf2e591d8",
+  "reply_sha256": "b6ba933b64b3ea966a771d24a5c007016788e5cb9f0a4dde6281feb27773a892",
+  "agent_seconds": 17.817865596007323,
+  "proposal": {
+    "round": 5,
+    "change": {
+      "context": 2048
+    },
+    "hypothesis": "context length increase to 2048 should help in reducing the development bits per UTF-8 byte (BPB) as a longer context can capture more information and context dependencies, potentially leading to more efficient encoding and thus lower BPB. Previous",
+    "prediction": "lower_bpb"
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 8192,
+    "context": 2048
+  },
+  "steps": 730,
+  "training_seconds": 126.74424226899282,
+  "tokens": 23920640,
+  "model_sha256": "0328d3020a6e77d76a0742dd52e71fe080c27258842297c15420e66e2d1185ff",
+  "model_bytes": 9480530,
+  "code_bytes": 78469,
+  "artifact_bytes": 9558999,
+  "parameters": 11665612,
+  "val_bpb": 1.4826578361418534,
+  "peak_vram_mib": 1582.0478515625,
+  "status": "ok",
+  "elapsed_seconds": 127.31492350299959,
+  "next_policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "checksum": "424d716817295a64a16f72e64e27ce7daffb093767144984d0a4e35d5c4b2072"
+}

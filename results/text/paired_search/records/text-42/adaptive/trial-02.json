@@ -1,0 +1,68 @@
+{
+  "round": 2,
+  "arm": "adaptive",
+  "previous": "d7b0f14123f25a33e4ca0dc39bdffa04ca406ee4ab254aab83c8234d5cb0bde6",
+  "parent_round": 1,
+  "policy": {
+    "version": 0,
+    "route": "open",
+    "stage": "active",
+    "since": 0
+  },
+  "kept": false,
+  "prompt_sha256": "baa3952cc0e1c2ff326e4a1b0bdc7cf2c115a04c26c392974213759ffb578e29",
+  "reply_sha256": "82c178d74d411917fc07031d47b8cbc7ea2d4af84fd43206b068aaff4c603a96",
+  "agent_seconds": 13.233835365012055,
+  "proposal": {
+    "round": 2,
+    "change": {
+      "vocab_size": 4096
+    },
+    "hypothesis": "vocab_size increase to 4096 should help in reducing the development bits per UTF-8 byte (BPB) as a larger but still moderate vocabulary can better represent the text, potentially leading to more efficient encoding and thus lower BPB. The previous jump",
+    "prediction": "lower_bpb",
+    "rule": {
+      "if_kept": "focus:vocab_size",
+      "if_rejected": "broaden"
+    }
+  },
+  "config": {
+    "unique_layers": 6,
+    "repeats": 1,
+    "optimizer": "muon_adamw",
+    "matrix_lr_scale": 1.0,
+    "weight_decay": 0.2,
+    "warmdown": 0.5,
+    "kv_heads": 2,
+    "window_pattern": "SSSL",
+    "mlp": "relu2",
+    "value_gate": "learned",
+    "vocab_size": 4096,
+    "context": 1024
+  },
+  "steps": 730,
+  "training_seconds": 130.57467063399963,
+  "tokens": 23920640,
+  "model_sha256": "f67373bc24093c84f8d0d56f52126aca62a546429b15264e895213df81e09a03",
+  "model_bytes": 6560315,
+  "code_bytes": 78469,
+  "artifact_bytes": 6638784,
+  "parameters": 7995596,
+  "val_bpb": 1.4756129655900492,
+  "peak_vram_mib": 1023.775390625,
+  "status": "ok",
+  "elapsed_seconds": 131.05752533799387,
+  "next_policy": {
+    "version": 1,
+    "route": "broaden",
+    "parent": "open",
+    "stage": "trial",
+    "decision": "try",
+    "branch": "if_rejected",
+    "since": 2,
+    "evidence": [
+      1,
+      2
+    ]
+  },
+  "checksum": "7a9fef4adc8d0c249d7e0f034a25a09deec5a4d61bfabc2108480dce9649ec22"
+}

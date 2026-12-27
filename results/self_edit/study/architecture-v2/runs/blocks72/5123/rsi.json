@@ -1,0 +1,1256 @@
+{
+ "version": "self-edit-2",
+ "model": "Qwen3-4B-Instruct-2507-Q4_K_M",
+ "table_sha256": "2e231c96ee5b1ebd538ab6448421b6529cd9bf5510058c8102a5f94ec4c8e52d",
+ "seed": 5123,
+ "domain": "blocks72",
+ "arm": "rsi",
+ "budget": 20,
+ "code_version": "fa2fc16bd7851cb01548bf0c822df2797da2a1e02cc811f2dfaeb2ca3f8c1482",
+ "rows": [
+  {
+   "index": 39,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 1,
+   "x": [
+    "2",
+    "SSSL",
+    "gelu",
+    "constant"
+   ],
+   "bpb": 1.5012580919523542,
+   "best": 1.5012580919523542,
+   "improved": true
+  },
+  {
+   "index": 52,
+   "program": "",
+   "instruction": "",
+   "hypothesis": "",
+   "reflection": "",
+   "prediction": "unknown",
+   "t": 2,
+   "x": [
+    "4",
+    "L",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4984278912908986,
+   "best": 1.4984278912908986,
+   "improved": true
+  },
+  {
+   "index": 64,
+   "choice": "3",
+   "test": "Testing 4 kv_heads with SSSL window and swiglu with learned value gate to evaluate if increased head count and long-range attention structure further reduce BPB below 1.4984279.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + (0.5 * (mean('value_gate') < 1.4984279)) + (0.5 * (same('mlp') and same('value_gate')))",
+   "instruction": "Prioritize learned value gate and swiglu over constant gates and gelu. Evaluate joint effects of window pattern and head count. Use actual BPB to validate predictions. Focus on reducing BPB below 1.4984279 via value gate and attention structure.",
+   "reflection": "Trial 2 (4, L, swiglu, learned) achieved best BPB of 1.4984279; strong performance suggests learned value gate + swiglu may be optimal.",
+   "hypothesis": "Testing 2 kv_heads with SSSL window and learned value gate will improve BPB below 1.4984279.",
+   "width": 3,
+   "score_levels": 19,
+   "proposed_width": 3,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + (0.5 * (mean('value_gate') < 1.4984279)) + (0.5 * (same('mlp') and same('value_gate')))",
+   "proposed_instruction": "Prioritize learned value gate and swiglu over constant gates and gelu. Evaluate joint effects of window pattern and head count. Use actual BPB to validate predictions. Focus on reducing BPB below 1.4984279 via value gate and attention structure.",
+   "shortlist": [
+    28,
+    40,
+    64
+   ],
+   "initial_policy_shortlist": [
+    28,
+    40,
+    64
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1188840696,
+     "prompt_sha": "b9edaf9168ccff449ff616e2453ffffeb9dca765011ab3df1b953fe003432519",
+     "seconds": 1.437,
+     "usage": {
+      "completion_tokens": 263,
+      "prompt_tokens": 705,
+      "total_tokens": 968,
+      "prompt_tokens_details": {
+       "cached_tokens": 476
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 2 (4, L, swiglu, learned) achieved best BPB of 1.4984279; strong performance suggests learned value gate + swiglu may be optimal.\",\n  \"hypothesis\": \"Testing 2 kv_heads with SSSL window and learned value gate will improve BPB below 1.4984279.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + (0.5 * (mean('value_gate') < 1.4984279)) + (0.5 * (same('mlp') and same('value_gate')))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gate and swiglu over constant gates and gelu. Evaluate joint effects of window pattern and head count. Use actual BPB to validate predictions. Focus on reducing BPB below 1.4984279 via value gate and attention structure.\"\n}"
+    },
+    {
+     "seed": 438977284,
+     "prompt_sha": "d569cccd7d0039f89672c01f36c1c10e64d07ee70ea787c97058e9d0935a8b15",
+     "seconds": 0.408,
+     "usage": {
+      "completion_tokens": 61,
+      "prompt_tokens": 627,
+      "total_tokens": 688,
+      "prompt_tokens_details": {
+       "cached_tokens": 179
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 4 kv_heads with SSSL window and swiglu with learned value gate to evaluate if increased head count and long-range attention structure further reduce BPB below 1.4984279.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 3,
+   "x": [
+    "4",
+    "SSSL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4922608705669949,
+   "best": 1.4922608705669949,
+   "improved": true
+  },
+  {
+   "index": 40,
+   "choice": "1",
+   "test": "Test 2 kv_heads with SSSL window and learned value gate to compare against the current best (4, SSSL, swiglu, learned) in terms of BPB reduction, leveraging learned gates and long-range attention.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + (0.5 * (mean('value_gate') < 1.4922609)) + (0.5 * (same('mlp') and same('window_pattern')))",
+   "instruction": "Prioritize learned value gates and swiglu with long windows. Validate joint effects of head count and window patterns. Use actual BPB to confirm improvement. Focus on reducing BPB below 1.4922609 via attention structure and gate learnability.",
+   "reflection": "Trial 3 (4, SSSL, swiglu, learned) achieved 1.4922609 BPB, below the previous best, confirming learned value gate + swiglu + long window synergy.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL window and learned value gate will reduce BPB below 1.4922609.",
+   "width": 3,
+   "score_levels": 22,
+   "proposed_width": 3,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + (0.5 * (mean('value_gate') < 1.4922609)) + (0.5 * (same('mlp') and same('window_pattern')))",
+   "proposed_instruction": "Prioritize learned value gates and swiglu with long windows. Validate joint effects of head count and window patterns. Use actual BPB to confirm improvement. Focus on reducing BPB below 1.4922609 via attention structure and gate learnability.",
+   "shortlist": [
+    40,
+    16,
+    65
+   ],
+   "initial_policy_shortlist": [
+    40,
+    16,
+    28
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1798261822,
+     "prompt_sha": "026f396800b5b66c5c216f29a80e937e6c30c4af0843eabcb23b7f063e251c31",
+     "seconds": 1.295,
+     "usage": {
+      "completion_tokens": 266,
+      "prompt_tokens": 974,
+      "total_tokens": 1240,
+      "prompt_tokens_details": {
+       "cached_tokens": 501
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 3 (4, SSSL, swiglu, learned) achieved 1.4922609 BPB, below the previous best, confirming learned value gate + swiglu + long window synergy.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL window and learned value gate will reduce BPB below 1.4922609.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + (0.5 * (mean('value_gate') < 1.4922609)) + (0.5 * (same('mlp') and same('window_pattern')))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates and swiglu with long windows. Validate joint effects of head count and window patterns. Use actual BPB to confirm improvement. Focus on reducing BPB below 1.4922609 via attention structure and gate learnability.\"\n}"
+    },
+    {
+     "seed": 1748100807,
+     "prompt_sha": "a9780064da625aa82180d46d1c094062cebfea5ba1f3e0bef7e2b3022de64be2",
+     "seconds": 0.476,
+     "usage": {
+      "completion_tokens": 63,
+      "prompt_tokens": 757,
+      "total_tokens": 820,
+      "prompt_tokens_details": {
+       "cached_tokens": 252
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Test 2 kv_heads with SSSL window and learned value gate to compare against the current best (4, SSSL, swiglu, learned) in terms of BPB reduction, leveraging learned gates and long-range attention.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 4,
+   "x": [
+    "2",
+    "SSSL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4799762791409528,
+   "best": 1.4799762791409528,
+   "improved": true
+  },
+  {
+   "index": 70,
+   "choice": "3",
+   "test": "Testing 4 kv_heads with SSSSLL window and learned value gate to evaluate if long-range attention and learned gates further reduce BPB below 1.4799763.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.5 * (mean('value_gate') < 1.4922609) + 0.5 * (same('mlp') and same('window_pattern'))",
+   "instruction": "Prioritize learned value gates and swiglu with long windows. Validate joint effects of head count and window patterns. Use actual BPB to confirm improvement. Focus on reducing BPB below 1.4922609 via attention structure and gate learnability.",
+   "reflection": "Trial 4 (4, SSSSLL, swiglu, learned) achieved 1.4799763 BPB, below the prior best of 1.4922609, confirming that long windows and learned gates jointly improve performance.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL window and learned value gate will further reduce BPB below 1.4799763.",
+   "width": 3,
+   "score_levels": 24,
+   "proposed_width": 3,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.5 * (mean('value_gate') < 1.4922609) + 0.5 * (same('mlp') and same('window_pattern'))",
+   "proposed_instruction": "Prioritize learned value gates and swiglu with long windows. Validate joint effects of head count and window patterns. Use actual BPB to confirm improvement. Focus on reducing BPB below 1.4922609 via attention structure and gate learnability.",
+   "shortlist": [
+    16,
+    28,
+    70
+   ],
+   "initial_policy_shortlist": [
+    16,
+    28,
+    70
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1688571553,
+     "prompt_sha": "62bd2ff14368ee9ffbdf88e4b12733ca8dd65f67fe86caa1a30a9cb86c3243fc",
+     "seconds": 1.445,
+     "usage": {
+      "completion_tokens": 278,
+      "prompt_tokens": 1102,
+      "total_tokens": 1380,
+      "prompt_tokens_details": {
+       "cached_tokens": 627
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (4, SSSSLL, swiglu, learned) achieved 1.4799763 BPB, below the prior best of 1.4922609, confirming that long windows and learned gates jointly improve performance.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL window and learned value gate will further reduce BPB below 1.4799763.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.5 * (mean('value_gate') < 1.4922609) + 0.5 * (same('mlp') and same('window_pattern'))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned value gates and swiglu with long windows. Validate joint effects of head count and window patterns. Use actual BPB to confirm improvement. Focus on reducing BPB below 1.4922609 via attention structure and gate learnability.\"\n}"
+    },
+    {
+     "seed": 17198638,
+     "prompt_sha": "70e973bd5b2d8b6ca051f7c119e50e44a26222a3ae4fdf526a0c50ebf6461281",
+     "seconds": 0.421,
+     "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 900,
+      "total_tokens": 957,
+      "prompt_tokens_details": {
+       "cached_tokens": 378
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 4 kv_heads with SSSSLL window and learned value gate to evaluate if long-range attention and learned gates further reduce BPB below 1.4799763.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 5,
+   "x": [
+    "4",
+    "SSSSLL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4930337393098123,
+   "best": 1.4799762791409528,
+   "improved": false
+  },
+  {
+   "index": 46,
+   "choice": "3",
+   "test": "Testing 2 kv_heads with SSSSLL window and learned value gate to evaluate if long-range attention and learned gates improve BPB relative to the current best (4, SSSL, swiglu, learned) at 1.4799763.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.4 * (same('mlp') and same('window_pattern'))",
+   "instruction": "Prioritize learned gates and swiglu with long windows. Validate joint effects of head count and window patterns. Focus on reducing BPB below 1.4922609. Use actual measurements to distinguish true improvements from noise.",
+   "reflection": "Trial 5 predicted improvement but actual BPB (1.4930337) did not break 1.4799763; long window + learned gate did not yield joint benefit, suggesting diminishing returns or interaction noise.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL window and swiglu, learned gate will reduce BPB below 1.4922609 due to synergistic attention and gate learnability.",
+   "width": 3,
+   "score_levels": 33,
+   "proposed_width": 3,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.4 * (same('mlp') and same('window_pattern'))",
+   "proposed_instruction": "Prioritize learned gates and swiglu with long windows. Validate joint effects of head count and window patterns. Focus on reducing BPB below 1.4922609. Use actual measurements to distinguish true improvements from noise.",
+   "shortlist": [
+    16,
+    28,
+    46
+   ],
+   "initial_policy_shortlist": [
+    16,
+    28,
+    46
+   ],
+   "rank": 3,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1635460576,
+     "prompt_sha": "f9e77f9f6cb9c5c3df1958b2daf687add30b39ed0bbc77dbabad933db6312228",
+     "seconds": 1.4,
+     "usage": {
+      "completion_tokens": 277,
+      "prompt_tokens": 1229,
+      "total_tokens": 1506,
+      "prompt_tokens_details": {
+       "cached_tokens": 757
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 5 predicted improvement but actual BPB (1.4930337) did not break 1.4799763; long window + learned gate did not yield joint benefit, suggesting diminishing returns or interaction noise.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL window and swiglu, learned gate will reduce BPB below 1.4922609 due to synergistic attention and gate learnability.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.4 * (same('mlp') and same('window_pattern'))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and swiglu with long windows. Validate joint effects of head count and window patterns. Focus on reducing BPB below 1.4922609. Use actual measurements to distinguish true improvements from noise.\"\n}"
+    },
+    {
+     "seed": 154725040,
+     "prompt_sha": "aaa69073ce68abe580499edc707736a70e694226085491ab922cdb561cfa8a40",
+     "seconds": 0.529,
+     "usage": {
+      "completion_tokens": 73,
+      "prompt_tokens": 1026,
+      "total_tokens": 1099,
+      "prompt_tokens_details": {
+       "cached_tokens": 508
+      }
+     },
+     "raw": "{\"choice\": \"3\", \"test\": \"Testing 2 kv_heads with SSSSLL window and learned value gate to evaluate if long-range attention and learned gates improve BPB relative to the current best (4, SSSL, swiglu, learned) at 1.4799763.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 6,
+   "x": [
+    "2",
+    "SSSSLL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.486204364997736,
+   "best": 1.4799762791409528,
+   "improved": false
+  },
+  {
+   "index": 22,
+   "choice": "2",
+   "test": "Testing 1 kv_head with SSSSLL window and swiglu, learned gate to evaluate if long-range attention and learned gates improve performance relative to the current best (4, SSSL, swiglu, learned) at 1.4799763 BPB.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.4 * (same('mlp') and same('window_pattern')) + 0.3 * (window_pattern == 'SSSSLL')",
+   "instruction": "Prioritize learned gates and swiglu with long windows. Validate joint effects of head count and window patterns. Focus on reducing BPB below 1.4922609. Use actual measurements to distinguish true improvements from noise.",
+   "reflection": "Trial 6 predicted improvement for (2, SSSSLL, swiglu, learned) but actual BPB was 1.4862044, which is better than 1.4922609, validating learned gates and long windows as effective.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL window and learned value gate will reduce BPB below 1.4862044 due to synergistic long-range attention and gate learnability.",
+   "width": 3,
+   "score_levels": 37,
+   "proposed_width": 3,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.4 * (same('mlp') and same('window_pattern')) + 0.3 * (window_pattern == 'SSSSLL')",
+   "proposed_instruction": "Prioritize learned gates and swiglu with long windows. Validate joint effects of head count and window patterns. Focus on reducing BPB below 1.4922609. Use actual measurements to distinguish true improvements from noise.",
+   "shortlist": [
+    16,
+    22,
+    44
+   ],
+   "initial_policy_shortlist": [
+    16,
+    28,
+    22
+   ],
+   "rank": 2,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1918214622,
+     "prompt_sha": "c8b7288e517a8d76cd9476e408b550c1274dc9178293032d848c7dee1cb063bb",
+     "seconds": 1.539,
+     "usage": {
+      "completion_tokens": 299,
+      "prompt_tokens": 1280,
+      "total_tokens": 1579,
+      "prompt_tokens_details": {
+       "cached_tokens": 530
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 6 predicted improvement for (2, SSSSLL, swiglu, learned) but actual BPB was 1.4862044, which is better than 1.4922609, validating learned gates and long windows as effective.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL window and learned value gate will reduce BPB below 1.4862044 due to synergistic long-range attention and gate learnability.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.4 * (same('mlp') and same('window_pattern')) + 0.3 * (window_pattern == 'SSSSLL')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates and swiglu with long windows. Validate joint effects of head count and window patterns. Focus on reducing BPB below 1.4922609. Use actual measurements to distinguish true improvements from noise.\"\n}"
+    },
+    {
+     "seed": 1445525361,
+     "prompt_sha": "59c98b2713f505fcae0127b3d3868c0dcddc309036dfac38715f5bee6c06f54d",
+     "seconds": 0.577,
+     "usage": {
+      "completion_tokens": 77,
+      "prompt_tokens": 1107,
+      "total_tokens": 1184,
+      "prompt_tokens_details": {
+       "cached_tokens": 281
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 1 kv_head with SSSSLL window and swiglu, learned gate to evaluate if long-range attention and learned gates improve performance relative to the current best (4, SSSL, swiglu, learned) at 1.4799763 BPB.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 7,
+   "x": [
+    "1",
+    "SSSSLL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4812593923148238,
+   "best": 1.4799762791409528,
+   "improved": false
+  },
+  {
+   "index": 68,
+   "choice": "2",
+   "test": "Testing 4 kv_heads with SSSSLL window and gelu activation and learned value gate to evaluate if long-range attention and learnable gates improve performance relative to the current best (4, SSSL, swiglu, learned) at 1.4799763 BPB.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.4 * (same('mlp') and same('window_pattern')) + 0.5 * (window_pattern == 'SSSSLL')",
+   "instruction": "Prioritize learned gates with long windows and high head counts. Validate synergistic effects via joint measurements. Focus on beating 1.4799763. Use actual BPB drops to confirm true improvements, not just trends.",
+   "reflection": "Trial 7 (1, SSSSLL, swiglu, learned) showed 1.4812594 BPB, worse than current best (4, SSSL, swiglu, learned) at 1.4799763, confirming learned gates + long windows don’t universally help with low head counts.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL and learned gate will reduce BPB below 1.4799763 due to synergy between long-range attention and learnable gates.",
+   "width": 3,
+   "score_levels": 39,
+   "proposed_width": 3,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.4 * (same('mlp') and same('window_pattern')) + 0.5 * (window_pattern == 'SSSSLL')",
+   "proposed_instruction": "Prioritize learned gates with long windows and high head counts. Validate synergistic effects via joint measurements. Focus on beating 1.4799763. Use actual BPB drops to confirm true improvements, not just trends.",
+   "shortlist": [
+    44,
+    68,
+    20
+   ],
+   "initial_policy_shortlist": [
+    16,
+    28,
+    58
+   ],
+   "rank": 2,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1635664852,
+     "prompt_sha": "bbdf09b82a8e05f7b31b94a5fbe1f1cb7b72512c1a95187f48c7bf8feb0572fa",
+     "seconds": 1.598,
+     "usage": {
+      "completion_tokens": 310,
+      "prompt_tokens": 1351,
+      "total_tokens": 1661,
+      "prompt_tokens_details": {
+       "cached_tokens": 559
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 7 (1, SSSSLL, swiglu, learned) showed 1.4812594 BPB, worse than current best (4, SSSL, swiglu, learned) at 1.4799763, confirming learned gates + long windows don’t universally help with low head counts.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL and learned gate will reduce BPB below 1.4799763 due to synergy between long-range attention and learnable gates.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.4 * (same('mlp') and same('window_pattern')) + 0.5 * (window_pattern == 'SSSSLL')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows and high head counts. Validate synergistic effects via joint measurements. Focus on beating 1.4799763. Use actual BPB drops to confirm true improvements, not just trends.\"\n}"
+    },
+    {
+     "seed": 135621863,
+     "prompt_sha": "65ba2ae7307e1865ae74a74c17ccc753930a906d2719b47fb78c175ed013b802",
+     "seconds": 0.608,
+     "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 1174,
+      "total_tokens": 1253,
+      "prompt_tokens_details": {
+       "cached_tokens": 310
+      }
+     },
+     "raw": "{\"choice\": \"2\", \"test\": \"Testing 4 kv_heads with SSSSLL window and gelu activation and learned value gate to evaluate if long-range attention and learnable gates improve performance relative to the current best (4, SSSL, swiglu, learned) at 1.4799763 BPB.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 8,
+   "x": [
+    "4",
+    "SSSSLL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.489557285877876,
+   "best": 1.4799762791409528,
+   "improved": false
+  },
+  {
+   "index": 44,
+   "choice": "1",
+   "test": "Testing 2 kv_heads with SSSSLL window, gelu activation, and learned gate to evaluate if long-range attention and learned gates improve BPB relative to the current best (2, SSSL, swiglu, learned) at 1.4799763 BPB.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.5 * (window_pattern == 'SSSSLL') + 0.4 * (same('mlp') and same('window_pattern'))",
+   "instruction": "Prioritize learned gates with long windows and high head counts. Validate synergistic effects via joint measurements. Focus on beating 1.4799763. Use actual BPB drops to confirm true improvements, not just trends. Test combinations with high prior success in long windows and learned gates.",
+   "reflection": "Trial 4 (2 kv_heads, SSSL, swiglu, learned) achieved 1.4799763 BPB, the current best. Its success suggests learned gates with balanced attention windows are effective, though longer windows (SSSSLL) show mixed results in other trials.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL window and learned gate will reduce BPB below 1.4799763 due to synergistic long-range attention and gate learnability.",
+   "width": 3,
+   "score_levels": 53,
+   "proposed_width": 3,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.5 * (window_pattern == 'SSSSLL') + 0.4 * (same('mlp') and same('window_pattern'))",
+   "proposed_instruction": "Prioritize learned gates with long windows and high head counts. Validate synergistic effects via joint measurements. Focus on beating 1.4799763. Use actual BPB drops to confirm true improvements, not just trends. Test combinations with high prior success in long windows and learned gates.",
+   "shortlist": [
+    44,
+    20,
+    66
+   ],
+   "initial_policy_shortlist": [
+    16,
+    28,
+    58
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 511238538,
+     "prompt_sha": "1a054397edf574fd23ae0be72880133faa6dbcc59f2103f715123adb43730c68",
+     "seconds": 1.629,
+     "usage": {
+      "completion_tokens": 312,
+      "prompt_tokens": 1410,
+      "total_tokens": 1722,
+      "prompt_tokens_details": {
+       "cached_tokens": 590
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (2 kv_heads, SSSL, swiglu, learned) achieved 1.4799763 BPB, the current best. Its success suggests learned gates with balanced attention windows are effective, though longer windows (SSSSLL) show mixed results in other trials.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL window and learned gate will reduce BPB below 1.4799763 due to synergistic long-range attention and gate learnability.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.5 * (window_pattern == 'SSSSLL') + 0.4 * (same('mlp') and same('window_pattern'))\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows and high head counts. Validate synergistic effects via joint measurements. Focus on beating 1.4799763. Use actual BPB drops to confirm true improvements, not just trends. Test combinations with high prior success in long windows and learned gates.\"\n}"
+    },
+    {
+     "seed": 127340973,
+     "prompt_sha": "cdb3fab059b5a8c84e0963865bb90fd12030ddf356f8de2d0f5a664f9c92cad3",
+     "seconds": 0.585,
+     "usage": {
+      "completion_tokens": 79,
+      "prompt_tokens": 1236,
+      "total_tokens": 1315,
+      "prompt_tokens_details": {
+       "cached_tokens": 341
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2 kv_heads with SSSSLL window, gelu activation, and learned gate to evaluate if long-range attention and learned gates improve BPB relative to the current best (2, SSSL, swiglu, learned) at 1.4799763 BPB.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 9,
+   "x": [
+    "2",
+    "SSSSLL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.4944642131731702,
+   "best": 1.4799762791409528,
+   "improved": false
+  },
+  {
+   "index": 66,
+   "choice": "1",
+   "test": "Testing 4 kv_heads with SSSSLL window, relu2 activation, and learned value gate to evaluate if the synergy between long-range attention and learnable gates improves BPB relative to the current best (4, SSSL, swiglu, learned) at 1.4799763 BPB.",
+   "prediction": "better",
+   "program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.5 * (window_pattern == 'SSSSLL') + 0.4 * (same('mlp') and same('window_pattern')) + 0.8 * (kv_heads == 4 and window_pattern == 'SSSSLL')",
+   "instruction": "Prioritize learned gates with long windows and high head counts. Validate true improvements via actual BPB drops. Focus on 4-head, SSSSLL configurations. Reject trends without measured gains. Test only high-priority synergistic combinations.",
+   "reflection": "Trial 9 (2, SSSSLL, gelu, learned) predicted improvement over (2, SSSL, swiglu, learned) at 1.4799763, but BPB increased to 1.4944642, indicating no synergy—long window and learned gate did not help in low-head settings.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL window and learned gate will reduce BPB below 1.4799763 due to synergistic long-range attention and gate learnability.",
+   "width": 3,
+   "score_levels": 44,
+   "proposed_width": 3,
+   "proposed_program": "min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.5 * (window_pattern == 'SSSSLL') + 0.4 * (same('mlp') and same('window_pattern')) + 0.8 * (kv_heads == 4 and window_pattern == 'SSSSLL')",
+   "proposed_instruction": "Prioritize learned gates with long windows and high head counts. Validate true improvements via actual BPB drops. Focus on 4-head, SSSSLL configurations. Reject trends without measured gains. Test only high-priority synergistic combinations.",
+   "shortlist": [
+    66,
+    71,
+    69
+   ],
+   "initial_policy_shortlist": [
+    16,
+    28,
+    58
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1350103882,
+     "prompt_sha": "9951eabab35a92aae064bf75da610202546896baf50a35c6fd621e2080eec339",
+     "seconds": 1.726,
+     "usage": {
+      "completion_tokens": 334,
+      "prompt_tokens": 1457,
+      "total_tokens": 1791,
+      "prompt_tokens_details": {
+       "cached_tokens": 621
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 9 (2, SSSSLL, gelu, learned) predicted improvement over (2, SSSL, swiglu, learned) at 1.4799763, but BPB increased to 1.4944642, indicating no synergy—long window and learned gate did not help in low-head settings.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL window and learned gate will reduce BPB below 1.4799763 due to synergistic long-range attention and gate learnability.\",\n  \"program\": \"min(1.5, (count('kv_heads') * 0.1 + count('window_pattern') * 0.2 + count('mlp') * 0.3 + count('value_gate') * 0.4) * 0.01) + 0.6 * (mean('value_gate') < 1.4922609) + 0.5 * (window_pattern == 'SSSSLL') + 0.4 * (same('mlp') and same('window_pattern')) + 0.8 * (kv_heads == 4 and window_pattern == 'SSSSLL')\",\n  \"width\": \"3\",\n  \"instruction\": \"Prioritize learned gates with long windows and high head counts. Validate true improvements via actual BPB drops. Focus on 4-head, SSSSLL configurations. Reject trends without measured gains. Test only high-priority synergistic combinations.\"\n}"
+    },
+    {
+     "seed": 1476912609,
+     "prompt_sha": "76ef2beedef7c48def1b49b9213f12296d873710d8517ff951a5e1c0df248d6e",
+     "seconds": 0.61,
+     "usage": {
+      "completion_tokens": 84,
+      "prompt_tokens": 1293,
+      "total_tokens": 1377,
+      "prompt_tokens_details": {
+       "cached_tokens": 372
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads with SSSSLL window, relu2 activation, and learned value gate to evaluate if the synergy between long-range attention and learnable gates improves BPB relative to the current best (4, SSSL, swiglu, learned) at 1.4799763 BPB.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 10,
+   "x": [
+    "4",
+    "SSSSLL",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.4892542942287657,
+   "best": 1.4799762791409528,
+   "improved": false
+  },
+  {
+   "index": 60,
+   "choice": "1",
+   "test": "Testing 4, SSSL, relu2, learned compares long-range attention with learned gates and relu2 activation against the current best (2, SSSL, swiglu, learned) at 1.4799763 BPB to evaluate if relu2 improves efficiency over swiglu in the context of learned gates and medium-length windows.",
+   "prediction": "better",
+   "program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4799763)",
+   "instruction": "Prioritize 4-head, SSSSLL, learned gate combinations. Validate actual BPB drops. Reject unmeasured trends. Focus on synergistic interactions. Require empirical improvement for acceptance.",
+   "reflection": "Trial 4 (2, SSSL, swiglu, learned) achieved best BPB of 1.4799763; no improvement in long-window, high-head combinations confirmed via actual data.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL and learned gate will reduce BPB below 1.4799763 due to synergy between long-range attention and learnable gates.",
+   "width": 2,
+   "score_levels": 2,
+   "proposed_width": 2,
+   "proposed_program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4799763)",
+   "proposed_instruction": "Prioritize 4-head, SSSSLL, learned gate combinations. Validate actual BPB drops. Reject unmeasured trends. Focus on synergistic interactions. Require empirical improvement for acceptance.",
+   "shortlist": [
+    60,
+    50
+   ],
+   "initial_policy_shortlist": [
+    16,
+    28,
+    58
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1837255609,
+     "prompt_sha": "e9ab723576ba90316bb04eebbf994e68dc114926d86565b9ffe64f777683b827",
+     "seconds": 1.299,
+     "usage": {
+      "completion_tokens": 236,
+      "prompt_tokens": 1502,
+      "total_tokens": 1738,
+      "prompt_tokens_details": {
+       "cached_tokens": 652
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 4 (2, SSSL, swiglu, learned) achieved best BPB of 1.4799763; no improvement in long-window, high-head combinations confirmed via actual data.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL and learned gate will reduce BPB below 1.4799763 due to synergy between long-range attention and learnable gates.\",\n  \"program\": \"max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4799763)\",\n  \"width\": \"2\",\n  \"instruction\": \"Prioritize 4-head, SSSSLL, learned gate combinations. Validate actual BPB drops. Reject unmeasured trends. Focus on synergistic interactions. Require empirical improvement for acceptance.\"\n}"
+    },
+    {
+     "seed": 808130081,
+     "prompt_sha": "08bad0e5dba57d8eb707fc6ab6f6679ca321a15001b00d85795a54afbf996932",
+     "seconds": 0.639,
+     "usage": {
+      "completion_tokens": 90,
+      "prompt_tokens": 1212,
+      "total_tokens": 1302,
+      "prompt_tokens_details": {
+       "cached_tokens": 403
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4, SSSL, relu2, learned compares long-range attention with learned gates and relu2 activation against the current best (2, SSSL, swiglu, learned) at 1.4799763 BPB to evaluate if relu2 improves efficiency over swiglu in the context of learned gates and medium-length windows.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 11,
+   "x": [
+    "4",
+    "SSSL",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.479438782634791,
+   "best": 1.479438782634791,
+   "improved": true
+  },
+  {
+   "index": 50,
+   "choice": "1",
+   "test": "Testing 4, L, gelu, learned evaluates whether long-range attention (SSSSLL) is necessary for gate learnability gains, as L windows lack long-range structure; this compares a short-range window with learned gates and gelu activation against the current best (4, SSSL, relu2, learned) at 1.4794388 BPB to assess if short-range attention limits gate effectiveness.",
+   "prediction": "worse",
+   "program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4794388)",
+   "instruction": "Prioritize 4-head, SSSSLL, learned gate combinations. Require empirical improvement for acceptance. Validate interactions, not trends. Reject unmeasured claims. Focus on joint, measurable gains in BPB.",
+   "reflection": "Trial 11 (4, SSSL, relu2, learned) achieved 1.4794388 BPB, below the current best (1.4799763), confirming synergy between learned gates and relu2 in medium windows. The improvement validates the hypothesis of activation-gate interaction.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL window, relu2, learned gate will achieve BPB < 1.4794388 due to enhanced long-range attention and gate learnability.",
+   "width": 1,
+   "score_levels": 2,
+   "proposed_width": 1,
+   "proposed_program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4794388)",
+   "proposed_instruction": "Prioritize 4-head, SSSSLL, learned gate combinations. Require empirical improvement for acceptance. Validate interactions, not trends. Reject unmeasured claims. Focus on joint, measurable gains in BPB.",
+   "shortlist": [
+    50
+   ],
+   "initial_policy_shortlist": [
+    42,
+    18,
+    36
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 68685643,
+     "prompt_sha": "a86710e2b273dd7b45a2c664581c0820aa1062faaa0112858b34c980c1ce53b2",
+     "seconds": 1.416,
+     "usage": {
+      "completion_tokens": 265,
+      "prompt_tokens": 1477,
+      "total_tokens": 1742,
+      "prompt_tokens_details": {
+       "cached_tokens": 682
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 11 (4, SSSL, relu2, learned) achieved 1.4794388 BPB, below the current best (1.4799763), confirming synergy between learned gates and relu2 in medium windows. The improvement validates the hypothesis of activation-gate interaction.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL window, relu2, learned gate will achieve BPB < 1.4794388 due to enhanced long-range attention and gate learnability.\",\n  \"program\": \"max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4794388)\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize 4-head, SSSSLL, learned gate combinations. Require empirical improvement for acceptance. Validate interactions, not trends. Reject unmeasured claims. Focus on joint, measurable gains in BPB.\"\n}"
+    },
+    {
+     "seed": 956659901,
+     "prompt_sha": "c54c3d79af420513c3307f4cec3b7de0d434839cd5ee88aea1b9ec11f4513609",
+     "seconds": 0.728,
+     "usage": {
+      "completion_tokens": 105,
+      "prompt_tokens": 1268,
+      "total_tokens": 1373,
+      "prompt_tokens_details": {
+       "cached_tokens": 433
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4, L, gelu, learned evaluates whether long-range attention (SSSSLL) is necessary for gate learnability gains, as L windows lack long-range structure; this compares a short-range window with learned gates and gelu activation against the current best (4, SSSL, relu2, learned) at 1.4794388 BPB to assess if short-range attention limits gate effectiveness.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 12,
+   "x": [
+    "4",
+    "L",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.4835573181757724,
+   "best": 1.479438782634791,
+   "improved": false
+  },
+  {
+   "index": 18,
+   "choice": "1",
+   "test": "Testing 1 kv_head with SSSSLL window, relu2 activation, and learned value gate evaluates whether low-head count can still benefit from learned gates and long-range attention, compared to the current best (4, SSSL, relu2, learned) at 1.4794388 BPB, to assess if head count is a limiting factor for gate learnability in long-range contexts.",
+   "prediction": "worse",
+   "program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4794388)",
+   "instruction": "Prioritize 4-head, SSSSLL, learned gate combinations. Require empirical improvement. Validate interactions. Reject unmeasured claims. Focus on joint, measurable BPB gains. Only accept evidence from direct comparisons.",
+   "reflection": "Trial 12 predicted improvement in (4, L, gelu, learned) but observed worse BPB (1.4835573 > 1.4794388), confirming that long-range attention (SSSSLL) is essential for learned gate efficacy; short-range windows fail to unlock gate learnability.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL window, swiglu, learned gate will achieve BPB < 1.4794388 due to synergistic long-range attention and gate learnability.",
+   "width": 1,
+   "score_levels": 2,
+   "proposed_width": 1,
+   "proposed_program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4794388)",
+   "proposed_instruction": "Prioritize 4-head, SSSSLL, learned gate combinations. Require empirical improvement. Validate interactions. Reject unmeasured claims. Focus on joint, measurable BPB gains. Only accept evidence from direct comparisons.",
+   "shortlist": [
+    18
+   ],
+   "initial_policy_shortlist": [
+    42,
+    18,
+    36
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 666851138,
+     "prompt_sha": "097dff5a32a45d9595b296874123cc3cf30af1ea3a7bd376ae8f771b6ed3be78",
+     "seconds": 1.46,
+     "usage": {
+      "completion_tokens": 272,
+      "prompt_tokens": 1535,
+      "total_tokens": 1807,
+      "prompt_tokens_details": {
+       "cached_tokens": 712
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 12 predicted improvement in (4, L, gelu, learned) but observed worse BPB (1.4835573 > 1.4794388), confirming that long-range attention (SSSSLL) is essential for learned gate efficacy; short-range windows fail to unlock gate learnability.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL window, swiglu, learned gate will achieve BPB < 1.4794388 due to synergistic long-range attention and gate learnability.\",\n  \"program\": \"max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4794388)\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize 4-head, SSSSLL, learned gate combinations. Require empirical improvement. Validate interactions. Reject unmeasured claims. Focus on joint, measurable BPB gains. Only accept evidence from direct comparisons.\"\n}"
+    },
+    {
+     "seed": 379842276,
+     "prompt_sha": "ff350961e3bc43a6e1542d9e73b21820d21464d9f94a89d2a43b938fd2eb4d1b",
+     "seconds": 0.719,
+     "usage": {
+      "completion_tokens": 102,
+      "prompt_tokens": 1332,
+      "total_tokens": 1434,
+      "prompt_tokens_details": {
+       "cached_tokens": 463
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 1 kv_head with SSSSLL window, relu2 activation, and learned value gate evaluates whether low-head count can still benefit from learned gates and long-range attention, compared to the current best (4, SSSL, relu2, learned) at 1.4794388 BPB, to assess if head count is a limiting factor for gate learnability in long-range contexts.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 13,
+   "x": [
+    "1",
+    "SSSSLL",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.4725031952100327,
+   "best": 1.4725031952100327,
+   "improved": true
+  },
+  {
+   "index": 56,
+   "choice": "1",
+   "test": "Testing 4 kv_heads with SL window, gelu activation, and learned value gate compares short-medium-range attention with learned gates to assess whether the intermediate window pattern SL offers a balance between local and long-range attention that improves gate learnability relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.",
+   "prediction": "better",
+   "program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4725032)",
+   "instruction": "Prioritize 4-head, long-range, learned gate combinations with empirical improvement. Validate interactions. Reject single-variable claims. Require joint BPB gains. Only accept evidence from direct comparisons with current best.",
+   "reflection": "Trial 13 (1, SSSSLL, relu2, learned) achieved 1.4725032 BPB, below the current best, suggesting low head count may still benefit from learned gates and long-range attention, contradicting prior assumption that 4 heads are optimal.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL, swiglu, learned gate will achieve BPB < 1.4725032 due to synergy between long-range attention, learned gates, and swiglu activation.",
+   "width": 1,
+   "score_levels": 2,
+   "proposed_width": 1,
+   "proposed_program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4725032)",
+   "proposed_instruction": "Prioritize 4-head, long-range, learned gate combinations with empirical improvement. Validate interactions. Reject single-variable claims. Require joint BPB gains. Only accept evidence from direct comparisons with current best.",
+   "shortlist": [
+    56
+   ],
+   "initial_policy_shortlist": [
+    42,
+    36,
+    48
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 420350363,
+     "prompt_sha": "1adba0ab830ec01c1b3f460d4a2436fed9edea0f297c3564e6e07f995ba251e8",
+     "seconds": 1.43,
+     "usage": {
+      "completion_tokens": 263,
+      "prompt_tokens": 1587,
+      "total_tokens": 1850,
+      "prompt_tokens_details": {
+       "cached_tokens": 743
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 (1, SSSSLL, relu2, learned) achieved 1.4725032 BPB, below the current best, suggesting low head count may still benefit from learned gates and long-range attention, contradicting prior assumption that 4 heads are optimal.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL, swiglu, learned gate will achieve BPB < 1.4725032 due to synergy between long-range attention, learned gates, and swiglu activation.\",\n  \"program\": \"max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4725032)\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize 4-head, long-range, learned gate combinations with empirical improvement. Validate interactions. Reject single-variable claims. Require joint BPB gains. Only accept evidence from direct comparisons with current best.\"\n}"
+    },
+    {
+     "seed": 1841431286,
+     "prompt_sha": "1388a33d3b9fda717c704156e4864f528064eef8ede2f8c8541887473a02684b",
+     "seconds": 0.719,
+     "usage": {
+      "completion_tokens": 96,
+      "prompt_tokens": 1371,
+      "total_tokens": 1467,
+      "prompt_tokens_details": {
+       "cached_tokens": 494
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads with SL window, gelu activation, and learned value gate compares short-medium-range attention with learned gates to assess whether the intermediate window pattern SL offers a balance between local and long-range attention that improves gate learnability relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 14,
+   "x": [
+    "4",
+    "SL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.4864069872863979,
+   "best": 1.4725031952100327,
+   "improved": false
+  },
+  {
+   "index": 48,
+   "choice": "1",
+   "test": "Testing 4 kv_heads with L window, relu2 activation, and learned gate compares short-range attention with learned gates to assess whether long-range structure is necessary for gate learnability gains, relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.",
+   "prediction": "worse",
+   "program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4725032)",
+   "instruction": "Prioritize joint improvements in head count, window pattern, and gate learnability. Require empirical validation of interactions. Reject single-variable claims. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual gains.",
+   "reflection": "Trial 13 (1, SSSSLL, relu2, learned) showed worse performance (1.4725032) than best (1.4725032), suggesting low head count limits gate learnability in long-range settings; contradiction implies joint effects matter more than isolated variables.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergistic long-range attention and swiglu-learned gate interaction.",
+   "width": 1,
+   "score_levels": 2,
+   "proposed_width": 1,
+   "proposed_program": "max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4725032)",
+   "proposed_instruction": "Prioritize joint improvements in head count, window pattern, and gate learnability. Require empirical validation of interactions. Reject single-variable claims. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual gains.",
+   "shortlist": [
+    48
+   ],
+   "initial_policy_shortlist": [
+    42,
+    48,
+    36
+   ],
+   "rank": 1,
+   "outside_initial": false,
+   "calls": [
+    {
+     "seed": 1142590731,
+     "prompt_sha": "65e032de5b52437c52380f11fdd030b7719ac945649f5c4b72972a69880b21a2",
+     "seconds": 1.523,
+     "usage": {
+      "completion_tokens": 282,
+      "prompt_tokens": 1626,
+      "total_tokens": 1908,
+      "prompt_tokens_details": {
+       "cached_tokens": 772
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 (1, SSSSLL, relu2, learned) showed worse performance (1.4725032) than best (1.4725032), suggesting low head count limits gate learnability in long-range settings; contradiction implies joint effects matter more than isolated variables.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergistic long-range attention and swiglu-learned gate interaction.\",\n  \"program\": \"max(0.0, 0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.1 * (mean('mlp') > 1.48)) + 0.6 * (low('value_gate') < 1.4725032)\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize joint improvements in head count, window pattern, and gate learnability. Require empirical validation of interactions. Reject single-variable claims. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual gains.\"\n}"
+    },
+    {
+     "seed": 385209897,
+     "prompt_sha": "27c8d4020b607c79abfe76441f26ea655bb05e5cdb29177eaa8ce689b0f6f850",
+     "seconds": 0.648,
+     "usage": {
+      "completion_tokens": 87,
+      "prompt_tokens": 1433,
+      "total_tokens": 1520,
+      "prompt_tokens_details": {
+       "cached_tokens": 523
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads with L window, relu2 activation, and learned gate compares short-range attention with learned gates to assess whether long-range structure is necessary for gate learnability gains, relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 15,
+   "x": [
+    "4",
+    "L",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.4848416915302123,
+   "best": 1.4725031952100327,
+   "improved": false
+  },
+  {
+   "index": 38,
+   "choice": "1",
+   "test": "Testing 2 kv_heads with SSSL window, gelu activation, and learned value gate evaluates whether low head count combined with learned gates and short-range attention can achieve better performance than the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB, by probing the synergy between head count and gate learnability in a constrained, short-range setting.",
+   "prediction": "worse",
+   "program": "max(0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.1 * (mean('mlp') > 1.48), 0.6 * (low('value_gate') < 1.4725032))",
+   "instruction": "Prioritize joint interactions between head count, window pattern, and gate learnability. Require empirical validation of synergies. Reject single-variable gains. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual improvements.",
+   "reflection": "Trial 13 (1, SSSSLL, relu2, learned) achieved 1.4725032 BPB, the best so far, suggesting low head count with learned gates and long-range attention is viable, but not superior to 4-heads with SSSL/relu2.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergy between long-range attention, swiglu, and learned gates.",
+   "width": 1,
+   "score_levels": 2,
+   "proposed_width": 1,
+   "proposed_program": "max(0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.1 * (mean('mlp') > 1.48), 0.6 * (low('value_gate') < 1.4725032))",
+   "proposed_instruction": "Prioritize joint interactions between head count, window pattern, and gate learnability. Require empirical validation of synergies. Reject single-variable gains. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual improvements.",
+   "shortlist": [
+    38
+   ],
+   "initial_policy_shortlist": [
+    42,
+    36,
+    54
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 2073758943,
+     "prompt_sha": "a48894e70c8ccbd4c27c05c26ddcf27f0af812a58fb87959daead9661d2d8f94",
+     "seconds": 1.495,
+     "usage": {
+      "completion_tokens": 275,
+      "prompt_tokens": 1656,
+      "total_tokens": 1931,
+      "prompt_tokens_details": {
+       "cached_tokens": 800
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 (1, SSSSLL, relu2, learned) achieved 1.4725032 BPB, the best so far, suggesting low head count with learned gates and long-range attention is viable, but not superior to 4-heads with SSSL/relu2.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergy between long-range attention, swiglu, and learned gates.\",\n  \"program\": \"max(0.8 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.1 * (mean('mlp') > 1.48), 0.6 * (low('value_gate') < 1.4725032))\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize joint interactions between head count, window pattern, and gate learnability. Require empirical validation of synergies. Reject single-variable gains. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual improvements.\"\n}"
+    },
+    {
+     "seed": 686969253,
+     "prompt_sha": "0528e882c0d0edb2ccb21b944491b5733ce3e4aec75e8ddab8d4109f9353041b",
+     "seconds": 0.724,
+     "usage": {
+      "completion_tokens": 103,
+      "prompt_tokens": 1441,
+      "total_tokens": 1544,
+      "prompt_tokens_details": {
+       "cached_tokens": 551
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2 kv_heads with SSSL window, gelu activation, and learned value gate evaluates whether low head count combined with learned gates and short-range attention can achieve better performance than the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB, by probing the synergy between head count and gate learnability in a constrained, short-range setting.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 16,
+   "x": [
+    "2",
+    "SSSL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.4859287769135254,
+   "best": 1.4725031952100327,
+   "improved": false
+  },
+  {
+   "index": 0,
+   "choice": "1",
+   "test": "Testing 1 kv_head, L window, relu2 activation, learned gate compares short-range attention with learned gates to assess whether the long-range attention structure is necessary for gate learnability gains, relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.",
+   "prediction": "worse",
+   "program": "max(0.9 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.2 * (mean('mlp') > 1.4725032), 0.7 * (low('value_gate') < 1.4725032))",
+   "instruction": "Prioritize joint interactions between head count, window pattern, and gate learnability. Require empirical validation of synergies. Reject single-variable gains. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual improvements.",
+   "reflection": "Trial 13 (1, SSSSLL, relu2, learned) achieved 1.4725032 BPB, the best so far; its success suggests synergy between long-range attention and learned gates, not just individual factors.",
+   "hypothesis": "Testing 4 kv_heads with SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergistic long-range attention and swiglu-learned gate interaction.",
+   "width": 1,
+   "score_levels": 2,
+   "proposed_width": 1,
+   "proposed_program": "max(0.9 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.2 * (mean('mlp') > 1.4725032), 0.7 * (low('value_gate') < 1.4725032))",
+   "proposed_instruction": "Prioritize joint interactions between head count, window pattern, and gate learnability. Require empirical validation of synergies. Reject single-variable gains. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual improvements.",
+   "shortlist": [
+    0
+   ],
+   "initial_policy_shortlist": [
+    42,
+    36,
+    12
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 2116778494,
+     "prompt_sha": "da40c4e1c6a14bae5899b51ad20d118f24be0da5ffe7e56bfc20f05c92c6f894",
+     "seconds": 1.471,
+     "usage": {
+      "completion_tokens": 269,
+      "prompt_tokens": 1683,
+      "total_tokens": 1952,
+      "prompt_tokens_details": {
+       "cached_tokens": 831
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 (1, SSSSLL, relu2, learned) achieved 1.4725032 BPB, the best so far; its success suggests synergy between long-range attention and learned gates, not just individual factors.\",\n  \"hypothesis\": \"Testing 4 kv_heads with SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergistic long-range attention and swiglu-learned gate interaction.\",\n  \"program\": \"max(0.9 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.2 * (mean('mlp') > 1.4725032), 0.7 * (low('value_gate') < 1.4725032))\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize joint interactions between head count, window pattern, and gate learnability. Require empirical validation of synergies. Reject single-variable gains. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual improvements.\"\n}"
+    },
+    {
+     "seed": 1508358267,
+     "prompt_sha": "80cb886087b34d47f4d1839db8eda44bdba715aab91ba2ba2bc9722d1acd4606",
+     "seconds": 0.665,
+     "usage": {
+      "completion_tokens": 88,
+      "prompt_tokens": 1466,
+      "total_tokens": 1554,
+      "prompt_tokens_details": {
+       "cached_tokens": 582
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 1 kv_head, L window, relu2 activation, learned gate compares short-range attention with learned gates to assess whether the long-range attention structure is necessary for gate learnability gains, relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.\", \"prediction\": \"worse\"}"
+    }
+   ],
+   "t": 17,
+   "x": [
+    "1",
+    "L",
+    "relu2",
+    "learned"
+   ],
+   "bpb": 1.474016861100193,
+   "best": 1.4725031952100327,
+   "improved": false
+  },
+  {
+   "index": 28,
+   "choice": "1",
+   "test": "Testing 2, L, swiglu, learned compares long-range attention with short-range attention under learned gates to evaluate whether long-range structure enables better gate learnability, relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.",
+   "prediction": "better",
+   "program": "max(0.9 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.2 * (mean('mlp') > 1.4725032), 0.7 * (low('value_gate') < 1.4725032))",
+   "instruction": "Prioritize joint interactions between head count, window pattern, and gate learnability. Require empirical validation of synergies. Reject single-variable gains. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual improvements.",
+   "reflection": "Trial 13 (1, SSSSLL, relu2, learned) shows 1.4725032 BPB, the best so far; its success suggests synergy between long-range attention and relu2 with learned gates, not isolated gains.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergistic long-range attention and swiglu-learned gate interaction.",
+   "width": 1,
+   "score_levels": 2,
+   "proposed_width": 1,
+   "proposed_program": "max(0.9 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.2 * (mean('mlp') > 1.4725032), 0.7 * (low('value_gate') < 1.4725032))",
+   "proposed_instruction": "Prioritize joint interactions between head count, window pattern, and gate learnability. Require empirical validation of synergies. Reject single-variable gains. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual improvements.",
+   "shortlist": [
+    28
+   ],
+   "initial_policy_shortlist": [
+    42,
+    36,
+    12
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 21532045,
+     "prompt_sha": "14feb26e786fac426a420ba12b3b0c6a551deead31d057337d53b1c53107e3a6",
+     "seconds": 1.48,
+     "usage": {
+      "completion_tokens": 271,
+      "prompt_tokens": 1706,
+      "total_tokens": 1977,
+      "prompt_tokens_details": {
+       "cached_tokens": 859
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 (1, SSSSLL, relu2, learned) shows 1.4725032 BPB, the best so far; its success suggests synergy between long-range attention and relu2 with learned gates, not isolated gains.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergistic long-range attention and swiglu-learned gate interaction.\",\n  \"program\": \"max(0.9 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (value_gate == 'learned') * (mlp == 'swiglu') - 0.2 * (mean('mlp') > 1.4725032), 0.7 * (low('value_gate') < 1.4725032))\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize joint interactions between head count, window pattern, and gate learnability. Require empirical validation of synergies. Reject single-variable gains. Only accept evidence from direct comparisons to current best. Emphasize synergy over individual improvements.\"\n}"
+    },
+    {
+     "seed": 486381644,
+     "prompt_sha": "d12285714a8f67c77440701793df785a8d70d7c944f55e441081af31665d96fc",
+     "seconds": 0.685,
+     "usage": {
+      "completion_tokens": 83,
+      "prompt_tokens": 1487,
+      "total_tokens": 1570,
+      "prompt_tokens_details": {
+       "cached_tokens": 610
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 2, L, swiglu, learned compares long-range attention with short-range attention under learned gates to evaluate whether long-range structure enables better gate learnability, relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 18,
+   "x": [
+    "2",
+    "L",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4859707114328773,
+   "best": 1.4725031952100327,
+   "improved": false
+  },
+  {
+   "index": 58,
+   "choice": "1",
+   "test": "Testing 4 kv_heads, SL window, swiglu activation, learned value gate evaluates the synergy between increased head count and short-range attention patterns with learned gates, comparing it to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB to determine if a balanced, moderate-window structure improves performance over long-range or fully short-range configurations.",
+   "prediction": "better",
+   "program": "max(0.8 * (kv_heads == 4) * (window_pattern == 'SSSL') * (mlp == 'swiglu') * (value_gate == 'learned') * (low('mlp') < 1.4725032), 0.6 * (same('value_gate') == 1))",
+   "instruction": "Prioritize joint interactions across kv_heads, window_pattern, and value_gate with learned activation. Require direct comparison to current best. Reject single-variable improvements. Validate synergy through empirical data only.",
+   "reflection": "Trial 13 (1, SSSSLL, relu2, learned) achieves 1.4725032 BPB — the best so far. No direct synergy evidence supports 4-heads + long windows + swiglu + learned gate as superior; the improvement in trial 13 is isolated and unconfirmed.",
+   "hypothesis": "Testing 4 kv_heads, SSSL, swiglu, learned will achieve BPB < 1.4725032 due to synergy between head count, short-range attention, and swiglu with learned gates.",
+   "width": 1,
+   "score_levels": 2,
+   "proposed_width": 1,
+   "proposed_program": "max(0.8 * (kv_heads == 4) * (window_pattern == 'SSSL') * (mlp == 'swiglu') * (value_gate == 'learned') * (low('mlp') < 1.4725032), 0.6 * (same('value_gate') == 1))",
+   "proposed_instruction": "Prioritize joint interactions across kv_heads, window_pattern, and value_gate with learned activation. Require direct comparison to current best. Reject single-variable improvements. Validate synergy through empirical data only.",
+   "shortlist": [
+    58
+   ],
+   "initial_policy_shortlist": [
+    42,
+    36,
+    24
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 480941497,
+     "prompt_sha": "dbc2c76a6c2fc45e123062eed3c53f9d3278734d97703b1940b30b9e38c11887",
+     "seconds": 1.456,
+     "usage": {
+      "completion_tokens": 264,
+      "prompt_tokens": 1732,
+      "total_tokens": 1996,
+      "prompt_tokens_details": {
+       "cached_tokens": 887
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 13 (1, SSSSLL, relu2, learned) achieves 1.4725032 BPB — the best so far. No direct synergy evidence supports 4-heads + long windows + swiglu + learned gate as superior; the improvement in trial 13 is isolated and unconfirmed.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSL, swiglu, learned will achieve BPB < 1.4725032 due to synergy between head count, short-range attention, and swiglu with learned gates.\",\n  \"program\": \"max(0.8 * (kv_heads == 4) * (window_pattern == 'SSSL') * (mlp == 'swiglu') * (value_gate == 'learned') * (low('mlp') < 1.4725032), 0.6 * (same('value_gate') == 1))\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize joint interactions across kv_heads, window_pattern, and value_gate with learned activation. Require direct comparison to current best. Reject single-variable improvements. Validate synergy through empirical data only.\"\n}"
+    },
+    {
+     "seed": 2092960261,
+     "prompt_sha": "f1e0487359a5db71ea5e8d4355c88c2645c2fbf3ffb9b7d704828cf9263d9e7b",
+     "seconds": 0.749,
+     "usage": {
+      "completion_tokens": 102,
+      "prompt_tokens": 1506,
+      "total_tokens": 1608,
+      "prompt_tokens_details": {
+       "cached_tokens": 638
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 4 kv_heads, SL window, swiglu activation, learned value gate evaluates the synergy between increased head count and short-range attention patterns with learned gates, comparing it to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB to determine if a balanced, moderate-window structure improves performance over long-range or fully short-range configurations.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 19,
+   "x": [
+    "4",
+    "SL",
+    "swiglu",
+    "learned"
+   ],
+   "bpb": 1.4926822521586869,
+   "best": 1.4725031952100327,
+   "improved": false
+  },
+  {
+   "index": 8,
+   "choice": "1",
+   "test": "Testing 1 kv_head, SL window, gelu activation, learned value gate compares a short-range attention pattern with long-range attention under learned gates to evaluate whether moderate-range attention enables better gate learnability relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.",
+   "prediction": "better",
+   "program": "max(0.7 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (value_gate == 'learned') * (low('mlp') < 1.4725032), 0.5 * (same('value_gate') == 1))",
+   "instruction": "Prioritize joint interactions across kv_heads, window_pattern, and value_gate with learned activation. Require direct comparison to current best. Reject single-variable improvements. Validate synergy through empirical data only.",
+   "reflection": "Trial 19 (4, SSSL, swiglu, learned) showed BPB 1.4926823 > 1.4725032, failing to improve over current best (1, SSSSLL, relu2, learned), indicating synergy between head count and window pattern is not sufficient without long-range attention.",
+   "hypothesis": "Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergistic long-range attention and swiglu-learned gate interaction.",
+   "width": 1,
+   "score_levels": 2,
+   "proposed_width": 1,
+   "proposed_program": "max(0.7 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (value_gate == 'learned') * (low('mlp') < 1.4725032), 0.5 * (same('value_gate') == 1))",
+   "proposed_instruction": "Prioritize joint interactions across kv_heads, window_pattern, and value_gate with learned activation. Require direct comparison to current best. Reject single-variable improvements. Validate synergy through empirical data only.",
+   "shortlist": [
+    8
+   ],
+   "initial_policy_shortlist": [
+    42,
+    36,
+    24
+   ],
+   "rank": 1,
+   "outside_initial": true,
+   "calls": [
+    {
+     "seed": 1362978705,
+     "prompt_sha": "801e9c4c4945d1c0a0d3f781194e2fe0e63b74a76288c3ee78eb3893971d3e76",
+     "seconds": 1.486,
+     "usage": {
+      "completion_tokens": 270,
+      "prompt_tokens": 1739,
+      "total_tokens": 2009,
+      "prompt_tokens_details": {
+       "cached_tokens": 916
+      }
+     },
+     "raw": "{\n  \"reflection\": \"Trial 19 (4, SSSL, swiglu, learned) showed BPB 1.4926823 > 1.4725032, failing to improve over current best (1, SSSSLL, relu2, learned), indicating synergy between head count and window pattern is not sufficient without long-range attention.\",\n  \"hypothesis\": \"Testing 4 kv_heads, SSSSLL, swiglu, learned will achieve BPB < 1.4725032 due to synergistic long-range attention and swiglu-learned gate interaction.\",\n  \"program\": \"max(0.7 * (kv_heads == 4) * (window_pattern == 'SSSSLL') * (mlp == 'swiglu') * (value_gate == 'learned') * (low('mlp') < 1.4725032), 0.5 * (same('value_gate') == 1))\",\n  \"width\": \"1\",\n  \"instruction\": \"Prioritize joint interactions across kv_heads, window_pattern, and value_gate with learned activation. Require direct comparison to current best. Reject single-variable improvements. Validate synergy through empirical data only.\"\n}"
+    },
+    {
+     "seed": 315188391,
+     "prompt_sha": "d36d840d96a66e91dfe3fda8896f799bee23e978d20a9dfcd07993b5160da165",
+     "seconds": 0.787,
+     "usage": {
+      "completion_tokens": 89,
+      "prompt_tokens": 1541,
+      "total_tokens": 1630,
+      "prompt_tokens_details": {
+       "cached_tokens": 667
+      }
+     },
+     "raw": "{\"choice\": \"1\", \"test\": \"Testing 1 kv_head, SL window, gelu activation, learned value gate compares a short-range attention pattern with long-range attention under learned gates to evaluate whether moderate-range attention enables better gate learnability relative to the current best (1, SSSSLL, relu2, learned) at 1.4725032 BPB.\", \"prediction\": \"better\"}"
+    }
+   ],
+   "t": 20,
+   "x": [
+    "1",
+    "SL",
+    "gelu",
+    "learned"
+   ],
+   "bpb": 1.4784922449221876,
+   "best": 1.4725031952100327,
+   "improved": false
+  }
+ ],
+ "complete": true,
+ "conclusion": {
+  "last_result": "The predicted BPB for (4, SSSSLL, swiglu, learned) was claimed to be below 1.4725032, but no such trial was measured. The actual best observed score remains 1.4725032 from trial (1, SSSSLL, relu2, learned), confirming that no direct improvement was achieved in the tested configurations.",
+  "finding": "The strongest performance was achieved not through long-range attention or increased head count alone, but through a moderate window (SSSSLL) with learned gates and relu2 activation in a single head configuration, indicating that balanced attention structure and gate learnability are critical.",
+  "revision": "The search method shifted from prioritizing individual axis improvements to focusing on joint interactions between window pattern, head count, and learned value gates, with a strict requirement for direct comparison to the current best.",
+  "next_hypothesis": "Test (4, SSSSLL, swiglu, learned) to validate whether increased head count in a long-range attention pattern with learned gates enables better synergistic optimization than the current best, despite no prior measured improvement in similar configurations.",
+  "trace": {
+   "seed": 1610337490,
+   "prompt_sha": "839a3e8d77c89dbc454a9ff496e130f7e8cfd771b88659578d69ea3b2a419e9e",
+   "seconds": 1.546,
+   "usage": {
+    "completion_tokens": 257,
+    "prompt_tokens": 1333,
+    "total_tokens": 1590,
+    "prompt_tokens_details": {
+     "cached_tokens": 695
+    }
+   },
+   "raw": "{\n  \"last_result\": \"The predicted BPB for (4, SSSSLL, swiglu, learned) was claimed to be below 1.4725032, but no such trial was measured. The actual best observed score remains 1.4725032 from trial (1, SSSSLL, relu2, learned), confirming that no direct improvement was achieved in the tested configurations.\",\n  \"finding\": \"The strongest performance was achieved not through long-range attention or increased head count alone, but through a moderate window (SSSSLL) with learned gates and relu2 activation in a single head configuration, indicating that balanced attention structure and gate learnability are critical.\",\n  \"revision\": \"The search method shifted from prioritizing individual axis improvements to focusing on joint interactions between window pattern, head count, and learned value gates, with a strict requirement for direct comparison to the current best.\",\n  \"next_hypothesis\": \"Test (4, SSSSLL, swiglu, learned) to validate whether increased head count in a long-range attention pattern with learned gates enables better synergistic optimization than the current best, despite no prior measured improvement in similar configurations.\"\n}"
+  }
+ }
+}
