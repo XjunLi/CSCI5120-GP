@@ -1,12 +1,12 @@
-[GitHub](https://github.com/XjunLi/CSCI5120-GP)
+GitHub: <https://github.com/XjunLi/CSCI5120-GP>
 
 # Harness-Level Self-Improvement in Language Model Agents
 
-CSCI5120 · Group 15
+CSCI5120 · Group 15 · *When Does Adaptive Search Help?*
 
 A language model proposes Transformer experiments, observes validation loss and revises the software that selects its next candidates. We study two forms of harness improvement with the proposer weights fixed. In **rule selection**, the agent tries a rule for two queries, then keeps or reverses it. In **program editing**, the agent can rewrite the ranking function itself.
 
-We trained 2,454 models across depth and sharing, tokenization, block design and optimization. On the optimizer grid, adaptive rules won eight of ten paired searches. On the 72-design block grid, eight pairs tied. [Results by study](results/README.md) · [Interactive demo](demo/index.html) (open locally)
+We completed 2,454 training runs across depth and sharing, tokenization, block design and optimization. With coded optimizer choices, adaptive rules won eight of ten paired searches. The prompt included a key to the codes. On the 72-design block grid, eight pairs tied. [Results by study](results/README.md) · [Interactive demo](demo/index.html) (open locally)
 
 ## Train models and run the harness
 

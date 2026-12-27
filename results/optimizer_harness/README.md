@@ -1,6 +1,6 @@
 # Optimizer search evidence
 
-The [two-page report](../../report/optimizer-harness.pdf) covers the main result. The [replay instructions](../../scripts/optimizer_harness/README.md) describe the scorer, the seven rule choices and the CLI setup. The original [training protocol](../../docs/OPTIMIZER_LOOKUP.md) is unchanged. The new held-out evaluation ran after all winners were locked.
+The [experiment guide](../../docs/EXPERIMENTS.md) explains how to retrain the grid and run new searches. The [replay instructions](../../scripts/optimizer_harness/README.md) describe the scorer, the seven rule choices and the CLI setup. The original [training protocol](../../docs/OPTIMIZER_LOOKUP.md) is unchanged. The new held-out evaluation ran after all winners were locked.
 
 ## Experiment groups
 
